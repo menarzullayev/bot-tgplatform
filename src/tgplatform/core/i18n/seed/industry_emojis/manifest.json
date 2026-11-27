@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "description": "Telegram animated custom emoji — RestrictedEmoji to'liq katalog + industry/UI mapping",
+  "default_pack": "RestrictedEmoji",
+  "packs": {
+    "RestrictedEmoji": {
+      "file": "RestrictedEmoji.json",
+      "short_name": "RestrictedEmoji",
+      "title": "Animated Emoji",
+      "url": "https://t.me/addemoji/RestrictedEmoji",
+      "count": 997,
+      "unique_alts": 995,
+      "duplicate_alts": 1
+    }
+  },
+  "mapping_file": "IndustryEmoji.json"
+}

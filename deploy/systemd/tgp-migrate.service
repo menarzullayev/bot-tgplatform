@@ -1,0 +1,14 @@
+[Unit]
+Description=tgplatform — DB migratsiya (alembic upgrade head)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/Telegram/tgplatform
+EnvironmentFile=%h/Telegram/tgplatform/.env
+ExecStart=%h/Telegram/tgplatform/.venv/bin/alembic upgrade head
+RemainAfterExit=yes
+
+[Install]
+WantedBy=default.target

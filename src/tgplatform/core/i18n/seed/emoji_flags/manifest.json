@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "description": "Telegram custom emoji bayroqlar — A/B pack variantlari",
+  "ab_test": {
+    "enabled_hint": "Tenant yoki foydalanuvchi hash bo'yicha pack_key tanlash",
+    "variants": [
+      "FlagsEmoji",
+      "FlagsEmoji2024"
+    ],
+    "default": "FlagsEmoji"
+  },
+  "packs": {
+    "FlagsEmoji": {
+      "file": "FlagsEmoji.json",
+      "short_name": "FlagsEmoji",
+      "title": "Flags Emoji",
+      "url": "https://t.me/addemoji/FlagsEmoji",
+      "count": 260,
+      "unique_alts": 259,
+      "duplicate_alts": 1
+    },
+    "FlagsEmoji2024": {
+      "file": "FlagsEmoji2024.json",
+      "short_name": "FlagsEmoji2024",
+      "title": "Flags @Sticker_Awwww",
+      "url": "https://t.me/addemoji/FlagsEmoji2024",
+      "count": 200,
+      "unique_alts": 200,
+      "duplicate_alts": 0
+    }
+  }
+}

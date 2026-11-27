@@ -1,0 +1,24 @@
+[Unit]
+# Template: har tenant uchun bitta instance — `systemctl --user start tgp-userbot@<tenant_id>`
+Description=tgplatform — Userbot worker (tenant %i, kurigram, rozilik-asosli)
+After=network-online.target tgp-migrate.service
+Wants=network-online.target
+Requires=tgp-migrate.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Telegram/tgplatform
+EnvironmentFile=%h/Telegram/tgplatform/.env
+# Har tenant uchun qo'shimcha env: %h/Telegram/tgplatform/deploy/userbot-%i.env
+# (USERBOT_TENANT_ID, USERBOT_TOPIC_CHAT_ID, USERBOT_OWNER_ID, ...)
+EnvironmentFile=-%h/Telegram/tgplatform/deploy/userbot-%i.env
+Environment=PYTHONUNBUFFERED=1
+Environment=USERBOT_TENANT_ID=%i
+ExecStart=%h/Telegram/tgplatform/.venv/bin/python -m tgplatform.userbot
+Restart=on-failure
+RestartSec=15
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

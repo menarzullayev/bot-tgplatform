@@ -1,0 +1,62 @@
+{
+  "generated": "2026-06-14",
+  "source": "https://core.telegram.org/bots/api-changelog",
+  "scope": "Bot API 9.1 through 10.1",
+  "versions": [
+    {
+      "version": "9.1",
+      "date": "2025-07-03",
+      "domains": ["checklists", "gifts", "general"],
+      "headline": "Checklists (business), getMyStarBalance, poll 12 options, WebApp hideKeyboard"
+    },
+    {
+      "version": "9.2",
+      "date": "2025-08-15",
+      "domains": ["checklists", "gifts", "channel_dm", "suggested_posts"],
+      "headline": "Channel direct messages topics, suggested posts workflow, checklist reply"
+    },
+    {
+      "version": "9.3",
+      "date": "2025-12-31",
+      "domains": ["private_topics", "gifts", "misc"],
+      "headline": "Private chat forum topics, sendMessageDraft, gifts API expansion"
+    },
+    {
+      "version": "9.4",
+      "date": "2026-02-09",
+      "domains": ["topics", "ui", "profile"],
+      "headline": "Bot custom emoji, styled buttons, createForumTopic in PM, profile photo/audio"
+    },
+    {
+      "version": "9.5",
+      "date": "2026-02-09",
+      "domains": ["drafts", "member_tags"],
+      "headline": "sendMessageDraft for all bots, chat member tags, date_time entity"
+    },
+    {
+      "version": "9.6",
+      "date": "2026-03-01",
+      "domains": ["managed_bots", "polls"],
+      "headline": "Managed bots lifecycle, advanced polls/quizzes, WebApp requestChat"
+    },
+    {
+      "version": "10.0",
+      "date": "2026-04-03",
+      "domains": ["guest_mode", "polls", "live_photo", "business"],
+      "headline": "Guest mode, media polls, live photos, business without Premium, bot-to-bot"
+    },
+    {
+      "version": "10.1",
+      "date": "2026-06-11",
+      "domains": ["rich_messages", "join_requests", "polls"],
+      "headline": "Rich Messages API (sendRichMessage, streaming), join request WebApp queries"
+    }
+  ],
+  "tgplatform_critical": [
+    "10.1 Rich Messages — sendRichMessage, sendRichMessageDraft, InputRichMessage, RichBlock*",
+    "9.3 sendMessageDraft — AI streaming in private/topics",
+    "9.1 getMyStarBalance — Stars billing alignment",
+    "10.0 Business bots without Premium — business.py expansion",
+    "9.6 Managed bots — multi-tenant bot factory"
+  ]
+}

@@ -1,0 +1,1318 @@
+{
+  "pack_key": "FlagsEmoji",
+  "short_name": "FlagsEmoji",
+  "title": "Flags Emoji",
+  "url": "https://t.me/addemoji/FlagsEmoji",
+  "label": "Flags Emoji (classic)",
+  "exported_at": "2026-06-14T18:09:14.902149+00:00",
+  "count": 260,
+  "unique_alts": 259,
+  "duplicate_alts": {
+    "🇮🇷": [
+      "5269324659102335906",
+      "5273739516115456806"
+    ]
+  },
+  "flags": [
+    {
+      "alt": "🎌",
+      "iso3166_1_alpha2": null,
+      "icon_custom_emoji_id": "5431538972507522948"
+    },
+    {
+      "alt": "🏁",
+      "iso3166_1_alpha2": null,
+      "icon_custom_emoji_id": "5411278851563070280"
+    },
+    {
+      "alt": "🏳️",
+      "iso3166_1_alpha2": null,
+      "icon_custom_emoji_id": "5408921017596781520"
+    },
+    {
+      "alt": "🏳️‍⚧️",
+      "iso3166_1_alpha2": null,
+      "icon_custom_emoji_id": "5271540003233609583"
+    },
+    {
+      "alt": "🏳️‍🌈",
+      "iso3166_1_alpha2": null,
+      "icon_custom_emoji_id": "5271992628362099242"
+    },
+    {
+      "alt": "🏴",
+      "iso3166_1_alpha2": null,
+      "icon_custom_emoji_id": "5409199425966842231"
+    },
+    {
+      "alt": "🏴‍☠️",
+      "iso3166_1_alpha2": null,
+      "icon_custom_emoji_id": "5386764531152198851"
+    },
+    {
+      "alt": "🏴󠁧󠁢󠁥󠁮󠁧󠁿",
+      "iso3166_1_alpha2": null,
+      "icon_custom_emoji_id": "5228818371562190371"
+    },
+    {
+      "alt": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+      "iso3166_1_alpha2": null,
+      "icon_custom_emoji_id": "5228737802270686031"
+    },
+    {
+      "alt": "🏴󠁧󠁢󠁷󠁬󠁳󠁿",
+      "iso3166_1_alpha2": null,
+      "icon_custom_emoji_id": "5229124710104579152"
+    },
+    {
+      "alt": "🚩",
+      "iso3166_1_alpha2": null,
+      "icon_custom_emoji_id": "5409364859517150125"
+    },
+    {
+      "alt": "🇦🇩",
+      "iso3166_1_alpha2": "AD",
+      "icon_custom_emoji_id": "5474202042299856056"
+    },
+    {
+      "alt": "🇦🇪",
+      "iso3166_1_alpha2": "AE",
+      "icon_custom_emoji_id": "5445069334965657809"
+    },
+    {
+      "alt": "🇦🇫",
+      "iso3166_1_alpha2": "AF",
+      "icon_custom_emoji_id": "5323300080046847499"
+    },
+    {
+      "alt": "🇦🇬",
+      "iso3166_1_alpha2": "AG",
+      "icon_custom_emoji_id": "5201749731021175045"
+    },
+    {
+      "alt": "🇦🇮",
+      "iso3166_1_alpha2": "AI",
+      "icon_custom_emoji_id": "5453882247079805914"
+    },
+    {
+      "alt": "🇦🇱",
+      "iso3166_1_alpha2": "AL",
+      "icon_custom_emoji_id": "5474150171979822886"
+    },
+    {
+      "alt": "🇦🇲",
+      "iso3166_1_alpha2": "AM",
+      "icon_custom_emoji_id": "5411397985365927767"
+    },
+    {
+      "alt": "🇦🇴",
+      "iso3166_1_alpha2": "AO",
+      "icon_custom_emoji_id": "5222327945833490823"
+    },
+    {
+      "alt": "🇦🇶",
+      "iso3166_1_alpha2": "AQ",
+      "icon_custom_emoji_id": "5222324569989195203"
+    },
+    {
+      "alt": "🇦🇷",
+      "iso3166_1_alpha2": "AR",
+      "icon_custom_emoji_id": "5242367945409044100"
+    },
+    {
+      "alt": "🇦🇸",
+      "iso3166_1_alpha2": "AS",
+      "icon_custom_emoji_id": "5202063633000971848"
+    },
+    {
+      "alt": "🇦🇹",
+      "iso3166_1_alpha2": "AT",
+      "icon_custom_emoji_id": "5411354653440877283"
+    },
+    {
+      "alt": "🇦🇺",
+      "iso3166_1_alpha2": "AU",
+      "icon_custom_emoji_id": "5348289501150064920"
+    },
+    {
+      "alt": "🇦🇼",
+      "iso3166_1_alpha2": "AW",
+      "icon_custom_emoji_id": "5219728300913473484"
+    },
+    {
+      "alt": "🇦🇽",
+      "iso3166_1_alpha2": "AX",
+      "icon_custom_emoji_id": "5467371334902234904"
+    },
+    {
+      "alt": "🇦🇿",
+      "iso3166_1_alpha2": "AZ",
+      "icon_custom_emoji_id": "5224542095963859210"
+    },
+    {
+      "alt": "🇧🇦",
+      "iso3166_1_alpha2": "BA",
+      "icon_custom_emoji_id": "5402403409020071544"
+    },
+    {
+      "alt": "🇧🇧",
+      "iso3166_1_alpha2": "BB",
+      "icon_custom_emoji_id": "5224342921150474196"
+    },
+    {
+      "alt": "🇧🇩",
+      "iso3166_1_alpha2": "BD",
+      "icon_custom_emoji_id": "5222066820411829362"
+    },
+    {
+      "alt": "🇧🇪",
+      "iso3166_1_alpha2": "BE",
+      "icon_custom_emoji_id": "5411322170603220759"
+    },
+    {
+      "alt": "🇧🇫",
+      "iso3166_1_alpha2": "BF",
+      "icon_custom_emoji_id": "5188547100337514183"
+    },
+    {
+      "alt": "🇧🇬",
+      "iso3166_1_alpha2": "BG",
+      "icon_custom_emoji_id": "5409301577469012036"
+    },
+    {
+      "alt": "🇧🇭",
+      "iso3166_1_alpha2": "BH",
+      "icon_custom_emoji_id": "5229000435225868073"
+    },
+    {
+      "alt": "🇧🇮",
+      "iso3166_1_alpha2": "BI",
+      "icon_custom_emoji_id": "5362040796725919893"
+    },
+    {
+      "alt": "🇧🇯",
+      "iso3166_1_alpha2": "BJ",
+      "icon_custom_emoji_id": "5449793189105904669"
+    },
+    {
+      "alt": "🇧🇱",
+      "iso3166_1_alpha2": "BL",
+      "icon_custom_emoji_id": "5201980512498892355"
+    },
+    {
+      "alt": "🇧🇲",
+      "iso3166_1_alpha2": "BM",
+      "icon_custom_emoji_id": "5454310889110911313"
+    },
+    {
+      "alt": "🇧🇳",
+      "iso3166_1_alpha2": "BN",
+      "icon_custom_emoji_id": "5467379916246891834"
+    },
+    {
+      "alt": "🇧🇴",
+      "iso3166_1_alpha2": "BO",
+      "icon_custom_emoji_id": "5361795124596586531"
+    },
+    {
+      "alt": "🇧🇶",
+      "iso3166_1_alpha2": "BQ",
+      "icon_custom_emoji_id": "5201899509415690273"
+    },
+    {
+      "alt": "🇧🇷",
+      "iso3166_1_alpha2": "BR",
+      "icon_custom_emoji_id": "5474188762260971755"
+    },
+    {
+      "alt": "🇧🇸",
+      "iso3166_1_alpha2": "BS",
+      "icon_custom_emoji_id": "5447263947289798143"
+    },
+    {
+      "alt": "🇧🇹",
+      "iso3166_1_alpha2": "BT",
+      "icon_custom_emoji_id": "5406837288443329315"
+    },
+    {
+      "alt": "🇧🇼",
+      "iso3166_1_alpha2": "BW",
+      "icon_custom_emoji_id": "5406819387019640027"
+    },
+    {
+      "alt": "🇧🇾",
+      "iso3166_1_alpha2": "BY",
+      "icon_custom_emoji_id": "5370547112599629768"
+    },
+    {
+      "alt": "🇧🇿",
+      "iso3166_1_alpha2": "BZ",
+      "icon_custom_emoji_id": "5219753873148756545"
+    },
+    {
+      "alt": "🇨🇦",
+      "iso3166_1_alpha2": "CA",
+      "icon_custom_emoji_id": "5348476800378874158"
+    },
+    {
+      "alt": "🇨🇨",
+      "iso3166_1_alpha2": "CC",
+      "icon_custom_emoji_id": "5467919097851296949"
+    },
+    {
+      "alt": "🇨🇩",
+      "iso3166_1_alpha2": "CD",
+      "icon_custom_emoji_id": "5271956198449492231"
+    },
+    {
+      "alt": "🇨🇫",
+      "iso3166_1_alpha2": "CF",
+      "icon_custom_emoji_id": "5406828810177887232"
+    },
+    {
+      "alt": "🇨🇬",
+      "iso3166_1_alpha2": "CG",
+      "icon_custom_emoji_id": "5406715770933625431"
+    },
+    {
+      "alt": "🇨🇭",
+      "iso3166_1_alpha2": "CH",
+      "icon_custom_emoji_id": "5471897070791047022"
+    },
+    {
+      "alt": "🇨🇮",
+      "iso3166_1_alpha2": "CI",
+      "icon_custom_emoji_id": "5411136859944265277"
+    },
+    {
+      "alt": "🇨🇰",
+      "iso3166_1_alpha2": "CK",
+      "icon_custom_emoji_id": "5454288873108553536"
+    },
+    {
+      "alt": "🇨🇱",
+      "iso3166_1_alpha2": "CL",
+      "icon_custom_emoji_id": "5222267026017365103"
+    },
+    {
+      "alt": "🇨🇲",
+      "iso3166_1_alpha2": "CM",
+      "icon_custom_emoji_id": "5474215287978994431"
+    },
+    {
+      "alt": "🇨🇳",
+      "iso3166_1_alpha2": "CN",
+      "icon_custom_emoji_id": "5447548939844725331"
+    },
+    {
+      "alt": "🇨🇴",
+      "iso3166_1_alpha2": "CO",
+      "icon_custom_emoji_id": "5323705520664625325"
+    },
+    {
+      "alt": "🇨🇷",
+      "iso3166_1_alpha2": "CR",
+      "icon_custom_emoji_id": "5269317821514399900"
+    },
+    {
+      "alt": "🇨🇺",
+      "iso3166_1_alpha2": "CU",
+      "icon_custom_emoji_id": "5361655525274567119"
+    },
+    {
+      "alt": "🇨🇻",
+      "iso3166_1_alpha2": "CV",
+      "icon_custom_emoji_id": "5201701545783084873"
+    },
+    {
+      "alt": "🇨🇼",
+      "iso3166_1_alpha2": "CW",
+      "icon_custom_emoji_id": "5201679761708956718"
+    },
+    {
+      "alt": "🇨🇽",
+      "iso3166_1_alpha2": "CX",
+      "icon_custom_emoji_id": "5467923633336760956"
+    },
+    {
+      "alt": "🇨🇾",
+      "iso3166_1_alpha2": "CY",
+      "icon_custom_emoji_id": "5228993593342967183"
+    },
+    {
+      "alt": "🇨🇿",
+      "iso3166_1_alpha2": "CZ",
+      "icon_custom_emoji_id": "5449806048237988326"
+    },
+    {
+      "alt": "🇩🇪",
+      "iso3166_1_alpha2": "DE",
+      "icon_custom_emoji_id": "5409324508299405361"
+    },
+    {
+      "alt": "🇩🇯",
+      "iso3166_1_alpha2": "DJ",
+      "icon_custom_emoji_id": "5460861775094228949"
+    },
+    {
+      "alt": "🇩🇰",
+      "iso3166_1_alpha2": "DK",
+      "icon_custom_emoji_id": "5402338567898804415"
+    },
+    {
+      "alt": "🇩🇲",
+      "iso3166_1_alpha2": "DM",
+      "icon_custom_emoji_id": "5199916548784930671"
+    },
+    {
+      "alt": "🇩🇴",
+      "iso3166_1_alpha2": "DO",
+      "icon_custom_emoji_id": "5361899926093577217"
+    },
+    {
+      "alt": "🇩🇿",
+      "iso3166_1_alpha2": "DZ",
+      "icon_custom_emoji_id": "5269237836338444690"
+    },
+    {
+      "alt": "🇪🇨",
+      "iso3166_1_alpha2": "EC",
+      "icon_custom_emoji_id": "5361898697732930827"
+    },
+    {
+      "alt": "🇪🇪",
+      "iso3166_1_alpha2": "EE",
+      "icon_custom_emoji_id": "5409310974857455487"
+    },
+    {
+      "alt": "🇪🇬",
+      "iso3166_1_alpha2": "EG",
+      "icon_custom_emoji_id": "5226715650063351089"
+    },
+    {
+      "alt": "🇪🇭",
+      "iso3166_1_alpha2": "EH",
+      "icon_custom_emoji_id": "5447581882243884899"
+    },
+    {
+      "alt": "🇪🇷",
+      "iso3166_1_alpha2": "ER",
+      "icon_custom_emoji_id": "5407075023473099528"
+    },
+    {
+      "alt": "🇪🇸",
+      "iso3166_1_alpha2": "ES",
+      "icon_custom_emoji_id": "5474302664793660441"
+    },
+    {
+      "alt": "🇪🇹",
+      "iso3166_1_alpha2": "ET",
+      "icon_custom_emoji_id": "5269306474210802594"
+    },
+    {
+      "alt": "🇪🇺",
+      "iso3166_1_alpha2": "EU",
+      "icon_custom_emoji_id": "5229068501867574283"
+    },
+    {
+      "alt": "🇫🇮",
+      "iso3166_1_alpha2": "FI",
+      "icon_custom_emoji_id": "5404854954877794218"
+    },
+    {
+      "alt": "🇫🇯",
+      "iso3166_1_alpha2": "FJ",
+      "icon_custom_emoji_id": "5454170138737656776"
+    },
+    {
+      "alt": "🇫🇰",
+      "iso3166_1_alpha2": "FK",
+      "icon_custom_emoji_id": "5454238329933414079"
+    },
+    {
+      "alt": "🇫🇲",
+      "iso3166_1_alpha2": "FM",
+      "icon_custom_emoji_id": "5220030722445689828"
+    },
+    {
+      "alt": "🇫🇴",
+      "iso3166_1_alpha2": "FO",
+      "icon_custom_emoji_id": "5474658584438518793"
+    },
+    {
+      "alt": "🇫🇷",
+      "iso3166_1_alpha2": "FR",
+      "icon_custom_emoji_id": "5467600364033286654"
+    },
+    {
+      "alt": "🇬🇦",
+      "iso3166_1_alpha2": "GA",
+      "icon_custom_emoji_id": "5409135181846030501"
+    },
+    {
+      "alt": "🇬🇧",
+      "iso3166_1_alpha2": "GB",
+      "icon_custom_emoji_id": "5458416160586342331"
+    },
+    {
+      "alt": "🇬🇩",
+      "iso3166_1_alpha2": "GD",
+      "icon_custom_emoji_id": "5467679155208338491"
+    },
+    {
+      "alt": "🇬🇪",
+      "iso3166_1_alpha2": "GE",
+      "icon_custom_emoji_id": "5474255312779227745"
+    },
+    {
+      "alt": "🇬🇫",
+      "iso3166_1_alpha2": "GF",
+      "icon_custom_emoji_id": "5201874658734913043"
+    },
+    {
+      "alt": "🇬🇬",
+      "iso3166_1_alpha2": "GG",
+      "icon_custom_emoji_id": "5474240112889966563"
+    },
+    {
+      "alt": "🇬🇭",
+      "iso3166_1_alpha2": "GH",
+      "icon_custom_emoji_id": "5474279983071373042"
+    },
+    {
+      "alt": "🇬🇮",
+      "iso3166_1_alpha2": "GI",
+      "icon_custom_emoji_id": "5474323418075640555"
+    },
+    {
+      "alt": "🇬🇱",
+      "iso3166_1_alpha2": "GL",
+      "icon_custom_emoji_id": "5222124020786276833"
+    },
+    {
+      "alt": "🇬🇲",
+      "iso3166_1_alpha2": "GM",
+      "icon_custom_emoji_id": "5406748640318341750"
+    },
+    {
+      "alt": "🇬🇳",
+      "iso3166_1_alpha2": "GN",
+      "icon_custom_emoji_id": "5409278805552408574"
+    },
+    {
+      "alt": "🇬🇵",
+      "iso3166_1_alpha2": "GP",
+      "icon_custom_emoji_id": "5467577441792833761"
+    },
+    {
+      "alt": "🇬🇶",
+      "iso3166_1_alpha2": "GQ",
+      "icon_custom_emoji_id": "5447325498466118034"
+    },
+    {
+      "alt": "🇬🇷",
+      "iso3166_1_alpha2": "GR",
+      "icon_custom_emoji_id": "5368324428369245416"
+    },
+    {
+      "alt": "🇬🇸",
+      "iso3166_1_alpha2": "GS",
+      "icon_custom_emoji_id": "5453888410357874002"
+    },
+    {
+      "alt": "🇬🇹",
+      "iso3166_1_alpha2": "GT",
+      "icon_custom_emoji_id": "5364200950527440343"
+    },
+    {
+      "alt": "🇬🇺",
+      "iso3166_1_alpha2": "GU",
+      "icon_custom_emoji_id": "5219746992611149056"
+    },
+    {
+      "alt": "🇬🇼",
+      "iso3166_1_alpha2": "GW",
+      "icon_custom_emoji_id": "5449530105179153986"
+    },
+    {
+      "alt": "🇬🇾",
+      "iso3166_1_alpha2": "GY",
+      "icon_custom_emoji_id": "5407102214911049522"
+    },
+    {
+      "alt": "🇭🇰",
+      "iso3166_1_alpha2": "HK",
+      "icon_custom_emoji_id": "5222110861006480536"
+    },
+    {
+      "alt": "🇭🇳",
+      "iso3166_1_alpha2": "HN",
+      "icon_custom_emoji_id": "5224469807369298850"
+    },
+    {
+      "alt": "🇭🇷",
+      "iso3166_1_alpha2": "HR",
+      "icon_custom_emoji_id": "5244534472942036867"
+    },
+    {
+      "alt": "🇭🇹",
+      "iso3166_1_alpha2": "HT",
+      "icon_custom_emoji_id": "5364137621234661316"
+    },
+    {
+      "alt": "🇭🇺",
+      "iso3166_1_alpha2": "HU",
+      "icon_custom_emoji_id": "5411094472912021895"
+    },
+    {
+      "alt": "🇮🇨",
+      "iso3166_1_alpha2": "IC",
+      "icon_custom_emoji_id": "5201891065509988737"
+    },
+    {
+      "alt": "🇮🇩",
+      "iso3166_1_alpha2": "ID",
+      "icon_custom_emoji_id": "5291997937486800451"
+    },
+    {
+      "alt": "🇮🇪",
+      "iso3166_1_alpha2": "IE",
+      "icon_custom_emoji_id": "5409154848501280108"
+    },
+    {
+      "alt": "🇮🇱",
+      "iso3166_1_alpha2": "IL",
+      "icon_custom_emoji_id": "5334541821936676295"
+    },
+    {
+      "alt": "🇮🇲",
+      "iso3166_1_alpha2": "IM",
+      "icon_custom_emoji_id": "5472299891478770319"
+    },
+    {
+      "alt": "🇮🇳",
+      "iso3166_1_alpha2": "IN",
+      "icon_custom_emoji_id": "5445209411029050250"
+    },
+    {
+      "alt": "🇮🇴",
+      "iso3166_1_alpha2": "IO",
+      "icon_custom_emoji_id": "5454372435992263772"
+    },
+    {
+      "alt": "🇮🇶",
+      "iso3166_1_alpha2": "IQ",
+      "icon_custom_emoji_id": "5228816473186646845"
+    },
+    {
+      "alt": "🇮🇷",
+      "iso3166_1_alpha2": "IR",
+      "icon_custom_emoji_id": "5269324659102335906"
+    },
+    {
+      "alt": "🇮🇷",
+      "iso3166_1_alpha2": "IR",
+      "icon_custom_emoji_id": "5273739516115456806"
+    },
+    {
+      "alt": "🇮🇸",
+      "iso3166_1_alpha2": "IS",
+      "icon_custom_emoji_id": "5471976282872886845"
+    },
+    {
+      "alt": "🇮🇹",
+      "iso3166_1_alpha2": "IT",
+      "icon_custom_emoji_id": "5445318790961176303"
+    },
+    {
+      "alt": "🇯🇪",
+      "iso3166_1_alpha2": "JE",
+      "icon_custom_emoji_id": "5474598673939706027"
+    },
+    {
+      "alt": "🇯🇲",
+      "iso3166_1_alpha2": "JM",
+      "icon_custom_emoji_id": "5406971115329306458"
+    },
+    {
+      "alt": "🇯🇴",
+      "iso3166_1_alpha2": "JO",
+      "icon_custom_emoji_id": "5460833277986220948"
+    },
+    {
+      "alt": "🇯🇵",
+      "iso3166_1_alpha2": "JP",
+      "icon_custom_emoji_id": "5460965305280899224"
+    },
+    {
+      "alt": "🇰🇪",
+      "iso3166_1_alpha2": "KE",
+      "icon_custom_emoji_id": "5269450213881298384"
+    },
+    {
+      "alt": "🇰🇬",
+      "iso3166_1_alpha2": "KG",
+      "icon_custom_emoji_id": "5361789206131654939"
+    },
+    {
+      "alt": "🇰🇭",
+      "iso3166_1_alpha2": "KH",
+      "icon_custom_emoji_id": "5361821882242843520"
+    },
+    {
+      "alt": "🇰🇮",
+      "iso3166_1_alpha2": "KI",
+      "icon_custom_emoji_id": "5219861874396380489"
+    },
+    {
+      "alt": "🇰🇲",
+      "iso3166_1_alpha2": "KM",
+      "icon_custom_emoji_id": "5406584486668287374"
+    },
+    {
+      "alt": "🇰🇳",
+      "iso3166_1_alpha2": "KN",
+      "icon_custom_emoji_id": "5201987526180487365"
+    },
+    {
+      "alt": "🇰🇵",
+      "iso3166_1_alpha2": "KP",
+      "icon_custom_emoji_id": "5323614097990759797"
+    },
+    {
+      "alt": "🇰🇷",
+      "iso3166_1_alpha2": "KR",
+      "icon_custom_emoji_id": "5460922127974672624"
+    },
+    {
+      "alt": "🇰🇼",
+      "iso3166_1_alpha2": "KW",
+      "icon_custom_emoji_id": "5449773801623529818"
+    },
+    {
+      "alt": "🇰🇾",
+      "iso3166_1_alpha2": "KY",
+      "icon_custom_emoji_id": "5453990278392198637"
+    },
+    {
+      "alt": "🇰🇿",
+      "iso3166_1_alpha2": "KZ",
+      "icon_custom_emoji_id": "5228885231318088701"
+    },
+    {
+      "alt": "🇱🇦",
+      "iso3166_1_alpha2": "LA",
+      "icon_custom_emoji_id": "5361951113513811639"
+    },
+    {
+      "alt": "🇱🇧",
+      "iso3166_1_alpha2": "LB",
+      "icon_custom_emoji_id": "5361692745461153142"
+    },
+    {
+      "alt": "🇱🇨",
+      "iso3166_1_alpha2": "LC",
+      "icon_custom_emoji_id": "5222011638672010440"
+    },
+    {
+      "alt": "🇱🇮",
+      "iso3166_1_alpha2": "LI",
+      "icon_custom_emoji_id": "5471958488823379994"
+    },
+    {
+      "alt": "🇱🇰",
+      "iso3166_1_alpha2": "LK",
+      "icon_custom_emoji_id": "5321041498479803449"
+    },
+    {
+      "alt": "🇱🇷",
+      "iso3166_1_alpha2": "LR",
+      "icon_custom_emoji_id": "5407118935218732319"
+    },
+    {
+      "alt": "🇱🇸",
+      "iso3166_1_alpha2": "LS",
+      "icon_custom_emoji_id": "5406594188999409765"
+    },
+    {
+      "alt": "🇱🇹",
+      "iso3166_1_alpha2": "LT",
+      "icon_custom_emoji_id": "5408945739428537525"
+    },
+    {
+      "alt": "🇱🇺",
+      "iso3166_1_alpha2": "LU",
+      "icon_custom_emoji_id": "5411220985468692097"
+    },
+    {
+      "alt": "🇱🇻",
+      "iso3166_1_alpha2": "LV",
+      "icon_custom_emoji_id": "5271622977706802760"
+    },
+    {
+      "alt": "🇱🇾",
+      "iso3166_1_alpha2": "LY",
+      "icon_custom_emoji_id": "5222179640612759469"
+    },
+    {
+      "alt": "🇲🇦",
+      "iso3166_1_alpha2": "MA",
+      "icon_custom_emoji_id": "5242363633261879468"
+    },
+    {
+      "alt": "🇲🇨",
+      "iso3166_1_alpha2": "MC",
+      "icon_custom_emoji_id": "5411494252762900094"
+    },
+    {
+      "alt": "🇲🇩",
+      "iso3166_1_alpha2": "MD",
+      "icon_custom_emoji_id": "5474405911512494548"
+    },
+    {
+      "alt": "🇲🇪",
+      "iso3166_1_alpha2": "ME",
+      "icon_custom_emoji_id": "5474360316139678982"
+    },
+    {
+      "alt": "🇲🇬",
+      "iso3166_1_alpha2": "MG",
+      "icon_custom_emoji_id": "5449881540878149184"
+    },
+    {
+      "alt": "🇲🇭",
+      "iso3166_1_alpha2": "MH",
+      "icon_custom_emoji_id": "5467786245922897695"
+    },
+    {
+      "alt": "🇲🇰",
+      "iso3166_1_alpha2": "MK",
+      "icon_custom_emoji_id": "5474167137100642230"
+    },
+    {
+      "alt": "🇲🇱",
+      "iso3166_1_alpha2": "ML",
+      "icon_custom_emoji_id": "5408879966299366345"
+    },
+    {
+      "alt": "🇲🇲",
+      "iso3166_1_alpha2": "MM",
+      "icon_custom_emoji_id": "5188450381968975674"
+    },
+    {
+      "alt": "🇲🇳",
+      "iso3166_1_alpha2": "MN",
+      "icon_custom_emoji_id": "5407123139991711704"
+    },
+    {
+      "alt": "🇲🇴",
+      "iso3166_1_alpha2": "MO",
+      "icon_custom_emoji_id": "5407087161050677184"
+    },
+    {
+      "alt": "🇲🇵",
+      "iso3166_1_alpha2": "MP",
+      "icon_custom_emoji_id": "5202210997623865737"
+    },
+    {
+      "alt": "🇲🇶",
+      "iso3166_1_alpha2": "MQ",
+      "icon_custom_emoji_id": "5467708193482230367"
+    },
+    {
+      "alt": "🇲🇷",
+      "iso3166_1_alpha2": "MR",
+      "icon_custom_emoji_id": "5404566049607663230"
+    },
+    {
+      "alt": "🇲🇸",
+      "iso3166_1_alpha2": "MS",
+      "icon_custom_emoji_id": "5454264997385354230"
+    },
+    {
+      "alt": "🇲🇹",
+      "iso3166_1_alpha2": "MT",
+      "icon_custom_emoji_id": "5474306826616977069"
+    },
+    {
+      "alt": "🇲🇺",
+      "iso3166_1_alpha2": "MU",
+      "icon_custom_emoji_id": "5269598669425883845"
+    },
+    {
+      "alt": "🇲🇻",
+      "iso3166_1_alpha2": "MV",
+      "icon_custom_emoji_id": "5220181858049867767"
+    },
+    {
+      "alt": "🇲🇼",
+      "iso3166_1_alpha2": "MW",
+      "icon_custom_emoji_id": "5323397270861789770"
+    },
+    {
+      "alt": "🇲🇽",
+      "iso3166_1_alpha2": "MX",
+      "icon_custom_emoji_id": "5348366041762247484"
+    },
+    {
+      "alt": "🇲🇾",
+      "iso3166_1_alpha2": "MY",
+      "icon_custom_emoji_id": "5321511982082311992"
+    },
+    {
+      "alt": "🇲🇿",
+      "iso3166_1_alpha2": "MZ",
+      "icon_custom_emoji_id": "5449858266450372318"
+    },
+    {
+      "alt": "🇳🇦",
+      "iso3166_1_alpha2": "NA",
+      "icon_custom_emoji_id": "5406829106530631979"
+    },
+    {
+      "alt": "🇳🇨",
+      "iso3166_1_alpha2": "NC",
+      "icon_custom_emoji_id": "5217877260203214750"
+    },
+    {
+      "alt": "🇳🇪",
+      "iso3166_1_alpha2": "NE",
+      "icon_custom_emoji_id": "5323807148180781123"
+    },
+    {
+      "alt": "🇳🇫",
+      "iso3166_1_alpha2": "NF",
+      "icon_custom_emoji_id": "5220023820433246013"
+    },
+    {
+      "alt": "🇳🇬",
+      "iso3166_1_alpha2": "NG",
+      "icon_custom_emoji_id": "5411389721848850059"
+    },
+    {
+      "alt": "🇳🇮",
+      "iso3166_1_alpha2": "NI",
+      "icon_custom_emoji_id": "5361920765274896077"
+    },
+    {
+      "alt": "🇳🇱",
+      "iso3166_1_alpha2": "NL",
+      "icon_custom_emoji_id": "5411462040508179549"
+    },
+    {
+      "alt": "🇳🇴",
+      "iso3166_1_alpha2": "NO",
+      "icon_custom_emoji_id": "5402403426199941953"
+    },
+    {
+      "alt": "🇳🇵",
+      "iso3166_1_alpha2": "NP",
+      "icon_custom_emoji_id": "5431757436019034791"
+    },
+    {
+      "alt": "🇳🇷",
+      "iso3166_1_alpha2": "NR",
+      "icon_custom_emoji_id": "5219736018969706104"
+    },
+    {
+      "alt": "🇳🇺",
+      "iso3166_1_alpha2": "NU",
+      "icon_custom_emoji_id": "5454166191662710990"
+    },
+    {
+      "alt": "🇳🇿",
+      "iso3166_1_alpha2": "NZ",
+      "icon_custom_emoji_id": "5269656166153075133"
+    },
+    {
+      "alt": "🇴🇲",
+      "iso3166_1_alpha2": "OM",
+      "icon_custom_emoji_id": "5271930158062779008"
+    },
+    {
+      "alt": "🇵🇦",
+      "iso3166_1_alpha2": "PA",
+      "icon_custom_emoji_id": "5269326815175916732"
+    },
+    {
+      "alt": "🇵🇪",
+      "iso3166_1_alpha2": "PE",
+      "icon_custom_emoji_id": "5411241584131845041"
+    },
+    {
+      "alt": "🇵🇫",
+      "iso3166_1_alpha2": "PF",
+      "icon_custom_emoji_id": "5469891312473881746"
+    },
+    {
+      "alt": "🇵🇬",
+      "iso3166_1_alpha2": "PG",
+      "icon_custom_emoji_id": "5362067494242631646"
+    },
+    {
+      "alt": "🇵🇭",
+      "iso3166_1_alpha2": "PH",
+      "icon_custom_emoji_id": "5460822682301901437"
+    },
+    {
+      "alt": "🇵🇰",
+      "iso3166_1_alpha2": "PK",
+      "icon_custom_emoji_id": "5271660124878943849"
+    },
+    {
+      "alt": "🇵🇱",
+      "iso3166_1_alpha2": "PL",
+      "icon_custom_emoji_id": "5411521663244184810"
+    },
+    {
+      "alt": "🇵🇲",
+      "iso3166_1_alpha2": "PM",
+      "icon_custom_emoji_id": "5219684114289932668"
+    },
+    {
+      "alt": "🇵🇳",
+      "iso3166_1_alpha2": "PN",
+      "icon_custom_emoji_id": "5454358640557309114"
+    },
+    {
+      "alt": "🇵🇷",
+      "iso3166_1_alpha2": "PR",
+      "icon_custom_emoji_id": "5271890283586401784"
+    },
+    {
+      "alt": "🇵🇸",
+      "iso3166_1_alpha2": "PS",
+      "icon_custom_emoji_id": "5449416980035546269"
+    },
+    {
+      "alt": "🇵🇹",
+      "iso3166_1_alpha2": "PT",
+      "icon_custom_emoji_id": "5368543871133300316"
+    },
+    {
+      "alt": "🇵🇼",
+      "iso3166_1_alpha2": "PW",
+      "icon_custom_emoji_id": "5222032872990320500"
+    },
+    {
+      "alt": "🇵🇾",
+      "iso3166_1_alpha2": "PY",
+      "icon_custom_emoji_id": "5361895347658440326"
+    },
+    {
+      "alt": "🇶🇦",
+      "iso3166_1_alpha2": "QA",
+      "icon_custom_emoji_id": "5228889741033748753"
+    },
+    {
+      "alt": "🇷🇪",
+      "iso3166_1_alpha2": "RE",
+      "icon_custom_emoji_id": "5406882407074775001"
+    },
+    {
+      "alt": "🇷🇴",
+      "iso3166_1_alpha2": "RO",
+      "icon_custom_emoji_id": "5409188632714028866"
+    },
+    {
+      "alt": "🇷🇸",
+      "iso3166_1_alpha2": "RS",
+      "icon_custom_emoji_id": "5370826057840604180"
+    },
+    {
+      "alt": "🇷🇺",
+      "iso3166_1_alpha2": "RU",
+      "icon_custom_emoji_id": "5398017006165305287"
+    },
+    {
+      "alt": "🇷🇼",
+      "iso3166_1_alpha2": "RW",
+      "icon_custom_emoji_id": "5363904460345062292"
+    },
+    {
+      "alt": "🇸🇦",
+      "iso3166_1_alpha2": "SA",
+      "icon_custom_emoji_id": "5188644677699510586"
+    },
+    {
+      "alt": "🇸🇧",
+      "iso3166_1_alpha2": "SB",
+      "icon_custom_emoji_id": "5219731088347253660"
+    },
+    {
+      "alt": "🇸🇨",
+      "iso3166_1_alpha2": "SC",
+      "icon_custom_emoji_id": "5219713182628591971"
+    },
+    {
+      "alt": "🇸🇩",
+      "iso3166_1_alpha2": "SD",
+      "icon_custom_emoji_id": "5449620557190407968"
+    },
+    {
+      "alt": "🇸🇪",
+      "iso3166_1_alpha2": "SE",
+      "icon_custom_emoji_id": "5370994137090767066"
+    },
+    {
+      "alt": "🇸🇬",
+      "iso3166_1_alpha2": "SG",
+      "icon_custom_emoji_id": "5411082949514765841"
+    },
+    {
+      "alt": "🇸🇭",
+      "iso3166_1_alpha2": "SH",
+      "icon_custom_emoji_id": "5453865677095974959"
+    },
+    {
+      "alt": "🇸🇮",
+      "iso3166_1_alpha2": "SI",
+      "icon_custom_emoji_id": "5474184123696297291"
+    },
+    {
+      "alt": "🇸🇰",
+      "iso3166_1_alpha2": "SK",
+      "icon_custom_emoji_id": "5402103981080063896"
+    },
+    {
+      "alt": "🇸🇱",
+      "iso3166_1_alpha2": "SL",
+      "icon_custom_emoji_id": "5408899933602330691"
+    },
+    {
+      "alt": "🇸🇲",
+      "iso3166_1_alpha2": "SM",
+      "icon_custom_emoji_id": "5228989830951614810"
+    },
+    {
+      "alt": "🇸🇳",
+      "iso3166_1_alpha2": "SN",
+      "icon_custom_emoji_id": "5188523937578887448"
+    },
+    {
+      "alt": "🇸🇴",
+      "iso3166_1_alpha2": "SO",
+      "icon_custom_emoji_id": "5474267330097719943"
+    },
+    {
+      "alt": "🇸🇷",
+      "iso3166_1_alpha2": "SR",
+      "icon_custom_emoji_id": "5467764006582238020"
+    },
+    {
+      "alt": "🇸🇸",
+      "iso3166_1_alpha2": "SS",
+      "icon_custom_emoji_id": "5462910538918929704"
+    },
+    {
+      "alt": "🇸🇹",
+      "iso3166_1_alpha2": "ST",
+      "icon_custom_emoji_id": "5447304654989829617"
+    },
+    {
+      "alt": "🇸🇻",
+      "iso3166_1_alpha2": "SV",
+      "icon_custom_emoji_id": "5361657818787102540"
+    },
+    {
+      "alt": "🇸🇽",
+      "iso3166_1_alpha2": "SX",
+      "icon_custom_emoji_id": "5463204525135373754"
+    },
+    {
+      "alt": "🇸🇾",
+      "iso3166_1_alpha2": "SY",
+      "icon_custom_emoji_id": "5291969728141625850"
+    },
+    {
+      "alt": "🇸🇿",
+      "iso3166_1_alpha2": "SZ",
+      "icon_custom_emoji_id": "5406934084121277661"
+    },
+    {
+      "alt": "🇹🇨",
+      "iso3166_1_alpha2": "TC",
+      "icon_custom_emoji_id": "5452114726303580275"
+    },
+    {
+      "alt": "🇹🇩",
+      "iso3166_1_alpha2": "TD",
+      "icon_custom_emoji_id": "5409216446922240024"
+    },
+    {
+      "alt": "🇹🇫",
+      "iso3166_1_alpha2": "TF",
+      "icon_custom_emoji_id": "5220123287580848769"
+    },
+    {
+      "alt": "🇹🇬",
+      "iso3166_1_alpha2": "TG",
+      "icon_custom_emoji_id": "5361836536671255503"
+    },
+    {
+      "alt": "🇹🇭",
+      "iso3166_1_alpha2": "TH",
+      "icon_custom_emoji_id": "5323729877424158571"
+    },
+    {
+      "alt": "🇹🇯",
+      "iso3166_1_alpha2": "TJ",
+      "icon_custom_emoji_id": "5361701021863131570"
+    },
+    {
+      "alt": "🇹🇰",
+      "iso3166_1_alpha2": "TK",
+      "icon_custom_emoji_id": "5202199164988963475"
+    },
+    {
+      "alt": "🇹🇱",
+      "iso3166_1_alpha2": "TL",
+      "icon_custom_emoji_id": "5406823162295893814"
+    },
+    {
+      "alt": "🇹🇲",
+      "iso3166_1_alpha2": "TM",
+      "icon_custom_emoji_id": "5406979563529975578"
+    },
+    {
+      "alt": "🇹🇳",
+      "iso3166_1_alpha2": "TN",
+      "icon_custom_emoji_id": "5364156879868016491"
+    },
+    {
+      "alt": "🇹🇴",
+      "iso3166_1_alpha2": "TO",
+      "icon_custom_emoji_id": "5467393823350995380"
+    },
+    {
+      "alt": "🇹🇷",
+      "iso3166_1_alpha2": "TR",
+      "icon_custom_emoji_id": "5229155784192965272"
+    },
+    {
+      "alt": "🇹🇹",
+      "iso3166_1_alpha2": "TT",
+      "icon_custom_emoji_id": "5406966803182140950"
+    },
+    {
+      "alt": "🇹🇻",
+      "iso3166_1_alpha2": "TV",
+      "icon_custom_emoji_id": "5453950773283013307"
+    },
+    {
+      "alt": "🇹🇼",
+      "iso3166_1_alpha2": "TW",
+      "icon_custom_emoji_id": "5222085043958065224"
+    },
+    {
+      "alt": "🇹🇿",
+      "iso3166_1_alpha2": "TZ",
+      "icon_custom_emoji_id": "5271990906080212467"
+    },
+    {
+      "alt": "🇺🇦",
+      "iso3166_1_alpha2": "UA",
+      "icon_custom_emoji_id": "5445118241758257251"
+    },
+    {
+      "alt": "🇺🇬",
+      "iso3166_1_alpha2": "UG",
+      "icon_custom_emoji_id": "5269533759585139377"
+    },
+    {
+      "alt": "🇺🇳",
+      "iso3166_1_alpha2": "UN",
+      "icon_custom_emoji_id": "5229172577515092717"
+    },
+    {
+      "alt": "🇺🇸",
+      "iso3166_1_alpha2": "US",
+      "icon_custom_emoji_id": "5474446335744680905"
+    },
+    {
+      "alt": "🇺🇾",
+      "iso3166_1_alpha2": "UY",
+      "icon_custom_emoji_id": "5269511756467682157"
+    },
+    {
+      "alt": "🇺🇿",
+      "iso3166_1_alpha2": "UZ",
+      "icon_custom_emoji_id": "5445378486711623503"
+    },
+    {
+      "alt": "🇻🇦",
+      "iso3166_1_alpha2": "VA",
+      "icon_custom_emoji_id": "5474599799221137212"
+    },
+    {
+      "alt": "🇻🇨",
+      "iso3166_1_alpha2": "VC",
+      "icon_custom_emoji_id": "5467544731321908295"
+    },
+    {
+      "alt": "🇻🇪",
+      "iso3166_1_alpha2": "VE",
+      "icon_custom_emoji_id": "5226864792802705038"
+    },
+    {
+      "alt": "🇻🇬",
+      "iso3166_1_alpha2": "VG",
+      "icon_custom_emoji_id": "5451631555367681300"
+    },
+    {
+      "alt": "🇻🇮",
+      "iso3166_1_alpha2": "VI",
+      "icon_custom_emoji_id": "5201888935206207689"
+    },
+    {
+      "alt": "🇻🇳",
+      "iso3166_1_alpha2": "VN",
+      "icon_custom_emoji_id": "5474626200385104596"
+    },
+    {
+      "alt": "🇻🇺",
+      "iso3166_1_alpha2": "VU",
+      "icon_custom_emoji_id": "5467876929862384229"
+    },
+    {
+      "alt": "🇼🇫",
+      "iso3166_1_alpha2": "WF",
+      "icon_custom_emoji_id": "5219856338183534768"
+    },
+    {
+      "alt": "🇼🇸",
+      "iso3166_1_alpha2": "WS",
+      "icon_custom_emoji_id": "5202219231076169414"
+    },
+    {
+      "alt": "🇽🇰",
+      "iso3166_1_alpha2": "XK",
+      "icon_custom_emoji_id": "5474676451502469860"
+    },
+    {
+      "alt": "🇾🇪",
+      "iso3166_1_alpha2": "YE",
+      "icon_custom_emoji_id": "5409177852346115391"
+    },
+    {
+      "alt": "🇾🇹",
+      "iso3166_1_alpha2": "YT",
+      "icon_custom_emoji_id": "5467650284438175469"
+    },
+    {
+      "alt": "🇿🇦",
+      "iso3166_1_alpha2": "ZA",
+      "icon_custom_emoji_id": "5323804090164066657"
+    },
+    {
+      "alt": "🇿🇲",
+      "iso3166_1_alpha2": "ZM",
+      "icon_custom_emoji_id": "5323643625890921607"
+    },
+    {
+      "alt": "🇿🇼",
+      "iso3166_1_alpha2": "ZW",
+      "icon_custom_emoji_id": "5362047926371630908"
+    }
+  ]
+}

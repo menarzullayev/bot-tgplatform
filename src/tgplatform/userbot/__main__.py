@@ -1,0 +1,129 @@
+"""Userbot worker — bitta tenant uchun rozilik-asosli story kuzatuvchi.
+
+Oqim (``main()`` ICHIDA, faqat ``__main__`` da):
+
+1. DB engine'ni init qiladi,
+2. tenant'ning USERBOT sessiyasini :class:`SessionPool` orqali oladi
+   (DB'dan shifrlangan session_string'ni ochib, kurigram Client quradi),
+3. Saved Messages rozilik-handlerini ulaydi (``register_consent_handlers``),
+4. client'ni ``start()`` qiladi,
+5. story monitor loop'ni AVTOMATIK fon-taskda ishga tushiradi
+   (osint'dagi "faqat buyruqda yonadi" bug'ini takrorlamaydi),
+6. ``idle()`` bilan kutadi, so'ng toza yopadi.
+
+QAT'IY: import paytida HECH QANDAY start/polling/connect YO'Q. App obyektlari ham bu
+yerda yaratilmaydi — hammasi ``main()`` ichida. kurigram untyped/lazy (``Any``).
+
+Konfiguratsiya (muhit o'zgaruvchilari orqali — secrets settings'da/DB'da):
+    USERBOT_TENANT_ID       — majburiy, kuzatiladigan tenant id (int).
+    USERBOT_TOPIC_CHAT_ID   — majburiy, story'lar yuboriladigan forum-group chat id.
+    USERBOT_OWNER_ID        — ixtiyoriy, audit uchun actor (egasi) telegram id.
+    USERBOT_POLL_INTERVAL   — ixtiyoriy, sync interval (sekund, default 300).
+    USERBOT_UPLOAD_ENABLED  — ixtiyoriy, "0"/"false" bo'lsa faqat aniqlash (upload yo'q).
+"""
+
+from __future__ import annotations
+
+import asyncio
+import importlib
+import logging
+import os
+from typing import Any
+
+from tgplatform.core.config import get_settings
+from tgplatform.core.db.session import init_engine
+from tgplatform.core.telegram.session_pool import SessionPool
+from tgplatform.core.tenancy.context import TenantContext, UserRole
+from tgplatform.userbot.handlers.consent import register_consent_handlers
+from tgplatform.userbot.handlers.story_monitor import StoryMonitor
+
+logger = logging.getLogger(__name__)
+
+
+def _env_int(name: str) -> int:
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        raise RuntimeError(f"{name} muhit o'zgaruvchisi majburiy.")
+    try:
+        return int(raw)
+    except ValueError as exc:
+        raise RuntimeError(f"{name} butun son bo'lishi kerak, berildi: {raw!r}") from exc
+
+
+def _env_bool(name: str, *, default: bool) -> bool:
+    raw = os.environ.get(name)
+    if raw is None or not raw.strip():
+        return default
+    return raw.strip().lower() not in ("0", "false", "no", "off")
+
+
+async def run() -> None:
+    """Workerning to'liq hayot-sikli. Faqat ``main()`` dan chaqiriladi."""
+    settings = get_settings()
+    tenant_id = _env_int("USERBOT_TENANT_ID")
+    topic_chat_id = _env_int("USERBOT_TOPIC_CHAT_ID")
+    poll_interval = int(os.environ.get("USERBOT_POLL_INTERVAL", "300"))
+    upload_enabled = _env_bool("USERBOT_UPLOAD_ENABLED", default=True)
+    owner_raw = os.environ.get("USERBOT_OWNER_ID")
+    owner_id = int(owner_raw) if owner_raw and owner_raw.strip() else None
+
+    init_engine(settings.database_url)
+
+    ctx = TenantContext(tenant_id=tenant_id, user_id=owner_id, role=UserRole.OWNER)
+
+    # Tenant userbot sessiyasini DB'dan (lazy, shifrlangan) olamiz.
+    pool = SessionPool(tenant_id=tenant_id)
+    loaded = await pool.load()
+    if loaded == 0:
+        raise RuntimeError(
+            f"tenant {tenant_id} uchun faol USERBOT sessiyasi yo'q — avval session qo'shing."
+        )
+    app, bot_id = await pool.acquire()
+    logger.info("Userbot sessiya tanlandi: tenant=%s bot_id=%s", tenant_id, bot_id)
+
+    # Saved Messages rozilik-buyruqlarini ulaymiz (start'dan OLDIN handler ulanadi).
+    register_consent_handlers(app, ctx)
+
+    monitor = StoryMonitor(
+        ctx,
+        topic_chat_id=topic_chat_id,
+        poll_interval_sec=poll_interval,
+        upload_enabled=upload_enabled,
+    )
+
+    monitor_task: asyncio.Task[None] | None = None
+    try:
+        await app.start()
+        logger.info("Userbot ulandi (tenant=%s, bot_id=%s).", tenant_id, bot_id)
+
+        # Monitorni AVTOMATIK ishga tushiramiz — buyruqqa bog'liq emas (restart-safe).
+        monitor_task = asyncio.create_task(monitor.run_loop(app))
+        logger.info("Story monitor loop avtomatik ishga tushdi.")
+
+        # kurigram `idle()` — to'xtatish signaligacha kutadi (pyrogram untyped/lazy).
+        idle: Any = importlib.import_module("pyrogram").idle
+        await idle()
+    finally:
+        monitor.stop()
+        if monitor_task is not None:
+            monitor_task.cancel()
+            try:
+                await monitor_task
+            except (asyncio.CancelledError, Exception):
+                # Yopishda istalgan xato (cancel ham) yutiladi — best-effort.
+                pass
+        await pool.aclose()
+        logger.info("Userbot worker to'xtadi (tenant=%s).", tenant_id)
+
+
+def main() -> None:
+    """Sinxron kirish nuqtasi — log sozlaydi va event loop'ni boshqaradi."""
+    settings = get_settings()
+    logging.basicConfig(level=settings.log_level.upper())
+    # pyrogram INFO toshqinini bo'g'amiz — journal toza qoladi.
+    logging.getLogger("pyrogram").setLevel(logging.WARNING)
+    asyncio.run(run())
+
+
+if __name__ == "__main__":
+    main()

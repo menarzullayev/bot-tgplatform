@@ -1,0 +1,51 @@
+{
+  "pack": "RestrictedEmoji",
+  "pack_url": "https://t.me/addemoji/RestrictedEmoji",
+  "catalog_file": "RestrictedEmoji.json",
+  "note": "Industry/UI → alt mapping. icon_custom_emoji_id RestrictedEmoji.json katalogidan olinadi (back — alohida override).",
+  "industries": {
+    "restaurant": "🍔",
+    "retail": "🛒",
+    "online_store": "🛍",
+    "pharmacy": "💊",
+    "clinic": "🏥",
+    "salon": "💅",
+    "consulting": "💼",
+    "education": "🎓",
+    "fitness": "💪",
+    "delivery": "🚕",
+    "real_estate": "🏠",
+    "it_tech": "💻",
+    "creator": "📺",
+    "hospitality": "🏨",
+    "other": "📫"
+  },
+    "ui": {
+    "more": "➕",
+    "confirm": "✅",
+    "back": {
+      "alt": "⬅️",
+      "icon_custom_emoji_id": "5458456043652671666",
+      "pack": "plash_exlot_by_fStikBot",
+      "note": "RestrictedEmoji da ⬅️ yo'q — plash_exlot override"
+    },
+    "page_prev": "👈",
+    "page_next": "👉",
+    "robot": "🤖",
+    "bulb": "💡",
+    "persona_formal": "🎩",
+    "persona_friendly": "😊",
+    "persona_concise": "⚡️",
+    "persona_empathetic": "🫂",
+    "persona_premium": "✨",
+    "persona_sales": "🎯",
+    "persona_expert": "🧠",
+    "persona_educational": "📚",
+    "persona_energetic": "🔥",
+    "persona_casual": "😎",
+    "persona_reassuring": "🤍",
+    "persona_minimal": "➖",
+    "persona_local": "🇺🇿",
+    "persona_religious": "🤲"
+  }
+}

@@ -1,0 +1,19 @@
+[Unit]
+Description=tgplatform — API + Mini App backend (FastAPI/uvicorn)
+After=network-online.target tgp-migrate.service
+Wants=network-online.target
+Requires=tgp-migrate.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/Telegram/tgplatform
+EnvironmentFile=%h/Telegram/tgplatform/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=%h/Telegram/tgplatform/.venv/bin/uvicorn tgplatform.api.main:create_app --factory --host 0.0.0.0 --port 8000
+Restart=on-failure
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#eef1f6;--card:#ffffff;--card-2:#f1f5f9;--border:#e6eaf0;--border-2:#cdd5e0;--text:#0f172a;--muted:#64748b;--subtle:#94a3b8;--accent:#229ED9;--accent-2:#1b87bd;--accent-soft:#e6f4fc;--shadow:0 20px 60px rgba(15,23,42,.12),0 2px 8px rgba(15,23,42,.05);}
+  [data-theme="dark"]{--bg:#060a12;--card:#101926;--card-2:#172234;--border:#223046;--border-2:#33455f;--text:#e8eef6;--muted:#93a3b8;--subtle:#637286;--accent:#3aaee4;--accent-2:#229ED9;--accent-soft:#103247;--shadow:0 24px 70px rgba(0,0,0,.55);}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+  ::-webkit-scrollbar{width:9px}::-webkit-scrollbar-thumb{background:var(--border-2);border-radius:8px;border:2px solid transparent;background-clip:content-box}
+  input{font-family:inherit}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes checkPop{0%{transform:scale(.5)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  @keyframes riseIn{from{transform:translateY(8px)}to{transform:translateY(0)}}
+</style>
+</helmet>
+
+<div ref="{{ setRootRef }}" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 20px;background:radial-gradient(circle at 50% 0%,var(--card-2),var(--bg));color:var(--text)">
+
+  <button onClick="{{ toggleTheme }}" style="position:fixed;top:22px;right:24px;width:40px;height:40px;border-radius:11px;border:1px solid var(--border);background:var(--card);color:var(--muted);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:50;box-shadow:var(--shadow)" style-hover="color:var(--text)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+
+  <div style="width:100%;max-width:980px;height:660px;background:var(--card);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);overflow:hidden;display:flex">
+
+    <!-- ============ LEFT RAIL ============ -->
+    <div style="width:312px;flex:none;background:linear-gradient(165deg,#229ED9 0%,#1c80b8 55%,#155f8c 100%);color:#fff;padding:30px 28px;display:flex;flex-direction:column;position:relative;overflow:hidden">
+      <div style="position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.07);top:-90px;right:-110px"></div>
+      <div style="position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.05);bottom:30px;left:-70px"></div>
+
+      <div style="display:flex;align-items:center;gap:11px;position:relative">
+        <div style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
+        <div style="font-size:16px;font-weight:800;letter-spacing:-.02em">tgplatform</div>
+      </div>
+
+      <div style="margin-top:26px;position:relative">
+        <div style="font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.2">Ish maydonini<br>sozlaymiz</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.78);margin-top:8px;line-height:1.5">5 ta oddiy qadamda Telegram presence'ingizni ulang.</div>
+      </div>
+
+      <!-- vertical stepper -->
+      <div style="margin-top:30px;display:flex;flex-direction:column;gap:2px;position:relative;flex:1">
+        <sc-for list="{{ steps }}" as="s" hint-placeholder-count="5">
+          <div onClick="{{ s.go }}" style="display:flex;gap:13px;cursor:pointer;padding:3px 0">
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div style="{{ s.dot }}">
+                <sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6"/></svg></sc-if>
+                <sc-if value="{{ s.showNum }}" hint-placeholder-val="{{ true }}">{{ s.n }}</sc-if>
+              </div>
+              <sc-if value="{{ s.line }}" hint-placeholder-val="{{ true }}"><div style="{{ s.lineStyle }}"></div></sc-if>
+            </div>
+            <div style="padding-bottom:14px">
+              <div style="{{ s.labelStyle }}">{{ s.label }}</div>
+              <div style="font-size:11.5px;color:rgba(255,255,255,.6);margin-top:1px">{{ s.desc }}</div>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="position:relative;font-size:11.5px;color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);border-radius:11px;padding:11px 13px;line-height:1.5">💡 Bot tokeningiz shifrlangan holda saqlanadi va hech qachon ulashilmaydi.</div>
+    </div>
+
+    <!-- ============ RIGHT CONTENT ============ -->
+    <div style="flex:1;display:flex;flex-direction:column;min-width:0">
+
+      <!-- progress -->
+      <div style="height:4px;background:var(--card-2);flex:none"><div style="height:100%;background:var(--accent);transition:width .35s ease;width:{{ progress }}"></div></div>
+
+      <div style="flex:1;overflow:auto;padding:34px 40px 10px">
+
+        <!-- STEP 1 -->
+        <sc-if value="{{ is1 }}" hint-placeholder-val="{{ true }}">
+        <div style="max-width:460px">
+          <div style="font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em">QADAM 1 / 5</div>
+          <h2 style="margin:7px 0 6px;font-size:24px;font-weight:800;letter-spacing:-.025em">Workspace nomi</h2>
+          <p style="margin:0 0 24px;font-size:14px;color:var(--muted);line-height:1.55">Bu jamoangiz va mijozlaringiz ko'radigan ish maydoni nomi. Keyinroq o'zgartirishingiz mumkin.</p>
+          <label style="display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px">Nom</label>
+          <input value="{{ ws }}" onInput="{{ setWs }}" placeholder="masalan, UzDev Media" style="width:100%;padding:13px 15px;border:1px solid var(--border);background:var(--card-2);color:var(--text);border-radius:12px;font-size:15px;font-weight:500" style-focus="border-color:var(--accent);background:var(--card)">
+          <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
+            <span style="font-size:12.5px;color:var(--subtle);align-self:center">Tezkor:</span>
+            <sc-for list="{{ wsSuggest }}" as="w" hint-placeholder-count="3"><button onClick="{{ w.tap }}" style="padding:6px 12px;border-radius:9px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:12.5px;font-weight:600;cursor:pointer" style-hover="border-color:var(--accent);color:var(--accent)">{{ w.t }}</button></sc-for>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:26px">
+            <div style="flex:1"><label style="display:block;font-size:13px;font-weight:600;margin-bottom:8px">Asosiy til</label>
+              <div style="display:flex;background:var(--card-2);border:1px solid var(--border);border-radius:11px;padding:3px;gap:2px">
+                <span style="flex:1;text-align:center;font-size:13px;font-weight:700;color:#fff;background:var(--accent);padding:8px;border-radius:8px;cursor:pointer">O'zbekcha</span>
+                <span style="flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--muted);padding:8px;border-radius:8px;cursor:pointer">Русский</span>
+                <span style="flex:1;text-align:center;font-size:13px;font-weight:600;color:var(--muted);padding:8px;border-radius:8px;cursor:pointer">English</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- STEP 2 -->
+        <sc-if value="{{ is2 }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:500px">
+          <div style="font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em">QADAM 2 / 5</div>
+          <h2 style="margin:7px 0 6px;font-size:24px;font-weight:800;letter-spacing:-.025em">Bot ulash</h2>
+          <p style="margin:0 0 18px;font-size:14px;color:var(--muted);line-height:1.55"><a href="https://t.me/BotFather" style="color:var(--accent);font-weight:600;text-decoration:none">@BotFather</a> da <code style="font-family:ui-monospace,monospace;background:var(--card-2);padding:1px 6px;border-radius:5px;font-size:12.5px">/newbot</code> buyrug'i bilan bot yarating va tokenni shu yerga joylashtiring.</p>
+
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:8px">Bot API tokeni</label>
+          <div style="display:flex;gap:9px">
+            <input value="{{ token }}" onInput="{{ setToken }}" placeholder="1234567890:AAH4kZ...c8w" style="flex:1;padding:12px 14px;border:1px solid var(--border);background:var(--card-2);color:var(--text);border-radius:11px;font-size:13.5px;font-family:ui-monospace,Menlo,monospace" style-focus="border-color:var(--accent);background:var(--card)">
+            <button onClick="{{ verifyBot }}" style="{{ verifyBtn }}"><sc-if value="{{ checking }}" hint-placeholder-val="{{ false }}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="animation:spin .8s linear infinite"><path d="M12 3a9 9 0 1 0 9 9" stroke-linecap="round"/></svg></sc-if>{{ verifyLabel }}</button>
+          </div>
+          <button onClick="{{ pasteSample }}" style="margin-top:9px;background:none;border:none;color:var(--accent);font-size:12px;font-weight:600;cursor:pointer;padding:0">↳ Namuna token bilan sinab ko'rish</button>
+
+          <sc-if value="{{ botOk }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:18px;border:1px solid #22c55e;background:rgba(34,197,94,.08);border-radius:14px;padding:15px 16px;display:flex;align-items:center;gap:13px">
+              <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#229ED9,#6366f1);color:#fff;font-size:16px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none">UA</div>
+              <div style="flex:1;min-width:0">
+                <div style="display:flex;align-items:center;gap:6px;font-size:15px;font-weight:700">UzDev Assistant <svg width="15" height="15" viewBox="0 0 24 24" fill="var(--accent)"><path d="M12 2l2.4 1.8 3 .1 1 2.8 2.3 1.9-1 2.8 1 2.8-2.3 1.9-1 2.8-3 .1L12 22l-2.4-1.8-3-.1-1-2.8L3.3 15.4l1-2.8-1-2.8L5.6 7.9l1-2.8 3-.1L12 2z"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <div style="font-size:12.5px;color:var(--muted);font-family:ui-monospace,Menlo,monospace">@uzdev_assistant_bot · id 7829011423</div>
+              </div>
+              <span style="font-size:11.5px;font-weight:700;color:#16a34a;background:rgba(34,197,94,.14);padding:4px 10px;border-radius:8px;flex:none">✓ getMe OK</span>
+            </div>
+          </sc-if>
+        </div>
+        </sc-if>
+
+        <!-- STEP 3 -->
+        <sc-if value="{{ is3 }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:520px">
+          <div style="font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em">QADAM 3 / 5</div>
+          <h2 style="margin:7px 0 6px;font-size:24px;font-weight:800;letter-spacing:-.025em">Kanal qo'shish</h2>
+          <p style="margin:0 0 18px;font-size:14px;color:var(--muted);line-height:1.55">Botni kanalingizga administrator qiling, so'ng username'ni kiriting.</p>
+
+          <div style="background:var(--card-2);border:1px solid var(--border);border-radius:13px;padding:15px 17px;margin-bottom:18px">
+            <div style="font-size:12.5px;font-weight:700;color:var(--text);margin-bottom:11px">Botni admin qilish:</div>
+            <sc-for list="{{ adminSteps }}" as="a" hint-placeholder-count="3">
+              <div style="display:flex;gap:11px;align-items:flex-start;margin-bottom:9px">
+                <span style="width:21px;height:21px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px">{{ a.n }}</span>
+                <span style="font-size:13px;color:var(--muted);line-height:1.5">{{ a.t }}</span>
+              </div>
+            </sc-for>
+          </div>
+
+          <label style="display:block;font-size:13px;font-weight:600;margin-bottom:8px">Kanal username</label>
+          <div style="display:flex;gap:9px">
+            <input value="{{ chanInput }}" onInput="{{ setChan }}" placeholder="@uzdevcommunity" style="flex:1;padding:12px 14px;border:1px solid var(--border);background:var(--card-2);color:var(--text);border-radius:11px;font-size:14px" style-focus="border-color:var(--accent);background:var(--card)">
+            <button onClick="{{ addChan }}" style="padding:12px 18px;border-radius:11px;border:1px solid var(--accent);background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:700;cursor:pointer" style-hover="background:var(--accent);color:#fff">Tekshirish</button>
+          </div>
+
+          <sc-if value="{{ hasChans }}" hint-placeholder-val="{{ false }}">
+            <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
+              <sc-for list="{{ chans }}" as="c" hint-placeholder-count="1">
+                <div style="display:flex;align-items:center;gap:11px;padding:11px 14px;border:1px solid var(--border);border-radius:12px;background:var(--card)">
+                  <span style="width:34px;height:34px;border-radius:9px;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center">#</span>
+                  <div style="flex:1;line-height:1.25"><div style="font-size:14px;font-weight:600">{{ c.name }}</div><div style="font-size:12px;color:var(--subtle)">{{ c.h }}</div></div>
+                  <span style="display:flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#16a34a;background:rgba(34,197,94,.12);padding:4px 10px;border-radius:8px"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6"/></svg>Admin</span>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        </sc-if>
+
+        <!-- STEP 4 -->
+        <sc-if value="{{ is4 }}" hint-placeholder-val="{{ false }}">
+        <div style="max-width:540px">
+          <div style="display:flex;align-items:center;gap:10px"><div style="font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em">QADAM 4 / 5</div><span style="font-size:11px;font-weight:700;color:var(--muted);background:var(--card-2);border:1px solid var(--border);padding:2px 9px;border-radius:7px">Ixtiyoriy</span></div>
+          <h2 style="margin:7px 0 6px;font-size:24px;font-weight:800;letter-spacing:-.025em">Qo'shimcha ulanishlar</h2>
+          <p style="margin:0 0 20px;font-size:14px;color:var(--muted);line-height:1.55">Telegram Business va userbot kengaytirilgan imkoniyatlar beradi. Hozir o'tkazib yuborib, keyinroq ulashingiz mumkin.</p>
+
+          <div onClick="{{ toggleBiz }}" style="{{ bizCard }}">
+            <div style="width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9l9-6 9 6v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></svg></div>
+            <div style="flex:1"><div style="font-size:15px;font-weight:700">Telegram Business akkaunt</div><div style="font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45">Biznes chat-bot, avtojavob va ish vaqtini ulang.</div></div>
+            <div style="{{ bizSwitch }}"><span style="{{ bizKnob }}"></span></div>
+          </div>
+
+          <div onClick="{{ toggleUb }}" style="{{ ubCard }}">
+            <div style="width:44px;height:44px;border-radius:12px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.4"/></svg></div>
+            <div style="flex:1"><div style="display:flex;align-items:center;gap:7px;font-size:15px;font-weight:700">Userbot (Kuzatuv)<span style="font-size:10px;font-weight:700;color:#d97706;background:rgba(217,119,6,.12);padding:2px 7px;border-radius:6px">Rozilik talab</span></div><div style="font-size:12.5px;color:var(--muted);margin-top:2px;line-height:1.45">Faqat rozilik berilgan targetlar uchun story va faollik kuzatuvi.</div></div>
+            <div style="{{ ubSwitch }}"><span style="{{ ubKnob }}"></span></div>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- STEP 5 -->
+        <sc-if value="{{ is5 }}" hint-placeholder-val="{{ false }}">
+        <div>
+          <div style="font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em">QADAM 5 / 5</div>
+          <h2 style="margin:7px 0 6px;font-size:24px;font-weight:800;letter-spacing:-.025em">Modullarni tanlash</h2>
+          <p style="margin:0 0 18px;font-size:14px;color:var(--muted);line-height:1.55">Profilingizga mos presetni tanlang — modullarni keyin moslashtirishingiz mumkin.</p>
+
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:22px">
+            <sc-for list="{{ presets }}" as="p" hint-placeholder-count="3">
+              <div onClick="{{ p.tap }}" style="{{ p.card }}">
+                <div style="font-size:22px">{{ p.icon }}</div>
+                <div style="font-size:14.5px;font-weight:700;margin-top:7px">{{ p.title }}</div>
+                <div style="font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.4">{{ p.desc }}</div>
+              </div>
+            </sc-for>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px">
+            <sc-for list="{{ modules }}" as="m" hint-placeholder-count="7">
+              <div onClick="{{ m.tap }}" style="{{ m.row }}">
+                <div style="font-size:13.5px;font-weight:600">{{ m.label }}</div>
+                <div style="{{ m.switch }}"><span style="{{ m.knob }}"></span></div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        </sc-if>
+
+        <!-- DONE -->
+        <sc-if value="{{ done }}" hint-placeholder-val="{{ false }}">
+        <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px">
+          <div style="width:84px;height:84px;border-radius:50%;background:rgba(34,197,94,.13);display:flex;align-items:center;justify-content:center;animation:checkPop .5s ease"><div style="width:60px;height:60px;border-radius:50%;background:#22c55e;display:flex;align-items:center;justify-content:center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 6"/></svg></div></div>
+          <h2 style="margin:22px 0 6px;font-size:25px;font-weight:800;letter-spacing:-.025em">Tayyor, {{ wsName }}! 🎉</h2>
+          <p style="margin:0;font-size:14px;color:var(--muted);max-width:380px;line-height:1.55">Ish maydoningiz sozlandi. {{ chanCount }} kanal ulandi, {{ modCount }} modul yoqildi. Endi birinchi postni yarating.</p>
+          <a href="RichText Composer.dc.html" style="margin-top:26px;display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:12px;background:var(--accent);color:#fff;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 8px 22px rgba(34,158,217,.4)" style-hover="background:var(--accent-2)">Boshqaruv paneliga o'tish<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        </div>
+        </sc-if>
+
+      </div>
+
+      <!-- FOOTER NAV -->
+      <sc-if value="{{ showFooter }}" hint-placeholder-val="{{ true }}">
+      <div style="flex:none;display:flex;align-items:center;gap:12px;padding:16px 40px;border-top:1px solid var(--border)">
+        <sc-if value="{{ canBack }}" hint-placeholder-val="{{ false }}"><button onClick="{{ back }}" style="padding:11px 18px;border-radius:11px;border:1px solid var(--border-2);background:var(--card);color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer" style-hover="background:var(--card-2);color:var(--text)">← Orqaga</button></sc-if>
+        <div style="flex:1"></div>
+        <sc-if value="{{ canSkip }}" hint-placeholder-val="{{ false }}"><button onClick="{{ next }}" style="padding:11px 16px;border-radius:11px;border:none;background:transparent;color:var(--muted);font-size:13.5px;font-weight:600;cursor:pointer" style-hover="color:var(--text)">O'tkazib yuborish</button></sc-if>
+        <button onClick="{{ next }}" style="{{ nextBtn }}">{{ nextLabel }}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+      </div>
+      </sc-if>
+
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = {
+    step:1, ws:'', token:'', botStatus:'idle',
+    chanInput:'', chans:[],
+    biz:false, ub:false,
+    preset:null,
+    mods:{kontent:true, ai:false, inbox:false, mod:false, analytics:true, kuzatuv:false, crm:false},
+    done:false
+  };
+  MODMETA = [
+    {k:'kontent',label:'Kontent rejalashtirish'},
+    {k:'ai',label:'AI Chatbot'},
+    {k:'inbox',label:'Inbox / Handoff'},
+    {k:'mod',label:'Moderatsiya'},
+    {k:'analytics',label:'Analitika'},
+    {k:'kuzatuv',label:'Kuzatuv (Userbot)'},
+    {k:'crm',label:'CRM'}
+  ];
+  PRESETS = [
+    {k:'creator', icon:'🎨', title:'Creator', desc:'Kontent + analitika', mods:{kontent:true,ai:true,inbox:false,mod:false,analytics:true,kuzatuv:false,crm:false}},
+    {k:'smb', icon:'🏢', title:'SMB', desc:'Sotuv + mijozlar', mods:{kontent:true,ai:true,inbox:true,mod:false,analytics:true,kuzatuv:false,crm:true}},
+    {k:'community', icon:'👥', title:'Community', desc:'Guruh + moderatsiya', mods:{kontent:true,ai:false,inbox:true,mod:true,analytics:true,kuzatuv:true,crm:false}}
+  ];
+
+  setRootRef = (el) => { if(el) this.rootEl=el; };
+  toggleTheme = () => { if(this.rootEl) this.rootEl.dataset.theme = this.rootEl.dataset.theme==='dark'?'light':'dark'; };
+
+  setWs = (e)=>this.setState({ws:e.target.value});
+  setToken = (e)=>this.setState({token:e.target.value, botStatus:'idle'});
+  pasteSample = ()=>{ this.setState({token:'0000000000:SAMPLE_TOKEN_NOT_A_REAL_BOT_000000', botStatus:'idle'}); };
+  verifyBot = ()=>{ if(!this.state.token.trim()||this.state.botStatus==='checking') return; this.setState({botStatus:'checking'}); clearTimeout(this._t); this._t=setTimeout(()=>this.setState({botStatus:'ok'}),1300); };
+
+  setChan = (e)=>this.setState({chanInput:e.target.value});
+  addChan = ()=>{ let v=this.state.chanInput.trim(); if(!v) return; if(v[0]!=='@') v='@'+v; const name=v.slice(1).replace(/_/g,' ').replace(/\b\w/g,m=>m.toUpperCase()); this.setState(s=>({chans:[...s.chans,{h:v,name}], chanInput:''})); };
+
+  toggleBiz = ()=>this.setState(s=>({biz:!s.biz}));
+  toggleUb = ()=>this.setState(s=>({ub:!s.ub}));
+  toggleMod = (k)=>this.setState(s=>({mods:{...s.mods,[k]:!s.mods[k]}, preset:null}));
+  pickPreset = (p)=>this.setState({preset:p.k, mods:{...p.mods}});
+
+  goStep = (n)=>{ if(n<=this.maxReached()) this.setState({step:n, done:false}); };
+  maxReached(){ return this._maxR||1; }
+  canNext(){ const s=this.state; if(s.step===1) return s.ws.trim().length>0; if(s.step===2) return s.botStatus==='ok'; if(s.step===3) return s.chans.length>0; return true; }
+  next = ()=>{ if(!this.canNext()) return; const s=this.state; if(s.step>=5){ this.setState({done:true}); return; } const n=s.step+1; this._maxR=Math.max(this.maxReached(),n); this.setState({step:n}); };
+  back = ()=>{ if(this.state.done){ this.setState({done:false}); return;} if(this.state.step>1) this.setState({step:this.state.step-1}); };
+
+  renderVals(){
+    const s=this.state;
+    this._maxR=Math.max(this._maxR||1, s.step);
+    const SW_ON='width:42px;height:24px;border-radius:13px;position:relative;flex:none;transition:.2s;background:var(--accent)';
+    const SW_OFF='width:42px;height:24px;border-radius:13px;position:relative;flex:none;transition:.2s;background:var(--border-2)';
+    const KN=(on)=>'position:absolute;top:2px;left:'+(on?'20px':'2px')+';width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)';
+
+    const stepDefs=[
+      {n:1,label:'Workspace',desc:'Nom va til'},
+      {n:2,label:'Bot ulash',desc:'BotFather token'},
+      {n:3,label:'Kanal',desc:'Bot admin'},
+      {n:4,label:"Qo'shimcha",desc:'Business / Userbot'},
+      {n:5,label:'Modullar',desc:'Preset tanlash'}
+    ];
+    const steps=stepDefs.map(d=>{
+      const done = s.done || d.n < s.step;
+      const active = !s.done && d.n===s.step;
+      const dot = done
+        ? 'width:30px;height:30px;border-radius:50%;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none'
+        : (active
+          ? 'width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);border:2px solid #fff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none'
+          : 'width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);color:rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none');
+      return {...d, done, showNum:!done, go:()=>this.goStep(d.n), dot, line:d.n<5, lineStyle:'width:2px;flex:1;min-height:14px;margin:3px 0;background:'+(done?'#fff':'rgba(255,255,255,.2)'),
+        labelStyle:'font-size:14px;font-weight:'+(active?'700':'600')+';color:'+((active||done)?'#fff':'rgba(255,255,255,.7)')};
+    });
+
+    const presets=this.PRESETS.map(p=>({...p, tap:()=>this.pickPreset(p),
+      card:'cursor:pointer;border-radius:14px;padding:15px 14px;text-align:left;transition:.15s;border:1.5px solid '+(s.preset===p.k?'var(--accent)':'var(--border)')+';background:'+(s.preset===p.k?'var(--accent-soft)':'var(--card)')}));
+    const modules=this.MODMETA.map(m=>{ const on=s.mods[m.k]; return {...m, tap:()=>this.toggleMod(m.k),
+      row:'display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:12px;cursor:pointer;border:1px solid '+(on?'var(--accent)':'var(--border)')+';background:'+(on?'var(--accent-soft)':'var(--card)'),
+      switch:(on?SW_ON:SW_OFF), knob:KN(on)}; });
+
+    const wsSuggest=['UzDev Media','Startup UZ','Tech Hub'].map(t=>({t, tap:()=>this.setState({ws:t})}));
+    const adminSteps=[
+      {n:1,t:'Kanal sozlamalari → Administratorlar bo\'limini oching.'},
+      {n:2,t:'@uzdev_assistant_bot ni qidiring va administrator qiling.'},
+      {n:3,t:'"Xabarlarni boshqarish" ruxsatini yoqing.'}
+    ];
+
+    const checking = s.botStatus==='checking';
+    const botOk = s.botStatus==='ok';
+    const verifyBase='display:flex;align-items:center;gap:7px;padding:12px 16px;border-radius:11px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid var(--accent);';
+    const verifyBtn = botOk
+      ? verifyBase+'background:rgba(34,197,94,.12);border-color:#22c55e;color:#16a34a'
+      : verifyBase+'background:var(--accent);color:#fff';
+
+    const canN=this.canNext();
+    const nextBtn='display:flex;align-items:center;gap:8px;padding:11px 22px;border-radius:11px;border:none;font-size:13.5px;font-weight:700;transition:.15s;'+(canN?'background:var(--accent);color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(34,158,217,.38)':'background:var(--card-2);color:var(--subtle);cursor:not-allowed');
+
+    const swCard=(on)=>'display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;cursor:pointer;margin-bottom:11px;transition:.15s;border:1.5px solid '+(on?'var(--accent)':'var(--border)')+';background:'+(on?'var(--accent-soft)':'var(--card)');
+    const enabledMods=this.MODMETA.filter(m=>s.mods[m.k]).length;
+
+    return {
+      setRootRef:this.setRootRef, toggleTheme:this.toggleTheme, steps,
+      progress: (s.done?100:(s.step-1)/5*100+10)+'%',
+      is1:!s.done&&s.step===1, is2:!s.done&&s.step===2, is3:!s.done&&s.step===3, is4:!s.done&&s.step===4, is5:!s.done&&s.step===5, done:s.done,
+      ws:s.ws, setWs:this.setWs, wsSuggest, wsName:s.ws.trim()||'UzDev Media',
+      token:s.token, setToken:this.setToken, pasteSample:this.pasteSample, verifyBot:this.verifyBot,
+      checking, botOk, verifyBtn, verifyLabel: checking?'Tekshirilmoqda…':(botOk?'Ulandi':'Tekshirish'),
+      chanInput:s.chanInput, setChan:this.setChan, addChan:this.addChan, chans:s.chans, hasChans:s.chans.length>0, adminSteps,
+      toggleBiz:this.toggleBiz, toggleUb:this.toggleUb,
+      bizCard:swCard(s.biz), bizSwitch:(s.biz?SW_ON:SW_OFF), bizKnob:KN(s.biz),
+      ubCard:swCard(s.ub), ubSwitch:(s.ub?SW_ON:SW_OFF), ubKnob:KN(s.ub),
+      presets, modules,
+      back:this.back, next:this.next, canBack: s.step>1||s.done, canSkip: !s.done && s.step===4,
+      nextBtn, nextLabel: s.step>=5?'Yakunlash':'Davom etish', showFooter:!s.done,
+      chanCount:s.chans.length, modCount:enabledMods
+    };
+  }
+}
+</script>
+</body>
+</html>
