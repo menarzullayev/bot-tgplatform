@@ -10,16 +10,17 @@ vaqtinchalik ulanadi::
 
     result = await call_raw(token, "sendRichMessage", {"chat_id": 1, "rich": ...})
 
-``httpx`` to'liq type-hint'langan, shuning uchun modul-darajada import qilish
+``aiohttp`` to'liq type-hint'langan, shuning uchun modul-darajada import qilish
 xavfsiz. Import paytida hech qanday tarmoq chaqiruvi bo'lmaydi: HTTP client har
 bir ``call_raw`` chaqiruvida lazy yaratiladi va yopiladi.
 """
 
 from __future__ import annotations
 
+import json
 from typing import Any
 
-import httpx
+import aiohttp
 
 __all__ = ["TelegramRawAPIError", "call_raw"]
 
@@ -71,23 +72,31 @@ async def call_raw(
     """
     url = f"{_API_BASE}/bot{bot_token}/{method}"
 
+    # per-operation limits, not one total deadline: a slow but progressing upload must not be cut
+    timeout = aiohttp.ClientTimeout(total=None, connect=request_timeout, sock_read=request_timeout)
     try:
-        async with httpx.AsyncClient(timeout=request_timeout) as client:
-            response = await client.post(url, json=params)
-    except httpx.HTTPError as exc:
+        async with (
+            aiohttp.ClientSession(timeout=timeout, trust_env=True) as session,
+            session.post(url, json=params, allow_redirects=False) as response,
+        ):
+            status = response.status
+            body = await response.read()
+    except (aiohttp.ClientError, TimeoutError, OSError, ValueError) as exc:
+        # aiohttp puts the request URL, which holds the bot token, into some error texts
+        reason = f"{type(exc).__name__}: {exc}".replace(bot_token, "***")
         raise TelegramRawAPIError(
-            f"RAW Bot API '{method}' transport xatosi: {exc}",
+            f"RAW Bot API '{method}' transport xatosi: {reason}",
             method=method,
-        ) from exc
+        ) from None
 
     try:
-        payload: dict[str, Any] = response.json()
+        payload: dict[str, Any] = json.loads(body)
     except ValueError as exc:
         raise TelegramRawAPIError(
             f"RAW Bot API '{method}' javobini JSON sifatida o'qib bo'lmadi "
-            f"(HTTP {response.status_code}).",
+            f"(HTTP {status}).",
             method=method,
-            error_code=response.status_code,
+            error_code=status,
         ) from exc
 
     if not payload.get("ok", False):

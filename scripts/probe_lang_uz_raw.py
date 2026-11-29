@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-import httpx
+import aiohttp
 import sqlalchemy as sa
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,9 +41,12 @@ LANG = "uz"
 
 async def _call_raw_full(token: str, method: str, params: dict[str, Any]) -> dict[str, Any]:
     url = f"https://api.telegram.org/bot{token}/{method}"
-    async with httpx.AsyncClient(timeout=60.0) as client:
-        resp = await client.post(url, json=params)
-        return resp.json()
+    timeout = aiohttp.ClientTimeout(total=60.0)
+    async with (
+        aiohttp.ClientSession(timeout=timeout, trust_env=True) as session,
+        session.post(url, json=params, allow_redirects=False) as resp,
+    ):
+        return await resp.json(content_type=None)
 
 
 async def _load_bot_token_and_tenant() -> tuple[str, int, str, dict[str, Any]]:
