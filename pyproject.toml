@@ -2,7 +2,7 @@
 name = "tgplatform"
 version = "0.1.0"
 description = "All-in-one multi-tenant Telegram SaaS platform (bot + userbot + business + mini app)"
-requires-python = ">=3.12"
+requires-python = ">=3.14"
 dependencies = [
     "sqlalchemy[asyncio]>=2.1.9",
     "alembic>=1.20.1",
@@ -53,7 +53,7 @@ packages = ["src/tgplatform"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py314"
 src = ["src", "tests"]
 
 [tool.ruff.lint]
@@ -67,7 +67,7 @@ ignore = ["B008"]  # FastAPI Depends() in defaults
 "src/tgplatform/bot/middlewares/raw_capture.py" = ["ASYNC240"]
 
 [tool.mypy]
-python_version = "3.12"
+python_version = "3.14"
 strict = true
 plugins = ["pydantic.mypy"]
 mypy_path = "src"
