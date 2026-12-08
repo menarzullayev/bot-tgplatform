@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from tgplatform.core.analytics.charts import render_bar_chart, render_stats_png
-from tgplatform.core.analytics.service import StatsResult
+from tgplatform.modules.analytics.domain.results import StatsResult
+from tgplatform.modules.analytics.infrastructure.charts import render_bar_chart, render_stats_png
 
 _PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
 

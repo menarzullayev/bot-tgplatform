@@ -12,10 +12,10 @@ from aiogram.filters import Command
 from aiogram.types import BufferedInputFile, CallbackQuery, Message
 
 from tgplatform.bot.keyboards.menu import MODULES, NAV_PREFIX, build_back_button, build_main_menu
-from tgplatform.core.analytics.charts import render_stats_png
-from tgplatform.core.analytics.service import stats
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.tenancy import TenantContext
+from tgplatform.modules.analytics.infrastructure.charts import render_stats_png
+from tgplatform.modules.analytics.infrastructure.service import stats
 
 __all__ = ["router"]
 

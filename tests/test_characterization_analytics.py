@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.analytics.service import stats
+from tgplatform.modules.analytics.infrastructure.service import stats
 
 RESULT_KEYS = {
     "chat_id",

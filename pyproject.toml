@@ -129,3 +129,12 @@ name = "linked_accounts: infrastructure does not import presentation"
 type = "forbidden"
 source_modules = ["tgplatform.modules.linked_accounts.infrastructure"]
 forbidden_modules = ["tgplatform.modules.linked_accounts.presentation"]
+
+[[tool.importlinter.contracts]]
+name = "analytics: domain has no outer-layer imports"
+type = "forbidden"
+source_modules = ["tgplatform.modules.analytics.domain"]
+forbidden_modules = [
+    "tgplatform.modules.analytics.infrastructure",
+    "tgplatform.modules.analytics.presentation",
+]

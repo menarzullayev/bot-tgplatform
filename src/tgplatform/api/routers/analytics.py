@@ -9,7 +9,8 @@ from __future__ import annotations
 from fastapi import APIRouter
 
 from tgplatform.api.deps import SessionDep, TenantDep
-from tgplatform.core.analytics.service import StatsResult, stats
+from tgplatform.modules.analytics.domain.results import StatsResult
+from tgplatform.modules.analytics.infrastructure.service import stats
 
 router = APIRouter(prefix="/analytics", tags=["analytics"])
 

@@ -11,7 +11,7 @@ from io import BytesIO
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
-    from tgplatform.core.analytics.service import StatsResult
+    from tgplatform.modules.analytics.infrastructure.service import StatsResult
 
 
 # Dizayn tokenlari (claudeDesign/tgplatform :root bilan bir xil).
