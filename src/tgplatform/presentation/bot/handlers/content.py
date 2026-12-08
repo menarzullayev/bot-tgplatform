@@ -1,6 +1,6 @@
 """RichText post buyrug'i — ``content.PostRepo`` dan post olib kanalga yuborish.
 
-Buyruq: ``/post <post_id>`` — DB'dagi :class:`~tgplatform.core.models.content.Post`
+Buyruq: ``/post <post_id>`` — DB'dagi :class:`~tgplatform.shared.models.content.Post`
 ni o'qiydi va uning ``PostTarget`` lari bo'yicha bog'langan kanallarga aiogram
 orqali yuboradi (``body_text`` + ``entities`` + ``parse_mode``). Yuborilgach har
 bir ``PostTarget.sent_message_id`` / ``sent_at`` yangilanadi va post holati
@@ -28,7 +28,8 @@ from aiogram import Bot, Router
 from aiogram.filters import Command, CommandObject
 from aiogram.types import Message, MessageEntity
 
-from tgplatform.core.models.content import (
+from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.content import (
     Channel,
     ChannelRepo,
     Post,
@@ -37,7 +38,6 @@ from tgplatform.core.models.content import (
     PostTarget,
     PostTargetRepo,
 )
-from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]

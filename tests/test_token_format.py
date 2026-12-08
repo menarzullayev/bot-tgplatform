@@ -6,7 +6,7 @@ import re
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.models.refs import (
+from tgplatform.shared.models.refs import (
     RESERVED_VANITY,
     VANITY_SOURCE,
     VanityError,

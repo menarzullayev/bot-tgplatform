@@ -11,14 +11,14 @@ from typing import Annotated
 from fastapi import APIRouter
 from pydantic import BaseModel, Field
 
-from tgplatform.core.models.billing import (
+from tgplatform.modules.billing.application.stars import add_stars, check_quota
+from tgplatform.presentation.api.deps import SessionDep, TenantDep, require_role
+from tgplatform.shared.models.billing import (
     StarLedgerRepo,
     Subscription,
     SubscriptionRepo,
     SubscriptionStatus,
 )
-from tgplatform.modules.billing.application.stars import add_stars, check_quota
-from tgplatform.presentation.api.deps import SessionDep, TenantDep, require_role
 from tgplatform.shared.tenancy import TenantContext, UserRole
 
 router = APIRouter(prefix="/billing", tags=["billing"])

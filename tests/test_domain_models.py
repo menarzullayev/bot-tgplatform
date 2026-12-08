@@ -28,7 +28,7 @@ MODULES = [
 
 
 def _repos_in(module_name: str) -> list[type[BaseRepository[Any]]]:
-    mod = importlib.import_module(f"tgplatform.core.models.{module_name}")
+    mod = importlib.import_module(f"tgplatform.shared.models.{module_name}")
     return [
         obj
         for _, obj in inspect.getmembers(mod, inspect.isclass)

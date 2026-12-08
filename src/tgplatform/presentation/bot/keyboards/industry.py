@@ -6,7 +6,7 @@ from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
 from tgplatform.core.i18n import t
 from tgplatform.core.i18n.industry_emojis import industry_icon_id, industry_ui_icon_id
-from tgplatform.core.templates import INDUSTRIES, IndustryCode, get_template
+from tgplatform.shared.templates import INDUSTRIES, IndustryCode, get_template
 
 INDUSTRY_PREFIX = "ind:"
 

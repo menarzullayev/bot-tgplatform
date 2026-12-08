@@ -17,14 +17,6 @@ from aiogram.types import CallbackQuery, Message
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.core.i18n import DEFAULT_LANG, get_user_lang, t
-from tgplatform.core.models.refs import (
-    DEFAULT_REF_SOURCE,
-    REF_PREFIX,
-    create_ref,
-    set_active_tenant,
-)
-from tgplatform.core.models.signup import SignupRequestRepo, SignupStatus
-from tgplatform.core.templates import IndustryCode, get_template
 from tgplatform.modules.signup.application.auto import (
     ApprovalOutcome,
     process_signup_request,
@@ -39,6 +31,14 @@ from tgplatform.presentation.bot.keyboards.intent import (
 from tgplatform.presentation.bot.routing import resolve_lang
 from tgplatform.presentation.bot.states.signup import Signup
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.refs import (
+    DEFAULT_REF_SOURCE,
+    REF_PREFIX,
+    create_ref,
+    set_active_tenant,
+)
+from tgplatform.shared.models.signup import SignupRequestRepo, SignupStatus
+from tgplatform.shared.templates import IndustryCode, get_template
 from tgplatform.shared.tenancy import AuditLog, TenantContext, TenantRepo, UserRole
 from tgplatform.shared.tenancy.models import TenantUser
 

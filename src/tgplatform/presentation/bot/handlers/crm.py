@@ -24,13 +24,13 @@ from aiogram import F, Router
 from aiogram.filters import Command
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
-from tgplatform.core.models.crm import (
+from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.crm import (
     Contact,
     ContactRepo,
     ContactTag,
     Tag,
 )
-from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]

@@ -360,7 +360,7 @@ class Membership:
 async def list_user_memberships(session: AsyncSession, telegram_id: int) -> list[Membership]:
     """Foydalanuvchi a'zo bo'lgan barcha tenant'lar (staff yoki mijoz sifatida)."""
     # Staff a'zoligi: TenantUser
-    from tgplatform.core.models.crm import Contact
+    from tgplatform.shared.models.crm import Contact
     from tgplatform.shared.tenancy.models import Tenant, TenantUser
 
     staff = (

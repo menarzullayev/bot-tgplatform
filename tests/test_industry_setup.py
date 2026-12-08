@@ -13,12 +13,12 @@ from tgplatform.core.i18n.industry_emojis import (
     load_industry_emoji_manifest,
     load_manifest,
 )
-from tgplatform.core.templates import INDUSTRIES, IndustryCode
 from tgplatform.presentation.bot.keyboards.industry import (
     POPULAR_INDUSTRIES,
     build_industry_confirm_kb,
     build_setup_industry_kb,
 )
+from tgplatform.shared.templates import INDUSTRIES, IndustryCode
 
 
 @pytest_asyncio.fixture(autouse=True)

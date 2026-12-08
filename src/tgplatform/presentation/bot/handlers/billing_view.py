@@ -1,9 +1,9 @@
 """Billing ko'rinishi — ``/balance`` Stars balansi + kvota o'lchagichlari + plan.
 
 Bu modul faqat **ko'rinish** (read-only): tenant'ning Telegram Stars balansi
-(:class:`~tgplatform.core.models.billing.StarLedger`), joriy obuna plani/holati
-(:class:`~tgplatform.core.models.billing.Subscription`) va joriy hisob davridagi
-foydalanish kvotalari (:class:`~tgplatform.core.models.billing.UsageCounter`)
+(:class:`~tgplatform.shared.models.billing.StarLedger`), joriy obuna plani/holati
+(:class:`~tgplatform.shared.models.billing.Subscription`) va joriy hisob davridagi
+foydalanish kvotalari (:class:`~tgplatform.shared.models.billing.UsageCounter`)
 matn progress-bar sifatida ko'rsatiladi.
 
 Oqim:
@@ -36,14 +36,14 @@ from aiogram.types import (
 )
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.models.billing import (
+from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.billing import (
     StarLedgerRepo,
     Subscription,
     SubscriptionRepo,
     UsageCounter,
     UsageCounterRepo,
 )
-from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]

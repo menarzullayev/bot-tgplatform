@@ -9,7 +9,7 @@ va inline tugmalar orqali o'zgartirishga imkon beradi:
     himoya toifalari (:mod:`tgplatform.modules.ai.domain.guardrails` dan) ham ko'rsatiladi;
     foydalanuvchi qo'shimcha mavzu qo'sha oladi yoki ro'yxatni tozalaydi;
   * **Hujjat yuklash** — foydalanuvchi botga fayl yuborsa, u bilim bazasiga
-    (:class:`~tgplatform.core.models.knowledge.KbDocumentRepo`) ``source_type=doc``,
+    (:class:`~tgplatform.shared.models.knowledge.KbDocumentRepo`) ``source_type=doc``,
     ``status=pending`` bilan yoziladi (indekslash keyingi bosqichda).
 
 Saqlash: AI sozlamalari tenant-darajadagi :attr:`Tenant.settings` JSON ichida
@@ -41,14 +41,14 @@ from aiogram.types import (
     Message,
 )
 
-from tgplatform.core.models.knowledge import (
+from tgplatform.modules.ai.domain import guardrails
+from tgplatform.presentation.bot.states.ai_config import AiConfigStates
+from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.knowledge import (
     KbDocumentRepo,
     KbDocumentStatus,
     KbSourceType,
 )
-from tgplatform.modules.ai.domain import guardrails
-from tgplatform.presentation.bot.states.ai_config import AiConfigStates
-from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import Tenant, TenantContext, TenantRepo
 
 __all__ = ["router"]

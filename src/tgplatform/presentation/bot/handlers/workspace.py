@@ -13,10 +13,10 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
 from tgplatform.core.i18n import DEFAULT_LANG, t
-from tgplatform.core.models.refs import Membership, list_user_memberships, set_active_tenant
 from tgplatform.presentation.bot.routing import resolve_lang, resolve_start_view
 from tgplatform.presentation.bot.start_dispatch import deliver_start_view
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.refs import Membership, list_user_memberships, set_active_tenant
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]

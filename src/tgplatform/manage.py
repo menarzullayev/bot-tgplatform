@@ -32,7 +32,6 @@ from typing import Any
 
 import sqlalchemy as sa
 
-from tgplatform.core.models.content import ChannelRepo
 from tgplatform.modules.userbot.infrastructure.local_store import (
     clear_login_state,
     list_accounts,
@@ -46,6 +45,7 @@ from tgplatform.modules.userbot.infrastructure.local_store import (
 )
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.session import init_engine, session_scope
+from tgplatform.shared.models.content import ChannelRepo
 from tgplatform.shared.tenancy import BotKind, TenantBotRepo, TenantRepo
 from tgplatform.shared.tenancy.models import Tenant, TenantBot
 
@@ -567,15 +567,15 @@ async def cmd_approve_signup(args: argparse.Namespace) -> None:
     """
     from datetime import UTC, datetime
 
-    from tgplatform.core.models.refs import (
+    from tgplatform.shared.models.refs import (
         DEFAULT_REF_SOURCE,
         REF_PREFIX,
         create_ref,
         set_active_tenant,
     )
-    from tgplatform.core.models.signup import SignupRequest, SignupStatus
-    from tgplatform.core.templates import IndustryCode, get_template
+    from tgplatform.shared.models.signup import SignupRequest, SignupStatus
     from tgplatform.shared.raw_api.telegram import call_raw
+    from tgplatform.shared.templates import IndustryCode, get_template
     from tgplatform.shared.tenancy import AuditLog
 
     req_id: int = args.id

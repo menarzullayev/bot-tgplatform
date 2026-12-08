@@ -11,7 +11,6 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Chat, Message, User
 
 from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, set_user_lang, t
-from tgplatform.core.models.invite import TOKEN_PREFIX, ConsumeOutcome, consume_token
 from tgplatform.modules.linked_accounts.domain.root import is_root_admin
 from tgplatform.modules.platform_setup.application.setup_mode import (
     SETUP_PLACEHOLDER_TENANT_ID,
@@ -29,6 +28,7 @@ from tgplatform.presentation.bot.routing import resolve_start_view
 from tgplatform.presentation.bot.start_dispatch import deliver_start_view
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.invite import TOKEN_PREFIX, ConsumeOutcome, consume_token
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["_apply_language_choice_from_user", "router"]

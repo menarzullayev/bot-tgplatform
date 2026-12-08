@@ -13,14 +13,14 @@ from aiogram.filters import Command, CommandObject
 from aiogram.types import Message
 
 from tgplatform.core.i18n import DEFAULT_LANG, t
-from tgplatform.core.models.invite import (
+from tgplatform.presentation.bot.routing import get_user_role, resolve_lang
+from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.invite import (
     DEFAULT_TTL_DAYS,
     TOKEN_PREFIX,
     InviteTokenRepo,
     create_token,
 )
-from tgplatform.presentation.bot.routing import get_user_role, resolve_lang
-from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext, UserRole
 
 __all__ = ["router"]

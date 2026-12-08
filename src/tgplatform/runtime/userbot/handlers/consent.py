@@ -26,11 +26,11 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, Literal
 
-from tgplatform.core.models.sessions import (
+from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.sessions import (
     MonitorStatus,
     MonitorTargetRepo,
 )
-from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy.context import TenantContext
 from tgplatform.shared.tenancy.models import AuditLog
 
@@ -223,7 +223,7 @@ class ConsentCommandHandler:
         return "\n".join(lines)
 
     async def cmd_status(self, target: TargetRef) -> str:
-        from tgplatform.core.models.sessions import MonitorStateRepo
+        from tgplatform.shared.models.sessions import MonitorStateRepo
 
         async with session_scope() as session:
             target_repo = MonitorTargetRepo(session, tenant_id=self.ctx.tenant_id)

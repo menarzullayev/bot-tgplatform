@@ -22,7 +22,7 @@ from tgplatform.core.i18n.industry_emojis import (
     industry_ui_icon_id,
     load_industry_emoji_manifest,
 )
-from tgplatform.core.templates import INDUSTRIES
+from tgplatform.shared.templates import INDUSTRIES
 
 SEED_DIR = ROOT / "src/tgplatform/core/i18n/seed/industry_emojis"
 CATALOG_PATH = SEED_DIR / "RestrictedEmoji.json"

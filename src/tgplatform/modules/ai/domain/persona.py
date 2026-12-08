@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from tgplatform.core.i18n import t
-from tgplatform.core.templates import IndustryCode, PersonaTone, get_template
+from tgplatform.shared.templates import IndustryCode, PersonaTone, get_template
 
 __all__ = [
     "build_tenant_system_prompt",

@@ -32,14 +32,14 @@ import random
 import tempfile
 from typing import Any
 
-from tgplatform.core.models.sessions import (
+from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.sessions import (
     MonitorStateRepo,
     MonitorStatus,
     MonitorTarget,
     MonitorTargetRepo,
     StoryEventRepo,
 )
-from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy.context import TenantContext
 
 __all__ = ["StoryMonitor", "filter_new_story_ids"]

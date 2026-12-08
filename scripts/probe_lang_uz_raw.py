@@ -21,8 +21,8 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pyrogram import Client
 from pyrogram.raw.functions.messages import GetBotCallbackAnswer
-
 from tgplatform.bot.routing import resolve_start_view
+
 from tgplatform.core.i18n import load_catalog, seed_translations
 from tgplatform.core.i18n.models import UserLocale
 from tgplatform.modules.platform_setup.application.setup_mode import SETUP_PLACEHOLDER_TENANT_ID
@@ -190,6 +190,7 @@ async def probe_e2e_live() -> dict[str, Any]:
 async def _picker_params(chat_id: int, telegram_lang: str) -> dict[str, Any]:
     from tgplatform.bot.keyboards.language import build_language_keyboard
     from tgplatform.bot.language_picker import build_language_picker_html
+
     from tgplatform.shared.telegram.rich_message import markup_to_api_dict
 
     html = build_language_picker_html(subject_id=chat_id, telegram_lang=telegram_lang)

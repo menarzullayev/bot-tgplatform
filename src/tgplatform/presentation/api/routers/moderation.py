@@ -11,7 +11,8 @@ from typing import Annotated
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 
-from tgplatform.core.models.moderation import (
+from tgplatform.presentation.api.deps import SessionDep, TenantDep, require_role
+from tgplatform.shared.models.moderation import (
     Ban,
     BanRepo,
     ModGroup,
@@ -19,7 +20,6 @@ from tgplatform.core.models.moderation import (
     Whitelist,
     WhitelistRepo,
 )
-from tgplatform.presentation.api.deps import SessionDep, TenantDep, require_role
 from tgplatform.shared.tenancy import TenantContext, UserRole
 
 router = APIRouter(prefix="/moderation", tags=["moderation"])

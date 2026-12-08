@@ -3,7 +3,7 @@
 `project01/osint_bot/core/pricing.py` mantiqini (bepul limit/quota, har qo'shimcha
 foydalanish uchun haq yechib olish, Stars balansini to'ldirish) tenant-scoped, async
 va DB-agnostik holatda qayta yozadi. Global state, to'g'ridan-to'g'ri SQL yoki sqlite
-ulanishi yo'q — faqat `tgplatform.core.models.billing` repolari ishlatiladi.
+ulanishi yo'q — faqat `tgplatform.shared.models.billing` repolari ishlatiladi.
 
 Asosiy funksiyalar (barchasi sof, tashqi I/O yoki tarmoq chaqiruvisiz):
     - check_quota(session, tenant_id, metric, amount=1) -> bool
@@ -20,7 +20,7 @@ from datetime import UTC, datetime
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.models.billing import (
+from tgplatform.shared.models.billing import (
     StarLedger,
     StarLedgerRepo,
     UsageCounterRepo,

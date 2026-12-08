@@ -14,9 +14,9 @@ from typing import Any
 from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject, Update, User
 
-from tgplatform.core.models.crm import ContactRepo
 from tgplatform.modules.platform_setup.application.setup_mode import SETUP_PLACEHOLDER_TENANT_ID
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.crm import ContactRepo
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["ProfileCaptureMiddleware"]

@@ -25,14 +25,14 @@ from enum import StrEnum
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.models.refs import (
+from tgplatform.shared.models.refs import (
     DEFAULT_REF_SOURCE,
     RESERVED_VANITY,
     create_ref,
     set_active_tenant,
 )
-from tgplatform.core.models.signup import SignupRequest, SignupRequestRepo, SignupStatus
-from tgplatform.core.templates import IndustryCode, get_template
+from tgplatform.shared.models.signup import SignupRequest, SignupRequestRepo, SignupStatus
+from tgplatform.shared.templates import IndustryCode, get_template
 from tgplatform.shared.tenancy import AuditLog, TenantRepo
 from tgplatform.shared.tenancy.context import UserRole
 from tgplatform.shared.tenancy.models import Tenant, TenantUser

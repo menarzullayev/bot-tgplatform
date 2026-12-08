@@ -7,7 +7,7 @@ from datetime import UTC, datetime, timedelta
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.models.invite import (
+from tgplatform.shared.models.invite import (
     ConsumeOutcome,
     InviteTokenRepo,
     consume_token,

@@ -45,13 +45,13 @@ from aiogram.types import (
 )
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.models.sessions import (
+from tgplatform.presentation.bot.states.monitor import MonitorAdd
+from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.sessions import (
     MonitorStateRepo,
     MonitorStatus,
     MonitorTargetRepo,
 )
-from tgplatform.presentation.bot.states.monitor import MonitorAdd
-from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 from tgplatform.shared.tenancy.models import AuditLog
 

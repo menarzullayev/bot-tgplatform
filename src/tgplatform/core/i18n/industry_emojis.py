@@ -7,7 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from tgplatform.core.templates import DEFAULT_INDUSTRY, IndustryCode
+from tgplatform.shared.templates import DEFAULT_INDUSTRY, IndustryCode
 
 __all__ = [
     "DEFAULT_INDUSTRY_EMOJI_PACK",

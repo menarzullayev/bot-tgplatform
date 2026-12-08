@@ -6,8 +6,6 @@ from datetime import UTC, datetime, timedelta
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.models.refs import set_active_tenant
-from tgplatform.core.models.signup import SignupRequest, SignupRequestRepo, SignupStatus
 from tgplatform.modules.signup.application.auto import (
     DEFAULT_RATE_LIMIT_24H,
     ApprovalOutcome,
@@ -17,6 +15,8 @@ from tgplatform.modules.signup.application.auto import (
     get_signup_mode,
     process_signup_request,
 )
+from tgplatform.shared.models.refs import set_active_tenant
+from tgplatform.shared.models.signup import SignupRequest, SignupRequestRepo, SignupStatus
 from tgplatform.shared.tenancy import TenantRepo
 from tgplatform.shared.tenancy.models import TenantUser
 
@@ -217,7 +217,7 @@ async def test_approve_does_not_disturb_unrelated_active_tenant(
     req = await _add_signup(session, pid, business="Bob Inc")  # applicant=APPLICANT
     await approve_signup_now(session, platform_tenant_id=pid, req=req)
     # APPLICANT_2 ning active_tenant o'zgarmagan (hech qanday spilllik yo'q)
-    from tgplatform.core.models.refs import UserActiveTenant, UserActiveTenantRepo
+    from tgplatform.shared.models.refs import UserActiveTenant, UserActiveTenantRepo
 
     rows = await UserActiveTenantRepo(session).find(UserActiveTenant.telegram_id == APPLICANT_2)
     assert len(rows) == 1 and rows[0].tenant_id == pid

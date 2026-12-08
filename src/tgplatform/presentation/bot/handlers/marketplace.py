@@ -14,12 +14,12 @@ from aiogram import F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 
-from tgplatform.core.models.crm import ContactRepo
-from tgplatform.core.models.refs import set_active_tenant
 from tgplatform.presentation.bot.keyboards.marketplace import MKT_ENTER_PREFIX
 from tgplatform.presentation.bot.routing import resolve_lang, resolve_start_view
 from tgplatform.presentation.bot.start_dispatch import deliver_start_view
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.crm import ContactRepo
+from tgplatform.shared.models.refs import set_active_tenant
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]

@@ -8,7 +8,7 @@ saqlanadi — qo'lda `tenant_id` filtri yozilmaydi.
 Natija MATNLI/RAQAMLI dict (chart EMAS): DAU/WAU/MAU, xabar hajmi (today/7d/30d/total),
 top-userlar (30k) va media taqsimoti (30k). Privacy-by-default: faqat metadata.
 
-Manbalar (tgplatform.core.models.analytics):
+Manbalar (tgplatform.shared.models.analytics):
 - DailyAggregate — xabar/aktiv-user agregatlari (uzoq muddatli)
 - EventLog       — media-tur taqsimoti (xom oqim, 30 kun)
 - Membership     — a'zo o'sishi (join/leave)
@@ -21,15 +21,6 @@ from typing import TYPE_CHECKING
 
 import sqlalchemy as sa
 
-from tgplatform.core.models.analytics import (
-    DailyAggregate,
-    DailyAggregateRepo,
-    EventLog,
-    EventLogRepo,
-    Membership,
-    MembershipAction,
-    MembershipRepo,
-)
 from tgplatform.modules.analytics.domain.results import (
     ActiveUsers,
     MemberGrowth,
@@ -37,6 +28,15 @@ from tgplatform.modules.analytics.domain.results import (
     MessageCounts,
     StatsResult,
     TopUser,
+)
+from tgplatform.shared.models.analytics import (
+    DailyAggregate,
+    DailyAggregateRepo,
+    EventLog,
+    EventLogRepo,
+    Membership,
+    MembershipAction,
+    MembershipRepo,
 )
 
 if TYPE_CHECKING:

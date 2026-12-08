@@ -1,7 +1,7 @@
 """``/post`` — RichText post composer FSM (HERO oqimi).
 
 Foydalanuvchini bosqichma-bosqich post yaratishga olib boradi va natijani
-:class:`~tgplatform.core.models.content.Post` sifatida (``draft`` / ``scheduled``)
+:class:`~tgplatform.shared.models.content.Post` sifatida (``draft`` / ``scheduled``)
 ``content.PostRepo`` ga saqlaydi. Tanlangan kanallar ``PostTargetRepo`` ga, rejaa
 ``ScheduleRepo`` ga yoziladi.
 
@@ -47,7 +47,9 @@ from aiogram.types import (
     MessageEntity,
 )
 
-from tgplatform.core.models.content import (
+from tgplatform.presentation.bot.states.post import PostFlow
+from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.models.content import (
     Channel,
     ChannelRepo,
     PostRepo,
@@ -55,8 +57,6 @@ from tgplatform.core.models.content import (
     PostTargetRepo,
     ScheduleRepo,
 )
-from tgplatform.presentation.bot.states.post import PostFlow
-from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]
