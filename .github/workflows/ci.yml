@@ -12,8 +12,7 @@ jobs:
   ci:
     uses: menarzullayev/.github/.github/workflows/ci-python.yml@v1.5
     with:
-      # Flat docs until PR4; tier-A files are checked from PR4 on.
-      required-files: false
+      required-files: true
       coverage-source: "src"
       diff-cover-min: 80
       # Layer contracts in [tool.importlinter] (modules/<feature>/{domain,application,infrastructure}).
