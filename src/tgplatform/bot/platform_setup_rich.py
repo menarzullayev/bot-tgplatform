@@ -13,12 +13,12 @@ from tgplatform.core.config import get_settings
 from tgplatform.core.i18n import t
 from tgplatform.core.i18n.industry_emojis import industry_icon_id
 from tgplatform.core.i18n.module_labels import format_module_labels_html
-from tgplatform.core.telegram.rich_message import (
+from tgplatform.core.templates import IndustryCode, get_template
+from tgplatform.shared.telegram.rich_message import (
     edit_rich_message,
     markup_to_api_dict,
     send_rich_message,
 )
-from tgplatform.core.templates import IndustryCode, get_template
 
 _log = logging.getLogger(__name__)
 

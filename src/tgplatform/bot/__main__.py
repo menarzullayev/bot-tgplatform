@@ -44,10 +44,10 @@ from tgplatform.bot.middlewares.profile import ProfileCaptureMiddleware
 from tgplatform.bot.middlewares.tenant import TenantMiddleware
 from tgplatform.core.config import get_settings
 from tgplatform.core.db.session import session_scope
-from tgplatform.core.telegram.aiogram_factory import BotRegistry, make_dispatcher
 from tgplatform.core.tenancy import BotKind, TenantBotRepo
 from tgplatform.core.tenancy.models import TenantBot
 from tgplatform.modules.linked_accounts.presentation.bot import handlers as linked_accounts
+from tgplatform.shared.telegram.aiogram_factory import BotRegistry, make_dispatcher
 
 __all__ = ["build_dispatcher", "main"]
 

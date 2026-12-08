@@ -6,7 +6,6 @@ import copy
 from typing import Any
 
 from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, t
-from tgplatform.core.telegram.rich_message import build_styled_inline_keyboard, send_rich_message
 from tgplatform.core.templates import INDUSTRIES, get_template
 from tgplatform.modules.start.application.meta import (
     DEFAULT_BUTTON_LABELS,
@@ -24,6 +23,7 @@ from tgplatform.modules.start.application.resolver import (
 from tgplatform.modules.start.domain.defaults import get_platform_default
 from tgplatform.modules.start.domain.types import StartButtonSpec, StartViewKey, parse_button_spec
 from tgplatform.modules.start.presentation.webapp import resolve_webapp_url
+from tgplatform.shared.telegram.rich_message import build_styled_inline_keyboard, send_rich_message
 
 
 def _button_to_dict(spec: StartButtonSpec) -> dict[str, Any]:

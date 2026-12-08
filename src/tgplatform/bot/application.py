@@ -13,7 +13,7 @@ from tgplatform.core.config import Settings, get_settings
 from tgplatform.core.db.bootstrap import ensure_schema
 from tgplatform.core.db.session import init_engine, session_scope
 from tgplatform.core.i18n import load_catalog, seed_translations
-from tgplatform.core.telegram.aiogram_factory import BotRegistry, _bot_id_from_token
+from tgplatform.shared.telegram.aiogram_factory import BotRegistry, _bot_id_from_token
 
 _log = logging.getLogger(__name__)
 

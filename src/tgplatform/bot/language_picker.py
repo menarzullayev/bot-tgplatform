@@ -14,12 +14,12 @@ from tgplatform.bot.keyboards.language import (
 from tgplatform.core.config import get_settings
 from tgplatform.core.i18n import LANG_INFO, t
 from tgplatform.core.i18n.emoji_flags import lang_flag_icon_id, pick_flag_pack
-from tgplatform.core.telegram.message_effects import (
+from tgplatform.shared.telegram.message_effects import (
     DEFAULT_PICKER_EFFECT_ID,
     DEFAULT_SELECTED_EFFECT_ID,
     resolve_message_effect_id,
 )
-from tgplatform.core.telegram.rich_message import (
+from tgplatform.shared.telegram.rich_message import (
     markup_to_api_dict,
     send_rich_message,
 )

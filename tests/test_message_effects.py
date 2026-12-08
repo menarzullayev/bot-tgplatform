@@ -1,6 +1,6 @@
 """Message effect allowlist va resolve."""
 
-from tgplatform.core.telegram.message_effects import (
+from tgplatform.shared.telegram.message_effects import (
     DEFAULT_PICKER_EFFECT_ID,
     DEFAULT_SELECTED_EFFECT_ID,
     resolve_message_effect_id,

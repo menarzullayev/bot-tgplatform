@@ -33,8 +33,8 @@ from typing import Any
 
 from tgplatform.core.config import get_settings
 from tgplatform.core.db.session import init_engine
-from tgplatform.core.telegram.session_pool import SessionPool
 from tgplatform.core.tenancy.context import TenantContext, UserRole
+from tgplatform.shared.telegram.session_pool import SessionPool
 from tgplatform.userbot.handlers.consent import register_consent_handlers
 from tgplatform.userbot.handlers.story_monitor import StoryMonitor
 

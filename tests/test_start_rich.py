@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-from tgplatform.core.telegram.rich_message import build_styled_inline_keyboard
 from tgplatform.modules.start.application.resolver import (
     apply_button_layout,
     render_start_html,
@@ -10,6 +9,7 @@ from tgplatform.modules.start.application.resolver import (
 )
 from tgplatform.modules.start.domain.types import StartButtonLayout, StartButtonSpec
 from tgplatform.modules.start.presentation.webapp import resolve_webapp_url
+from tgplatform.shared.telegram.rich_message import build_styled_inline_keyboard
 
 
 def test_resolve_tenant_html_override() -> None:
