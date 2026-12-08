@@ -13,9 +13,9 @@ from aiogram.types import BufferedInputFile, CallbackQuery, Message
 
 from tgplatform.bot.keyboards.menu import MODULES, NAV_PREFIX, build_back_button, build_main_menu
 from tgplatform.core.db.session import session_scope
-from tgplatform.core.tenancy import TenantContext
 from tgplatform.modules.analytics.infrastructure.charts import render_stats_png
 from tgplatform.modules.analytics.infrastructure.service import stats
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]
 

@@ -15,7 +15,7 @@ va inline tugmalar orqali o'zgartirishga imkon beradi:
 Saqlash: AI sozlamalari tenant-darajadagi :attr:`Tenant.settings` JSON ichida
 ``settings["ai"] = {"mode", "tier", "banned_topics"}`` ko'rinishida turadi.
 ``Tenant`` platforma-darajadagi (scoped EMAS) jadval, shu bois u
-:class:`~tgplatform.core.tenancy.TenantRepo` orqali o'qiladi/yoziladi.
+:class:`~tgplatform.shared.tenancy.TenantRepo` orqali o'qiladi/yoziladi.
 ``sa.JSON`` ustuni in-place o'zgarishni kuzatmaydi — shu sababli har yozuvda
 ``tenant_row.settings`` BUTUNLAY qayta tayinlanadi (dirty-flag uchun).
 
@@ -48,8 +48,8 @@ from tgplatform.core.models.knowledge import (
     KbDocumentStatus,
     KbSourceType,
 )
-from tgplatform.core.tenancy import Tenant, TenantContext, TenantRepo
 from tgplatform.modules.ai.domain import guardrails
+from tgplatform.shared.tenancy import Tenant, TenantContext, TenantRepo
 
 __all__ = ["router"]
 

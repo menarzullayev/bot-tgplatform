@@ -34,7 +34,7 @@ from tgplatform.core.i18n import DEFAULT_LANG, t
 from tgplatform.core.i18n.module_labels import format_module_labels_plain
 from tgplatform.core.models.content import ChannelRepo
 from tgplatform.core.templates import IndustryCode, PersonaTone, get_template
-from tgplatform.core.tenancy import TenantContext, TenantRepo
+from tgplatform.shared.tenancy import TenantContext, TenantRepo
 
 __all__ = ["enter_persona_step", "router", "start_owner_wizard"]
 

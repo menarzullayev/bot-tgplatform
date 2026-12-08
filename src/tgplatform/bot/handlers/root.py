@@ -11,10 +11,10 @@ from tgplatform.bot.routing import build_root_home_view
 from tgplatform.bot.start_dispatch import deliver_start_view
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import get_user_lang
-from tgplatform.core.tenancy import TenantContext
 from tgplatform.modules.linked_accounts.application.audit import log_root_action
 from tgplatform.modules.linked_accounts.domain.root import is_root_admin
 from tgplatform.modules.linked_accounts.infrastructure.repo import UserLinkedAccountRepo
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]
 

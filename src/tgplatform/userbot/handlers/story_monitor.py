@@ -40,7 +40,7 @@ from tgplatform.core.models.sessions import (
     MonitorTargetRepo,
     StoryEventRepo,
 )
-from tgplatform.core.tenancy.context import TenantContext
+from tgplatform.shared.tenancy.context import TenantContext
 
 __all__ = ["StoryMonitor", "filter_new_story_ids"]
 

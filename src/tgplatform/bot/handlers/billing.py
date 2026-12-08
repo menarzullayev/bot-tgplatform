@@ -25,8 +25,8 @@ from aiogram.filters import Command
 from aiogram.types import LabeledPrice, Message, PreCheckoutQuery
 
 from tgplatform.core.db.session import session_scope
-from tgplatform.core.tenancy import TenantContext
 from tgplatform.modules.billing.application import stars
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["STARS_PACKAGE", "router"]
 

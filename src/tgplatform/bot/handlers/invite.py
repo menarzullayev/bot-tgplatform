@@ -21,7 +21,7 @@ from tgplatform.core.models.invite import (
     InviteTokenRepo,
     create_token,
 )
-from tgplatform.core.tenancy import TenantContext, UserRole
+from tgplatform.shared.tenancy import TenantContext, UserRole
 
 __all__ = ["router"]
 

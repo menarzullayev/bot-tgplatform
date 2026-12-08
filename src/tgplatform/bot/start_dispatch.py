@@ -8,7 +8,7 @@ from aiogram.types import Message
 from tgplatform.bot.routing import StartView
 from tgplatform.bot.start_delivery import apply_start_view as _apply_rich
 from tgplatform.core.db.session import session_scope
-from tgplatform.core.tenancy import TenantRepo
+from tgplatform.shared.tenancy import TenantRepo
 
 
 async def deliver_start_view(

@@ -9,7 +9,7 @@ from __future__ import annotations
 from aiogram import F, Router
 from aiogram.types import Message
 
-from tgplatform.core.tenancy import TenantContext
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]
 

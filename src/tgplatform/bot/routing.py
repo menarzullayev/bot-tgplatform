@@ -29,10 +29,10 @@ from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, t
 from tgplatform.core.models.content import Channel
 from tgplatform.core.models.crm import ContactRepo
 from tgplatform.core.models.signup import SignupRequestRepo, SignupStatus
-from tgplatform.core.tenancy import TenantRepo, UserRole
-from tgplatform.core.tenancy.models import Tenant, TenantUser
 from tgplatform.modules.linked_accounts.infrastructure.stats import fetch_platform_stats
 from tgplatform.modules.start.domain.types import StartViewKey
+from tgplatform.shared.tenancy import TenantRepo, UserRole
+from tgplatform.shared.tenancy.models import Tenant, TenantUser
 
 
 class StartView(NamedTuple):

@@ -18,5 +18,5 @@ from tgplatform.core.models import (  # noqa: F401
     sessions,
     signup,
 )
-from tgplatform.core.tenancy import models as _tenancy_models  # noqa: F401
 from tgplatform.modules.linked_accounts.infrastructure import models as _linked_accounts_models  # noqa: F401
+from tgplatform.shared.tenancy import models as _tenancy_models  # noqa: F401

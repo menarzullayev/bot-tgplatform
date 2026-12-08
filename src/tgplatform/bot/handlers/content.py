@@ -38,7 +38,7 @@ from tgplatform.core.models.content import (
     PostTarget,
     PostTargetRepo,
 )
-from tgplatform.core.tenancy import TenantContext
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]
 

@@ -21,7 +21,7 @@ from tgplatform.core.models.content import (
     PostRepo,
     PostStatus,
 )
-from tgplatform.core.tenancy import TenantContext, UserRole
+from tgplatform.shared.tenancy import TenantContext, UserRole
 
 router = APIRouter(prefix="/content", tags=["content"])
 

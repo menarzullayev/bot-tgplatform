@@ -13,8 +13,8 @@ from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel
 
 from tgplatform.api.deps import SessionDep, TenantDep
-from tgplatform.core.tenancy import TenantBotRepo, TenantRepo
-from tgplatform.core.tenancy.models import BotKind, Tenant, TenantBot, TenantStatus
+from tgplatform.shared.tenancy import TenantBotRepo, TenantRepo
+from tgplatform.shared.tenancy.models import BotKind, Tenant, TenantBot, TenantStatus
 
 router = APIRouter(prefix="/tenants", tags=["tenants"])
 

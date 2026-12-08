@@ -30,8 +30,8 @@ from typing import TYPE_CHECKING
 
 from tgplatform.core.config import get_settings
 from tgplatform.core.db.session import session_scope
-from tgplatform.core.tenancy.models import BotKind
-from tgplatform.core.tenancy.repo import TenantBotRepo
+from tgplatform.shared.tenancy.models import BotKind
+from tgplatform.shared.tenancy.repo import TenantBotRepo
 
 if TYPE_CHECKING:
     # Faqat type-checking uchun; runtime'da kurigram import qilinmaydi.

@@ -10,7 +10,7 @@ from tgplatform.bot.states.customer import CustomerChat
 from tgplatform.core.models.content import ChannelRepo
 from tgplatform.core.models.crm import ContactRepo
 from tgplatform.core.models.signup import SignupRequestRepo, SignupStatus
-from tgplatform.core.tenancy import TenantRepo
+from tgplatform.shared.tenancy import TenantRepo
 
 OWNER = 111
 VISITOR = 222

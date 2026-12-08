@@ -20,7 +20,7 @@ from tgplatform.bot.start_dispatch import deliver_start_view
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.crm import ContactRepo
 from tgplatform.core.models.refs import set_active_tenant
-from tgplatform.core.tenancy import TenantContext
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]
 

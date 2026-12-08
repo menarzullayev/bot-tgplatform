@@ -7,8 +7,8 @@ from dataclasses import dataclass
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.tenancy.models import Tenant, TenantUser
 from tgplatform.modules.linked_accounts.infrastructure.models import UserLinkedAccount
+from tgplatform.shared.tenancy.models import Tenant, TenantUser
 
 
 @dataclass(frozen=True, slots=True)

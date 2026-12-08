@@ -28,7 +28,7 @@ from tgplatform.core.db.types import (
     TimestampMixin,
     str_enum,
 )
-from tgplatform.core.tenancy.mixins import TenantScopedMixin
+from tgplatform.shared.tenancy.mixins import TenantScopedMixin
 
 
 # ─── enums ───

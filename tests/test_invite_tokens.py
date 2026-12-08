@@ -13,8 +13,8 @@ from tgplatform.core.models.invite import (
     consume_token,
     create_token,
 )
-from tgplatform.core.tenancy import TenantRepo, UserRole
-from tgplatform.core.tenancy.models import TenantUser
+from tgplatform.shared.tenancy import TenantRepo, UserRole
+from tgplatform.shared.tenancy.models import TenantUser
 
 OWNER = 111
 INVITEE = 222

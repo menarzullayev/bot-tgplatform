@@ -23,7 +23,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from tgplatform.core.db.base import Base
 from tgplatform.core.db.repository import BaseRepository
 from tgplatform.core.db.types import BigIntPK, TelegramId, TimestampMixin
-from tgplatform.core.tenancy.mixins import TenantScopedMixin
+from tgplatform.shared.tenancy.mixins import TenantScopedMixin
 
 __all__ = [
     "DEFAULT_REF_SOURCE",
@@ -361,7 +361,7 @@ async def list_user_memberships(session: AsyncSession, telegram_id: int) -> list
     """Foydalanuvchi a'zo bo'lgan barcha tenant'lar (staff yoki mijoz sifatida)."""
     # Staff a'zoligi: TenantUser
     from tgplatform.core.models.crm import Contact
-    from tgplatform.core.tenancy.models import Tenant, TenantUser
+    from tgplatform.shared.tenancy.models import Tenant, TenantUser
 
     staff = (
         await session.execute(

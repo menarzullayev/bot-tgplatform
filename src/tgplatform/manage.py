@@ -35,8 +35,6 @@ import sqlalchemy as sa
 from tgplatform.core.config import get_settings
 from tgplatform.core.db.session import init_engine, session_scope
 from tgplatform.core.models.content import ChannelRepo
-from tgplatform.core.tenancy import BotKind, TenantBotRepo, TenantRepo
-from tgplatform.core.tenancy.models import Tenant, TenantBot
 from tgplatform.modules.userbot.infrastructure.local_store import (
     clear_login_state,
     list_accounts,
@@ -48,6 +46,8 @@ from tgplatform.modules.userbot.infrastructure.local_store import (
 from tgplatform.modules.userbot.infrastructure.local_store import (
     save_session as save_local_session,
 )
+from tgplatform.shared.tenancy import BotKind, TenantBotRepo, TenantRepo
+from tgplatform.shared.tenancy.models import Tenant, TenantBot
 
 
 def _alembic_reset() -> None:
@@ -575,8 +575,8 @@ async def cmd_approve_signup(args: argparse.Namespace) -> None:
     )
     from tgplatform.core.models.signup import SignupRequest, SignupStatus
     from tgplatform.core.templates import IndustryCode, get_template
-    from tgplatform.core.tenancy import AuditLog
     from tgplatform.shared.raw_api.telegram import call_raw
+    from tgplatform.shared.tenancy import AuditLog
 
     req_id: int = args.id
     bot_token: str | None = None

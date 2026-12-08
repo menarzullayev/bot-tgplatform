@@ -31,7 +31,7 @@ from tgplatform.core.models.crm import (
     ContactTag,
     Tag,
 )
-from tgplatform.core.tenancy import TenantContext
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]
 

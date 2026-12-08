@@ -11,8 +11,8 @@ from sqlalchemy.orm import Mapped, mapped_column
 
 from tgplatform.core.db.base import Base
 from tgplatform.core.db.types import BigIntPK, JSONType, TelegramId, TimestampMixin, str_enum
-from tgplatform.core.tenancy.context import UserRole
-from tgplatform.core.tenancy.mixins import TenantScopedMixin
+from tgplatform.shared.tenancy.context import UserRole
+from tgplatform.shared.tenancy.mixins import TenantScopedMixin
 
 
 class TenantStatus(StrEnum):

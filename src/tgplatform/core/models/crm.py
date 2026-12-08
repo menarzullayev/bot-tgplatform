@@ -11,7 +11,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from tgplatform.core.db.base import Base
 from tgplatform.core.db.repository import BaseRepository
 from tgplatform.core.db.types import BigIntPK, JSONType, TelegramId, TimestampMixin, str_enum
-from tgplatform.core.tenancy.mixins import TenantScopedMixin
+from tgplatform.shared.tenancy.mixins import TenantScopedMixin
 
 
 class DealStatus(StrEnum):

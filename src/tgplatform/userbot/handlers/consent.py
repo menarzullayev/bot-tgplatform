@@ -31,8 +31,8 @@ from tgplatform.core.models.sessions import (
     MonitorStatus,
     MonitorTargetRepo,
 )
-from tgplatform.core.tenancy.context import TenantContext
-from tgplatform.core.tenancy.models import AuditLog
+from tgplatform.shared.tenancy.context import TenantContext
+from tgplatform.shared.tenancy.models import AuditLog
 
 if TYPE_CHECKING:
     # Faqat tip-tekshiruvda; runtime'da pyrogram import qilinmaydi (untyped/optional).

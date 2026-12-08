@@ -22,9 +22,9 @@ from tgplatform.core.db.base import Base
 from tgplatform.core.db.repository import BaseRepository
 from tgplatform.core.db.types import BigIntPK, TelegramId, TimestampMixin, str_enum
 from tgplatform.core.models.refs import set_active_tenant
-from tgplatform.core.tenancy import AuditLog, TenantRepo, UserRole
-from tgplatform.core.tenancy.mixins import TenantScopedMixin
-from tgplatform.core.tenancy.models import TenantUser
+from tgplatform.shared.tenancy import AuditLog, TenantRepo, UserRole
+from tgplatform.shared.tenancy.mixins import TenantScopedMixin
+from tgplatform.shared.tenancy.models import TenantUser
 
 __all__ = [
     "DEFAULT_TTL_DAYS",

@@ -35,12 +35,12 @@ from tgplatform.core.models.refs import (
 )
 from tgplatform.core.models.signup import SignupRequestRepo, SignupStatus
 from tgplatform.core.templates import IndustryCode, get_template
-from tgplatform.core.tenancy import AuditLog, TenantContext, TenantRepo, UserRole
-from tgplatform.core.tenancy.models import TenantUser
 from tgplatform.modules.signup.application.auto import (
     ApprovalOutcome,
     process_signup_request,
 )
+from tgplatform.shared.tenancy import AuditLog, TenantContext, TenantRepo, UserRole
+from tgplatform.shared.tenancy.models import TenantUser
 
 __all__ = ["begin_signup", "router"]
 

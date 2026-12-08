@@ -40,8 +40,8 @@ from tgplatform.core.models.refs import (
     resolve_ref_token,
     set_active_tenant,
 )
-from tgplatform.core.tenancy import TenantContext
 from tgplatform.modules.platform_setup.application.setup_mode import SETUP_PLACEHOLDER_TENANT_ID
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["ActiveTenantMiddleware"]
 

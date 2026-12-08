@@ -17,7 +17,7 @@ from tgplatform.bot.start_dispatch import deliver_start_view
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import DEFAULT_LANG, t
 from tgplatform.core.models.refs import Membership, list_user_memberships, set_active_tenant
-from tgplatform.core.tenancy import TenantContext
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]
 

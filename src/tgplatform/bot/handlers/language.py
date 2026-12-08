@@ -23,13 +23,13 @@ from tgplatform.core.config import get_settings
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, set_user_lang, t
 from tgplatform.core.models.invite import TOKEN_PREFIX, ConsumeOutcome, consume_token
-from tgplatform.core.tenancy import TenantContext
 from tgplatform.modules.linked_accounts.domain.root import is_root_admin
 from tgplatform.modules.platform_setup.application.setup_mode import (
     SETUP_PLACEHOLDER_TENANT_ID,
     ensure_setup_placeholder_tenant,
     needs_platform_setup,
 )
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["_apply_language_choice_from_user", "router"]
 

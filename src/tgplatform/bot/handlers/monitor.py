@@ -52,8 +52,8 @@ from tgplatform.core.models.sessions import (
     MonitorStatus,
     MonitorTargetRepo,
 )
-from tgplatform.core.tenancy import TenantContext
-from tgplatform.core.tenancy.models import AuditLog
+from tgplatform.shared.tenancy import TenantContext
+from tgplatform.shared.tenancy.models import AuditLog
 
 __all__ = ["router"]
 

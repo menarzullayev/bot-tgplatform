@@ -7,10 +7,10 @@ from typing import Any
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.tenancy.models import AuditLog, Tenant
-from tgplatform.core.tenancy.repo import TenantRepo
 from tgplatform.modules.linked_accounts.domain.root import is_root_admin
 from tgplatform.modules.platform_setup.application.setup_mode import DEFAULT_PLATFORM_SLUG
+from tgplatform.shared.tenancy.models import AuditLog, Tenant
+from tgplatform.shared.tenancy.repo import TenantRepo
 
 
 class RootForbiddenError(PermissionError):

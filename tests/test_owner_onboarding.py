@@ -17,7 +17,7 @@ from tgplatform.core.templates import (
     PersonaTone,
     get_template,
 )
-from tgplatform.core.tenancy import TenantRepo
+from tgplatform.shared.tenancy import TenantRepo
 
 OWNER = 111
 

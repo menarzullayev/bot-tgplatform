@@ -2,7 +2,7 @@
 
 Kelgan har bir update'da **qaysi bot** uchun kelganini (``bot.id``) aniqlaydi va
 shu bot'ga biriktirilgan tenant'ni topib, handler ``data`` lug'atiga
-:class:`~tgplatform.core.tenancy.context.TenantContext` ni inject qiladi.
+:class:`~tgplatform.shared.tenancy.context.TenantContext` ni inject qiladi.
 
 Resolg'i bo'yicha eslatma
 -------------------------
@@ -30,9 +30,9 @@ from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject
 
 from tgplatform.core.db.session import session_scope
-from tgplatform.core.tenancy import TenantContext
-from tgplatform.core.tenancy.models import TenantBot
 from tgplatform.modules.platform_setup.application.setup_mode import resolve_setup_tenant
+from tgplatform.shared.tenancy import TenantContext
+from tgplatform.shared.tenancy.models import TenantBot
 
 __all__ = ["TenantMiddleware"]
 

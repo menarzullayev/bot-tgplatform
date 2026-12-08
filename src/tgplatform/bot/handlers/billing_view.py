@@ -44,7 +44,7 @@ from tgplatform.core.models.billing import (
     UsageCounter,
     UsageCounterRepo,
 )
-from tgplatform.core.tenancy import TenantContext
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]
 

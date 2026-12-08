@@ -21,8 +21,8 @@ from tgplatform.core.models.refs import (
     resolve_ref_token,
     set_active_tenant,
 )
-from tgplatform.core.tenancy import TenantRepo, UserRole
-from tgplatform.core.tenancy.models import Tenant, TenantUser
+from tgplatform.shared.tenancy import TenantRepo, UserRole
+from tgplatform.shared.tenancy.models import Tenant, TenantUser
 
 OWNER_A = 111
 OWNER_B = 222

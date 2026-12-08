@@ -33,9 +33,9 @@ from tgplatform.core.models.refs import (
 )
 from tgplatform.core.models.signup import SignupRequest, SignupRequestRepo, SignupStatus
 from tgplatform.core.templates import IndustryCode, get_template
-from tgplatform.core.tenancy import AuditLog, TenantRepo
-from tgplatform.core.tenancy.context import UserRole
-from tgplatform.core.tenancy.models import Tenant, TenantUser
+from tgplatform.shared.tenancy import AuditLog, TenantRepo
+from tgplatform.shared.tenancy.context import UserRole
+from tgplatform.shared.tenancy.models import Tenant, TenantUser
 
 __all__ = [
     "DEFAULT_RATE_LIMIT_24H",

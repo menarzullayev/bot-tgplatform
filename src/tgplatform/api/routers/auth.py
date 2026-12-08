@@ -15,8 +15,8 @@ from tgplatform.api.auth.initdata import (
 )
 from tgplatform.api.deps import SessionDep
 from tgplatform.core.config import get_settings
-from tgplatform.core.tenancy import TenantBotRepo, TenantRepo, UserRole
-from tgplatform.core.tenancy.models import BotKind, TenantBot
+from tgplatform.shared.tenancy import TenantBotRepo, TenantRepo, UserRole
+from tgplatform.shared.tenancy.models import BotKind, TenantBot
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 

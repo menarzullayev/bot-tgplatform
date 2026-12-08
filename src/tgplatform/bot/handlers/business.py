@@ -38,9 +38,9 @@ from tgplatform.core.models.conversation import (
     MessageRepo,
     MessageRole,
 )
-from tgplatform.core.tenancy import TenantContext
 from tgplatform.modules.ai.domain import guardrails
 from tgplatform.modules.ai.infrastructure.client import AIClient
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["build_ai_client", "router"]
 

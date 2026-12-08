@@ -17,7 +17,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.api.auth.initdata import verify_jwt
 from tgplatform.core.db.session import get_sessionmaker
-from tgplatform.core.tenancy import TenantContext, UserRole
+from tgplatform.shared.tenancy import TenantContext, UserRole
 
 _bearer = HTTPBearer(auto_error=True)
 

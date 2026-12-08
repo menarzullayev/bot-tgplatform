@@ -20,7 +20,7 @@ from tgplatform.core.models.moderation import (
     Whitelist,
     WhitelistRepo,
 )
-from tgplatform.core.tenancy import TenantContext, UserRole
+from tgplatform.shared.tenancy import TenantContext, UserRole
 
 router = APIRouter(prefix="/moderation", tags=["moderation"])
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
 from tgplatform.core.i18n import t
-from tgplatform.core.tenancy.models import Tenant
+from tgplatform.shared.tenancy.models import Tenant
 
 MKT_ENTER_PREFIX = "mkt:enter:"
 

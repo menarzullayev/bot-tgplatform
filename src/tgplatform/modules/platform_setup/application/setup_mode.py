@@ -10,9 +10,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.core.config import get_settings
 from tgplatform.core.db.session import session_scope
-from tgplatform.core.tenancy import BotKind, TenantBotRepo, TenantRepo
-from tgplatform.core.tenancy.context import UserRole
-from tgplatform.core.tenancy.models import Tenant, TenantBot, TenantUser
+from tgplatform.shared.tenancy import BotKind, TenantBotRepo, TenantRepo
+from tgplatform.shared.tenancy.context import UserRole
+from tgplatform.shared.tenancy.models import Tenant, TenantBot, TenantUser
 
 _log = logging.getLogger(__name__)
 

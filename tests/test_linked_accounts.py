@@ -77,7 +77,7 @@ async def test_root_workspace_owner_gets_staff_home(
     monkeypatch.setenv("ROOT_TELEGRAM_IDS", "1808327630")
     root_telegram_ids.cache_clear()
     from tgplatform.core.config.settings import get_settings
-    from tgplatform.core.tenancy import TenantRepo
+    from tgplatform.shared.tenancy import TenantRepo
 
     get_settings.cache_clear()
     from tgplatform.bot.routing import resolve_start_view

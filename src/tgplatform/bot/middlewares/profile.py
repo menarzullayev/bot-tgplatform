@@ -16,8 +16,8 @@ from aiogram.types import TelegramObject, Update, User
 
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.crm import ContactRepo
-from tgplatform.core.tenancy import TenantContext
 from tgplatform.modules.platform_setup.application.setup_mode import SETUP_PLACEHOLDER_TENANT_ID
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["ProfileCaptureMiddleware"]
 

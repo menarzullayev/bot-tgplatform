@@ -18,8 +18,8 @@ from tgplatform.core.models.billing import (
     SubscriptionRepo,
     SubscriptionStatus,
 )
-from tgplatform.core.tenancy import TenantContext, UserRole
 from tgplatform.modules.billing.application.stars import add_stars, check_quota
+from tgplatform.shared.tenancy import TenantContext, UserRole
 
 router = APIRouter(prefix="/billing", tags=["billing"])
 

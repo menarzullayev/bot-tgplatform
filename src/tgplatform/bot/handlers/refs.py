@@ -24,7 +24,7 @@ from tgplatform.core.models.refs import (
     create_ref,
     create_vanity,
 )
-from tgplatform.core.tenancy import TenantContext, UserRole
+from tgplatform.shared.tenancy import TenantContext, UserRole
 
 __all__ = ["router"]
 

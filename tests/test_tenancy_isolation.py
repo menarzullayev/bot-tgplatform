@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.core.db.repository import TenantLeakError
-from tgplatform.core.tenancy import BotKind, TenantBotRepo, TenantRepo
+from tgplatform.shared.tenancy import BotKind, TenantBotRepo, TenantRepo
 
 
 async def test_cross_tenant_isolation(session: AsyncSession) -> None:

@@ -37,7 +37,6 @@ from tgplatform.bot.states.platform_setup import PlatformSetup
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, set_user_lang, t
 from tgplatform.core.templates import IndustryCode
-from tgplatform.core.tenancy import TenantContext
 from tgplatform.modules.linked_accounts.domain.root import is_root_admin
 from tgplatform.modules.platform_setup.application.setup_mode import (
     DEFAULT_PLATFORM_NAME,
@@ -46,6 +45,7 @@ from tgplatform.modules.platform_setup.application.setup_mode import (
     bootstrap_platform,
     needs_platform_setup,
 )
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["begin_platform_setup", "router", "show_setup_language_picker"]
 

@@ -17,7 +17,7 @@ from aiogram.types import (
 
 from tgplatform.bot.handlers.language import _apply_language_choice_from_user
 from tgplatform.core.i18n import CORE_LANGS, LANG_INFO, available_langs, t
-from tgplatform.core.tenancy import TenantContext
+from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]
 
