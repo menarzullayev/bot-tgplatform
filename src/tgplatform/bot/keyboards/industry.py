@@ -95,12 +95,8 @@ def build_setup_industry_kb(
     else:
         codes = list(POPULAR_INDUSTRIES)
 
-    buttons = [
-        _industry_btn(code, lang, callback_prefix=callback_prefix) for code in codes
-    ]
-    rows: list[list[InlineKeyboardButton]] = [
-        buttons[i : i + 2] for i in range(0, len(buttons), 2)
-    ]
+    buttons = [_industry_btn(code, lang, callback_prefix=callback_prefix) for code in codes]
+    rows: list[list[InlineKeyboardButton]] = [buttons[i : i + 2] for i in range(0, len(buttons), 2)]
 
     nav: list[InlineKeyboardButton] = []
     if not expanded and more_callback:

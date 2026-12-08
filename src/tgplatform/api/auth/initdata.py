@@ -80,9 +80,7 @@ def validate_init_data(
     check_string = "\n".join(f"{k}={fields[k]}" for k in sorted(fields))
 
     secret_key = _build_secret_key(bot_token)
-    expected_hash = hmac.new(
-        secret_key, check_string.encode(), hashlib.sha256
-    ).hexdigest()
+    expected_hash = hmac.new(secret_key, check_string.encode(), hashlib.sha256).hexdigest()
 
     if not hmac.compare_digest(expected_hash, received_hash):
         raise InitDataError("initData hash mos kelmadi")
@@ -143,9 +141,7 @@ def verify_jwt(token: str) -> dict[str, Any]:
     Raises:
         jwt.InvalidTokenError: imzo yaroqsiz yoki muddati o'tgan (subklasslar bilan).
     """
-    decoded: dict[str, Any] = jwt.decode(
-        token, get_settings().jwt_secret, algorithms=[_JWT_ALG]
-    )
+    decoded: dict[str, Any] = jwt.decode(token, get_settings().jwt_secret, algorithms=[_JWT_ALG])
     return decoded
 
 

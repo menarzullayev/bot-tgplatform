@@ -46,7 +46,9 @@ def load_index() -> list[dict[str, Any]]:
 
 def save_index(entries: list[dict[str, Any]]) -> None:
     ensure_dir()
-    INDEX_FILE.write_text(json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    INDEX_FILE.write_text(
+        json.dumps(entries, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
+    )
 
 
 def list_accounts() -> list[dict[str, Any]]:

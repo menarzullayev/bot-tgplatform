@@ -27,7 +27,14 @@ def test_progress_dots_step3() -> None:
 
 
 def test_build_setup_html_includes_progress_and_title() -> None:
-    html = build_setup_step_html("uz", 2, "platform_setup.step_slug", example="bugvector", url_preview="https://app.bugvector.uz/bugvector", hint="hint")
+    html = build_setup_step_html(
+        "uz",
+        2,
+        "platform_setup.step_slug",
+        example="bugvector",
+        url_preview="https://app.bugvector.uz/bugvector",
+        hint="hint",
+    )
     assert "●●○○○" in html
     assert "Platformani sozlash" in html
     assert "app.bugvector.uz/bugvector" in html

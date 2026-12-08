@@ -16,12 +16,12 @@ from tgplatform.core.i18n.industry_emojis import (
     tg_emoji_html,
     ui_emoji_alt,
 )
-from tgplatform.core.templates import PERSONA_TONES, IndustryCode, PersonaTone, get_template
 from tgplatform.core.telegram.rich_message import (
     edit_rich_message,
     markup_to_api_dict,
     send_rich_message,
 )
+from tgplatform.core.templates import PERSONA_TONES, IndustryCode, PersonaTone, get_template
 
 _log = logging.getLogger(__name__)
 

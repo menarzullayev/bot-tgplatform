@@ -145,9 +145,7 @@ async def signup_industry(
         applicant_lang = await resolve_lang(
             session, tenant.tenant_id, uid, callback.from_user.language_code
         )
-        result = await process_signup_request(
-            session, platform_tenant_id=tenant.tenant_id, req=req
-        )
+        result = await process_signup_request(session, platform_tenant_id=tenant.tenant_id, req=req)
         outcome = result.outcome
         new_tenant_name = result.new_tenant_name
         ref_token = result.default_ref_token
@@ -197,14 +195,17 @@ async def signup_industry(
         for oid in manual_owners:
             olang = manual_owner_langs[oid]
             industry_label = t(f"industry.{industry_code}", olang)
-            text = t(
-                "signup.alert_owner",
-                olang,
-                name=fname,
-                username=uname or "—",
-                uid=uid,
-                business=business,
-            ) + f"\n🏷 {t('signup.industry_label', olang)}: {industry_label}"
+            text = (
+                t(
+                    "signup.alert_owner",
+                    olang,
+                    name=fname,
+                    username=uname or "—",
+                    uid=uid,
+                    business=business,
+                )
+                + f"\n🏷 {t('signup.industry_label', olang)}: {industry_label}"
+            )
             try:
                 await callback.bot.send_message(
                     oid, text, reply_markup=build_signup_review_kb(req_id, olang)
@@ -267,9 +268,7 @@ async def signup_approve(callback: CallbackQuery, tenant: TenantContext) -> None
         )
         ref_token = default_ref.token
         # Arizachi keyingi /start'da yangi tenant kontekstida tursin.
-        await set_active_tenant(
-            session, telegram_id=applicant_id, tenant_id=new_tenant.id
-        )
+        await set_active_tenant(session, telegram_id=applicant_id, tenant_id=new_tenant.id)
         session.add(
             AuditLog(
                 tenant_id=tenant.tenant_id,

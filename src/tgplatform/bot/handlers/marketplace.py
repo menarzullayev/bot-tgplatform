@@ -28,9 +28,7 @@ router = Router(name="marketplace")
 
 
 @router.callback_query(F.data.startswith(MKT_ENTER_PREFIX))
-async def mkt_enter(
-    callback: CallbackQuery, state: FSMContext, tenant: TenantContext
-) -> None:
+async def mkt_enter(callback: CallbackQuery, state: FSMContext, tenant: TenantContext) -> None:
     if not isinstance(callback.message, Message) or callback.from_user is None:
         await callback.answer()
         return
@@ -53,9 +51,7 @@ async def mkt_enter(
             existing.intent = "customer"
         else:
             await repo.add(telegram_id=uid, username=uname, intent="customer")
-        lang = await resolve_lang(
-            session, target_id, uid, callback.from_user.language_code
-        )
+        lang = await resolve_lang(session, target_id, uid, callback.from_user.language_code)
         view = await resolve_start_view(session, target_id, uid, lang, name)
 
     await callback.answer()

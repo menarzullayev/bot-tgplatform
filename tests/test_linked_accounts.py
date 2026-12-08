@@ -53,13 +53,17 @@ async def test_root_start_uses_normal_routing(session, monkeypatch: pytest.Monke
     get_settings.cache_clear()
     from tgplatform.bot.routing import resolve_start_view
 
-    view = await resolve_start_view(session, tenant_id=1, telegram_id=1808327630, lang="uz", name="Root")
+    view = await resolve_start_view(
+        session, tenant_id=1, telegram_id=1808327630, lang="uz", name="Root"
+    )
     assert view.view_key != "root_home"
     assert view.view_key == "intent"
 
 
 @pytest.mark.asyncio
-async def test_root_workspace_owner_gets_staff_home(session, monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_root_workspace_owner_gets_staff_home(
+    session, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """ROOT workspace owner bo'lsa /start → staff_home (B qarori)."""
     monkeypatch.setenv("ROOT_TELEGRAM_IDS", "1808327630")
     root_telegram_ids.cache_clear()

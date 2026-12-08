@@ -19,18 +19,18 @@ import sqlalchemy as sa
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pyrogram import Client  # noqa: E402
-from pyrogram.raw.functions.messages import GetBotCallbackAnswer  # noqa: E402
+from pyrogram import Client
+from pyrogram.raw.functions.messages import GetBotCallbackAnswer
 
-from tgplatform.core.config import get_settings  # noqa: E402
-from tgplatform.core.platform.setup_mode import SETUP_PLACEHOLDER_TENANT_ID  # noqa: E402
-from tgplatform.core.db.session import init_engine, session_scope  # noqa: E402
-from tgplatform.core.i18n import load_catalog, seed_translations  # noqa: E402
-from tgplatform.core.i18n.models import UserLocale  # noqa: E402
-from tgplatform.bot.routing import resolve_start_view  # noqa: E402  (used in probe_bot_api_replay)
-from tgplatform.core.tenancy import TenantBotRepo, TenantRepo  # noqa: E402
-from tgplatform.core.tenancy.models import BotKind, TenantBot  # noqa: E402
-from tgplatform.core.userbot.local_store import load_session_string  # noqa: E402
+from tgplatform.bot.routing import resolve_start_view
+from tgplatform.core.config import get_settings
+from tgplatform.core.db.session import init_engine, session_scope
+from tgplatform.core.i18n import load_catalog, seed_translations
+from tgplatform.core.i18n.models import UserLocale
+from tgplatform.core.platform.setup_mode import SETUP_PLACEHOLDER_TENANT_ID
+from tgplatform.core.tenancy import TenantBotRepo, TenantRepo
+from tgplatform.core.tenancy.models import BotKind, TenantBot
+from tgplatform.core.userbot.local_store import load_session_string
 
 OUT = ROOT / "data" / "probe_lang_uz_raw.json"
 BOT = "BugVectorBot"
@@ -55,14 +55,18 @@ async def _load_bot_token_and_tenant() -> tuple[str, int, str, dict[str, Any]]:
     if not token:
         async with session_scope() as session:
             row = (
-                await session.execute(
-                    sa.select(TenantBot).where(
-                        TenantBot.kind == BotKind.BOT,
-                        TenantBot.is_active.is_(True),
-                        TenantBot.bot_token_enc.isnot(None),
+                (
+                    await session.execute(
+                        sa.select(TenantBot).where(
+                            TenantBot.kind == BotKind.BOT,
+                            TenantBot.is_active.is_(True),
+                            TenantBot.bot_token_enc.isnot(None),
+                        )
                     )
                 )
-            ).scalars().first()
+                .scalars()
+                .first()
+            )
             if row is None:
                 raise RuntimeError("Bot token topilmadi (.env MASTER_BOT_TOKEN yoki DB)")
             token = TenantBotRepo.reveal_token(row)
@@ -184,8 +188,8 @@ async def probe_e2e_live() -> dict[str, Any]:
 
 
 async def _picker_params(chat_id: int, telegram_lang: str) -> dict[str, Any]:
-    from tgplatform.bot.language_picker import build_language_picker_html
     from tgplatform.bot.keyboards.language import build_language_keyboard
+    from tgplatform.bot.language_picker import build_language_picker_html
     from tgplatform.core.telegram.rich_message import markup_to_api_dict
 
     html = build_language_picker_html(subject_id=chat_id, telegram_lang=telegram_lang)
@@ -219,7 +223,10 @@ async def probe_bot_api_replay(
             resolve_start_template,
         )
         from tgplatform.core.start.webapp import resolve_webapp_url
-        from tgplatform.core.telegram.rich_message import build_styled_inline_keyboard, merge_markups
+        from tgplatform.core.telegram.rich_message import (
+            build_styled_inline_keyboard,
+            merge_markups,
+        )
 
         async with session_scope() as session:
             await seed_translations(session)

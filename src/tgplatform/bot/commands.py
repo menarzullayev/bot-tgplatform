@@ -18,8 +18,8 @@ from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG
 
 __all__ = [
     "BOT_COMMAND_KEYS",
-    "build_commands_for_lang",
     "build_all_localized_commands",
+    "build_commands_for_lang",
 ]
 
 #: (command, i18n kaliti) — Telegram menyusida shu tartibda ko'rinadi.

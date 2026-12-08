@@ -22,8 +22,7 @@ class PlatformStats:
 
 async def fetch_platform_stats(session: AsyncSession) -> PlatformStats:
     tenants = int(
-        (await session.execute(sa.select(sa.func.count()).select_from(Tenant))).scalar_one()
-        or 0
+        (await session.execute(sa.select(sa.func.count()).select_from(Tenant))).scalar_one() or 0
     )
     tenant_users = int(
         (await session.execute(sa.select(sa.func.count()).select_from(TenantUser))).scalar_one()
@@ -31,9 +30,7 @@ async def fetch_platform_stats(session: AsyncSession) -> PlatformStats:
     )
     linked_accounts = int(
         (
-            await session.execute(
-                sa.select(sa.func.count()).select_from(UserLinkedAccount)
-            )
+            await session.execute(sa.select(sa.func.count()).select_from(UserLinkedAccount))
         ).scalar_one()
         or 0
     )

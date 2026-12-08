@@ -73,7 +73,7 @@ class Catalog:
         if params:
             try:
                 return text.format(**params)
-            except (KeyError, IndexError, ValueError):
+            except KeyError, IndexError, ValueError:
                 return text
         return text
 

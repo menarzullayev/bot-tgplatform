@@ -106,7 +106,9 @@ def _user_payload(me: Any, phone: str | None) -> dict[str, Any]:
 async def start_qr_login(owner_telegram_id: int) -> LoginSession:
     _purge_expired()
     login_id = secrets.token_urlsafe(16)
-    sess = LoginSession(login_id=login_id, owner_telegram_id=owner_telegram_id, method=LinkMethod.QR)
+    sess = LoginSession(
+        login_id=login_id, owner_telegram_id=owner_telegram_id, method=LinkMethod.QR
+    )
     _PENDING[login_id] = sess
     sess._task = asyncio.create_task(_qr_worker(sess))
     return sess
@@ -144,7 +146,7 @@ async def _qr_worker(sess: LoginSession) -> None:
                     }
                     sess.status = LoginStatus.DONE
                     return
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 await qr_login.recreate()
                 sess.qr_url = qr_login.url
             except errors.AuthTokenExpired:

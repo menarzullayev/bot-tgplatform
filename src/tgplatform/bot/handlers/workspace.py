@@ -51,9 +51,7 @@ async def cmd_workspace(message: Message, tenant: TenantContext) -> None:
     uid = message.from_user.id
     async with session_scope() as session:
         lang = (
-            await resolve_lang(
-                session, tenant.tenant_id, uid, message.from_user.language_code
-            )
+            await resolve_lang(session, tenant.tenant_id, uid, message.from_user.language_code)
         ) or DEFAULT_LANG
         memberships = await list_user_memberships(session, uid)
 
@@ -61,9 +59,7 @@ async def cmd_workspace(message: Message, tenant: TenantContext) -> None:
         await message.answer(t("workspace.no_memberships", lang))
         return
     if len(memberships) == 1:
-        await message.answer(
-            t("workspace.single", lang, name=memberships[0].tenant_name)
-        )
+        await message.answer(t("workspace.single", lang, name=memberships[0].tenant_name))
         return
 
     await message.answer(
@@ -73,9 +69,7 @@ async def cmd_workspace(message: Message, tenant: TenantContext) -> None:
 
 
 @router.callback_query(F.data.startswith(_SWITCH_PREFIX))
-async def cb_switch(
-    callback: CallbackQuery, state: FSMContext, tenant: TenantContext
-) -> None:
+async def cb_switch(callback: CallbackQuery, state: FSMContext, tenant: TenantContext) -> None:
     """Tanlangan workspace'ga o'tish — active_tenant yangilanadi + landing ko'rinishi."""
     if not isinstance(callback.message, Message) or callback.from_user is None:
         await callback.answer()
@@ -92,9 +86,7 @@ async def cb_switch(
         # Foydalanuvchi haqiqatan ham target tenant'ning a'zosimi?
         memberships = await list_user_memberships(session, uid)
         if target_id not in {m.tenant_id for m in memberships}:
-            await callback.answer(
-                t("workspace.not_member", DEFAULT_LANG), show_alert=True
-            )
+            await callback.answer(t("workspace.not_member", DEFAULT_LANG), show_alert=True)
             return
         await set_active_tenant(session, telegram_id=uid, tenant_id=target_id)
         lang = (

@@ -77,9 +77,7 @@ class Membership(TimestampMixin, TenantScopedMixin, Base):
     chat_id: Mapped[int] = mapped_column(TelegramId, nullable=False)
     user_id: Mapped[int] = mapped_column(TelegramId, nullable=False)
     ts: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), index=True, nullable=False)
-    action: Mapped[MembershipAction] = mapped_column(
-        str_enum(MembershipAction), nullable=False
-    )
+    action: Mapped[MembershipAction] = mapped_column(str_enum(MembershipAction), nullable=False)
 
 
 # ─────────────────────────── repos ───────────────────────────
@@ -92,9 +90,7 @@ class EventLogRepo(BaseRepository[EventLog]):
         self, *, chat_id: int, user_id: int, ts: datetime, mtype: str, mlen: int = 0
     ) -> EventLog:
         """Bitta xabar hodisasini yozadi (tenant_id avtomatik stamp qilinadi)."""
-        return await self.add(
-            chat_id=chat_id, user_id=user_id, ts=ts, mtype=mtype, mlen=mlen
-        )
+        return await self.add(chat_id=chat_id, user_id=user_id, ts=ts, mtype=mtype, mlen=mlen)
 
 
 class DailyAggregateRepo(BaseRepository[DailyAggregate]):

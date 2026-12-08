@@ -63,23 +63,15 @@ class Subscription(TimestampMixin, TenantScopedMixin, Base):
         default=SubscriptionStatus.TRIAL,
         nullable=False,
     )
-    period_start: Mapped[datetime] = mapped_column(
-        sa.DateTime(timezone=True), nullable=False
-    )
-    period_end: Mapped[datetime] = mapped_column(
-        sa.DateTime(timezone=True), nullable=False
-    )
+    period_start: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), nullable=False)
+    period_end: Mapped[datetime] = mapped_column(sa.DateTime(timezone=True), nullable=False)
     #: Ushbu obunada yoqilgan modul nomlari ro'yxati.
-    modules: Mapped[list[Any]] = mapped_column(
-        JSONType, default=list, nullable=False
-    )
+    modules: Mapped[list[Any]] = mapped_column(JSONType, default=list, nullable=False)
 
 
 class UsageCounter(TimestampMixin, TenantScopedMixin, Base):
     __tablename__ = "usage_counter"
-    __table_args__ = (
-        sa.UniqueConstraint("tenant_id", "metric", "period"),
-    )
+    __table_args__ = (sa.UniqueConstraint("tenant_id", "metric", "period"),)
 
     id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
     metric: Mapped[str] = mapped_column(sa.String(32), nullable=False)
@@ -93,9 +85,7 @@ class Payment(TimestampMixin, TenantScopedMixin, Base):
     __tablename__ = "payment"
 
     id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
-    provider: Mapped[PaymentProvider] = mapped_column(
-        str_enum(PaymentProvider), nullable=False
-    )
+    provider: Mapped[PaymentProvider] = mapped_column(str_enum(PaymentProvider), nullable=False)
     #: Pul miqdori eng kichik birlikda (tiyin/cent/Stars dona) — float ishlatilmaydi.
     amount_minor: Mapped[int] = mapped_column(sa.BigInteger, nullable=False)
     currency: Mapped[str] = mapped_column(sa.String(8), nullable=False)
@@ -105,9 +95,7 @@ class Payment(TimestampMixin, TenantScopedMixin, Base):
         nullable=False,
     )
     #: Provayderning tranzaksiya ID'si (charge_id/invoice_payload). Nullable.
-    external_id: Mapped[str | None] = mapped_column(
-        sa.String(128), nullable=True
-    )
+    external_id: Mapped[str | None] = mapped_column(sa.String(128), nullable=True)
 
 
 class StarLedger(TimestampMixin, TenantScopedMixin, Base):
@@ -132,9 +120,7 @@ class SubscriptionRepo(BaseRepository[Subscription]):
     async def get_active(self) -> Subscription | None:
         """Tenant'ning trial yoki active holatdagi obunasi (mavjud bo'lsa)."""
         rows = await self.find(
-            Subscription.status.in_(
-                (SubscriptionStatus.TRIAL, SubscriptionStatus.ACTIVE)
-            ),
+            Subscription.status.in_((SubscriptionStatus.TRIAL, SubscriptionStatus.ACTIVE)),
             limit=1,
         )
         return rows[0] if rows else None
@@ -167,8 +153,6 @@ class StarLedgerRepo(BaseRepository[StarLedger]):
 
     async def get_balance(self) -> int:
         """Joriy Stars balansi — eng oxirgi jurnal yozuvining balansi (yo'q bo'lsa 0)."""
-        stmt = self._scope(
-            sa.select(StarLedger).order_by(StarLedger.id.desc()).limit(1)
-        )
+        stmt = self._scope(sa.select(StarLedger).order_by(StarLedger.id.desc()).limit(1))
         latest = (await self.session.execute(stmt)).scalars().first()
         return latest.balance if latest is not None else 0

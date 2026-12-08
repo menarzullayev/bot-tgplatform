@@ -46,11 +46,7 @@ def _flag_html(code: str, *, pack_key: str, text_html: str) -> str:
     info = LANG_INFO.get(code)
     alt = info.flag if info else "🏳️"
     icon_id = lang_flag_icon_id(code, pack_key=pack_key)
-    flag = (
-        f'<tg-emoji emoji-id="{icon_id}">{alt}</tg-emoji>'
-        if icon_id
-        else alt
-    )
+    flag = f'<tg-emoji emoji-id="{icon_id}">{alt}</tg-emoji>' if icon_id else alt
     return f"{flag} {text_html}"
 
 

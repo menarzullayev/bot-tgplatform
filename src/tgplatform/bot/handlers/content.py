@@ -106,9 +106,7 @@ async def handle_post(
                     parse_mode=None if entities else post.parse_mode,
                 )
             except Exception:  # bitta kanal xatosi boshqasini to'xtatmaydi
-                _log.warning(
-                    "send_message failed for channel %s", target.channel_id, exc_info=True
-                )
+                _log.warning("send_message failed for channel %s", target.channel_id, exc_info=True)
                 failed += 1
                 continue
             target.sent_message_id = sent.message_id

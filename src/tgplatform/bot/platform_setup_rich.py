@@ -13,12 +13,12 @@ from tgplatform.core.config import get_settings
 from tgplatform.core.i18n import t
 from tgplatform.core.i18n.industry_emojis import industry_icon_id
 from tgplatform.core.i18n.module_labels import format_module_labels_html
-from tgplatform.core.templates import IndustryCode, get_template
 from tgplatform.core.telegram.rich_message import (
     edit_rich_message,
     markup_to_api_dict,
     send_rich_message,
 )
+from tgplatform.core.templates import IndustryCode, get_template
 
 _log = logging.getLogger(__name__)
 
@@ -31,9 +31,9 @@ __all__ = [
     "build_setup_step_html",
     "industry_confirm_preview",
     "progress_dots",
+    "setup_name_preview",
     "show_setup_step",
     "workspace_url_preview",
-    "setup_name_preview",
 ]
 
 
@@ -79,7 +79,7 @@ def industry_confirm_preview(
     modules_html = format_module_labels_html(tmpl.modules, lang)
     icon_id = industry_icon_id(industry)
     industry_line = (
-        f'<p><b>{industry_label}</b></p>'
+        f"<p><b>{industry_label}</b></p>"
         if icon_id
         else f"<p>{tmpl.icon} <b>{industry_label}</b></p>"
     )

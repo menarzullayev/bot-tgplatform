@@ -3,13 +3,19 @@
 from __future__ import annotations
 
 from aiogram import F, Router
-from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message, WebAppInfo
+from aiogram.types import (
+    CallbackQuery,
+    InlineKeyboardButton,
+    InlineKeyboardMarkup,
+    Message,
+    WebAppInfo,
+)
 
 from tgplatform.core.config import get_settings
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.linked_accounts.repo import UserLinkedAccountRepo
 
-__all__ = ["router", "accounts_button_row"]
+__all__ = ["accounts_button_row", "router"]
 
 router = Router(name="linked_accounts")
 
@@ -63,8 +69,7 @@ async def _format_list(owner_id: int) -> tuple[str, int]:
         uname = f"@{row.username}" if row.username else "—"
         media = row.media_chat_username or row.media_chat_id or "— (auto keyin)"
         lines.append(
-            f"{i}. {row.first_name or '—'}{prem} · {row.phone_masked or uname}\n"
-            f"   Media: {media}"
+            f"{i}. {row.first_name or '—'}{prem} · {row.phone_masked or uname}\n   Media: {media}"
         )
     lines.append(f"\n<b>Jami:</b> {len(rows)}")
     return "\n".join(lines), len(rows)

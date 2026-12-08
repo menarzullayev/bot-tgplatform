@@ -144,9 +144,7 @@ async def handle_refresh(callback: CallbackQuery, tenant: TenantContext) -> None
         return
     async with session_scope() as session:
         text = await _render_card(session, tenant.tenant_id)
-    await callback.message.edit_text(
-        text, reply_markup=_build_keyboard(), parse_mode="HTML"
-    )
+    await callback.message.edit_text(text, reply_markup=_build_keyboard(), parse_mode="HTML")
     await callback.answer("Yangilandi")
 
 
@@ -160,6 +158,5 @@ async def handle_topup(callback: CallbackQuery, tenant: TenantContext) -> None:
     await callback.answer()
     if isinstance(callback.message, Message):
         await callback.message.answer(
-            "To'ldirish uchun /buy buyrug'ini yuboring — Telegram Stars "
-            "invoice'i ochiladi."
+            "To'ldirish uchun /buy buyrug'ini yuboring — Telegram Stars invoice'i ochiladi."
         )

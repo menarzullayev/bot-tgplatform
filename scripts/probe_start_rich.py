@@ -24,19 +24,19 @@ import sqlalchemy as sa
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from pyrogram import Client  # noqa: E402
+from pyrogram import Client
 
-from tgplatform.core.config import get_settings  # noqa: E402
-from tgplatform.core.db.session import init_engine, session_scope  # noqa: E402
-from tgplatform.core.raw_api.telegram import TelegramRawAPIError, call_raw  # noqa: E402
-from tgplatform.core.start.resolver import render_start_html, resolve_start_template  # noqa: E402
-from tgplatform.core.telegram.rich_message import (  # noqa: E402
+from tgplatform.core.config import get_settings
+from tgplatform.core.db.session import init_engine, session_scope
+from tgplatform.core.raw_api.telegram import TelegramRawAPIError, call_raw
+from tgplatform.core.start.resolver import render_start_html, resolve_start_template
+from tgplatform.core.telegram.rich_message import (
     build_styled_inline_keyboard,
     send_rich_message,
 )
-from tgplatform.core.tenancy import TenantBotRepo, TenantRepo, decrypt_secret  # noqa: E402
-from tgplatform.core.tenancy.models import BotKind, TenantBot  # noqa: E402
-from tgplatform.core.userbot.local_store import load_first_session, load_session_string  # noqa: E402
+from tgplatform.core.tenancy import TenantBotRepo, TenantRepo, decrypt_secret
+from tgplatform.core.tenancy.models import BotKind, TenantBot
+from tgplatform.core.userbot.local_store import load_first_session, load_session_string
 
 OUT = ROOT / "data" / "probe_start_rich_report.json"
 DEFAULT_BOT = "BugVectorBot"
@@ -184,9 +184,7 @@ async def probe_e2e(bot_username: str, *, userbot_phone: str | None = None) -> d
 
         result["steps"].append(step)
         result["ok"] = bool(
-            step.get("text")
-            or step.get("buttons")
-            or step.get("likely_rich_message")
+            step.get("text") or step.get("buttons") or step.get("likely_rich_message")
         )
         result["likely_rich"] = step.get("likely_rich_message") or step.get("has_web_app")
         result["note"] = (
@@ -237,9 +235,7 @@ async def run(
         report["e2e_start"] = await probe_e2e(bot_username, userbot_phone=userbot_phone)
 
     report["success"] = (
-        (report["api_direct"] or {}).get("ok") is True
-        if not e2e_only
-        else True
+        (report["api_direct"] or {}).get("ok") is True if not e2e_only else True
     ) and ((report["e2e_start"] or {}).get("ok") is True if not api_only else True)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)

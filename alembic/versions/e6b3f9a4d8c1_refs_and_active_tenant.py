@@ -4,6 +4,7 @@ Revision ID: e6b3f9a4d8c1
 Revises: d2a8c5f3b1e7
 Create Date: 2026-06-14 07:00:00.000000
 """
+
 from __future__ import annotations
 
 from collections.abc import Sequence
@@ -26,9 +27,7 @@ def upgrade() -> None:
         "tenants",
         sa.Column("discoverable", sa.Boolean(), nullable=False, server_default=sa.false()),
     )
-    op.add_column(
-        "tenants", sa.Column("public_description", sa.String(length=256), nullable=True)
-    )
+    op.add_column("tenants", sa.Column("public_description", sa.String(length=256), nullable=True))
 
     # tenant_refs
     op.create_table(
@@ -67,9 +66,7 @@ def upgrade() -> None:
         sa.Column("tenant_id", sa.BigInteger(), nullable=False),
         sa.Column("ref_id", sa.BigInteger(), nullable=False),
         sa.Column("telegram_id", sa.BigInteger(), nullable=False),
-        sa.Column(
-            "existing_contact", sa.Boolean(), nullable=False, server_default=sa.false()
-        ),
+        sa.Column("existing_contact", sa.Boolean(), nullable=False, server_default=sa.false()),
         sa.Column(
             "hit_at",
             sa.DateTime(timezone=True),
@@ -86,9 +83,7 @@ def upgrade() -> None:
     )
     with op.batch_alter_table("ref_hits", schema=None) as batch_op:
         batch_op.create_index(batch_op.f("ix_ref_hits_ref_id"), ["ref_id"], unique=False)
-        batch_op.create_index(
-            batch_op.f("ix_ref_hits_telegram_id"), ["telegram_id"], unique=False
-        )
+        batch_op.create_index(batch_op.f("ix_ref_hits_telegram_id"), ["telegram_id"], unique=False)
         batch_op.create_index(batch_op.f("ix_ref_hits_hit_at"), ["hit_at"], unique=False)
 
     # user_active_tenant (global)

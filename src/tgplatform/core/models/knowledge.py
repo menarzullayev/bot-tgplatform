@@ -38,9 +38,7 @@ class KbDocument(TimestampMixin, TenantScopedMixin, Base):
     __tablename__ = "kb_document"
 
     id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
-    source_type: Mapped[KbSourceType] = mapped_column(
-        str_enum(KbSourceType), nullable=False
-    )
+    source_type: Mapped[KbSourceType] = mapped_column(str_enum(KbSourceType), nullable=False)
     title: Mapped[str] = mapped_column(sa.String(255), nullable=False)
     source_ref: Mapped[str | None] = mapped_column(sa.String(512), nullable=True)
     status: Mapped[KbDocumentStatus] = mapped_column(
@@ -53,9 +51,7 @@ class KbDocument(TimestampMixin, TenantScopedMixin, Base):
 class KbChunk(TimestampMixin, TenantScopedMixin, Base):
     __tablename__ = "kb_chunk"
     __table_args__ = (
-        sa.UniqueConstraint(
-            "tenant_id", "document_id", "ordinal", name="uq_kb_chunk_doc_ordinal"
-        ),
+        sa.UniqueConstraint("tenant_id", "document_id", "ordinal", name="uq_kb_chunk_doc_ordinal"),
     )
 
     id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
@@ -66,18 +62,14 @@ class KbChunk(TimestampMixin, TenantScopedMixin, Base):
     )
     ordinal: Mapped[int] = mapped_column(sa.Integer, nullable=False)
     text: Mapped[str] = mapped_column(sa.Text, nullable=False)
-    embedding: Mapped[list[Any]] = mapped_column(
-        JSONType, default=list, nullable=False
-    )
+    embedding: Mapped[list[Any]] = mapped_column(JSONType, default=list, nullable=False)
     token_count: Mapped[int | None] = mapped_column(sa.Integer, nullable=True)
 
 
 class KbDocumentRepo(BaseRepository[KbDocument]):
     model = KbDocument
 
-    async def get_by_status(
-        self, status: KbDocumentStatus
-    ) -> Sequence[KbDocument]:
+    async def get_by_status(self, status: KbDocumentStatus) -> Sequence[KbDocument]:
         return await self.find(KbDocument.status == status)
 
 

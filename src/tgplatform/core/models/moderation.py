@@ -31,9 +31,7 @@ class GroupSetting(TimestampMixin, TenantScopedMixin, Base):
     """Guruhga oid sozlama key/value (modbot `group_settings`)."""
 
     __tablename__ = "mod_group_setting"
-    __table_args__ = (
-        sa.UniqueConstraint("tenant_id", "group_id", "key"),
-    )
+    __table_args__ = (sa.UniqueConstraint("tenant_id", "group_id", "key"),)
 
     id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
     group_id: Mapped[int] = mapped_column(
@@ -60,9 +58,7 @@ class Warn(TimestampMixin, TenantScopedMixin, Base):
     """Foydalanuvchi ogohlantirishlari sanog'i (modbot `warns`)."""
 
     __tablename__ = "mod_warn"
-    __table_args__ = (
-        sa.UniqueConstraint("tenant_id", "chat_id", "user_id"),
-    )
+    __table_args__ = (sa.UniqueConstraint("tenant_id", "chat_id", "user_id"),)
 
     id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
     chat_id: Mapped[int] = mapped_column(TelegramId, nullable=False)
@@ -84,9 +80,7 @@ class ScamFingerprint(TimestampMixin, TenantScopedMixin, Base):
     """Scam matn fingerprint yozuvi — takror spam aniqlash (modbot `scam_messages`)."""
 
     __tablename__ = "mod_scam_fingerprint"
-    __table_args__ = (
-        sa.Index("ix_mod_scam_fp_lookup", "tenant_id", "chat_id", "user_id", "fp"),
-    )
+    __table_args__ = (sa.Index("ix_mod_scam_fp_lookup", "tenant_id", "chat_id", "user_id", "fp"),)
 
     id: Mapped[int] = mapped_column(BigIntPK, primary_key=True)
     chat_id: Mapped[int] = mapped_column(TelegramId, nullable=False)
@@ -146,9 +140,7 @@ class WhitelistRepo(BaseRepository[Whitelist]):
 class ScamFingerprintRepo(BaseRepository[ScamFingerprint]):
     model = ScamFingerprint
 
-    async def get_by_fp(
-        self, chat_id: int, user_id: int, fp: str
-    ) -> ScamFingerprint | None:
+    async def get_by_fp(self, chat_id: int, user_id: int, fp: str) -> ScamFingerprint | None:
         rows = await self.find(
             ScamFingerprint.chat_id == chat_id,
             ScamFingerprint.user_id == user_id,

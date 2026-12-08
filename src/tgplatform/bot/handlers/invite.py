@@ -58,9 +58,7 @@ async def cmd_invite(message: Message, command: CommandObject, tenant: TenantCon
     uid = message.from_user.id
     async with session_scope() as session:
         actor_role = await get_user_role(session, tenant.tenant_id, uid)
-        lang = await resolve_lang(
-            session, tenant.tenant_id, uid, message.from_user.language_code
-        )
+        lang = await resolve_lang(session, tenant.tenant_id, uid, message.from_user.language_code)
     if actor_role not in _GRANT_ROLES:
         await message.answer(t("invite.only_owner", lang))
         return
@@ -72,9 +70,7 @@ async def cmd_invite(message: Message, command: CommandObject, tenant: TenantCon
         return
 
     async with session_scope() as session:
-        invite = await create_token(
-            session, tenant_id=tenant.tenant_id, role=role, created_by=uid
-        )
+        invite = await create_token(session, tenant_id=tenant.tenant_id, role=role, created_by=uid)
         token = invite.token
 
     username = await _bot_username(message)
@@ -100,9 +96,10 @@ async def cmd_invites(message: Message, tenant: TenantContext) -> None:
     uid = message.from_user.id
     async with session_scope() as session:
         actor_role = await get_user_role(session, tenant.tenant_id, uid)
-        lang = await resolve_lang(
-            session, tenant.tenant_id, uid, message.from_user.language_code
-        ) or DEFAULT_LANG
+        lang = (
+            await resolve_lang(session, tenant.tenant_id, uid, message.from_user.language_code)
+            or DEFAULT_LANG
+        )
         if actor_role not in _GRANT_ROLES:
             await message.answer(t("invite.only_owner", lang))
             return

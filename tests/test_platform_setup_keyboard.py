@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import pytest_asyncio
 
-from tgplatform.bot.keyboards.platform_setup import build_owner_kb, build_slug_kb
+from tgplatform.bot.keyboards.platform_setup import build_slug_kb
 from tgplatform.core.i18n import load_catalog, seed_translations
 
 

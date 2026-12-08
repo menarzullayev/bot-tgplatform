@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 
-from aiogram import Bot, F, Router
+from aiogram import F, Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
@@ -31,12 +31,12 @@ from tgplatform.bot.routing import get_user_role, resolve_lang
 from tgplatform.bot.states.onboarding import Onboarding
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import DEFAULT_LANG, t
-from tgplatform.core.models.content import ChannelRepo
 from tgplatform.core.i18n.module_labels import format_module_labels_plain
+from tgplatform.core.models.content import ChannelRepo
 from tgplatform.core.templates import IndustryCode, PersonaTone, get_template
 from tgplatform.core.tenancy import TenantContext, TenantRepo
 
-__all__ = ["router", "enter_persona_step", "start_owner_wizard"]
+__all__ = ["enter_persona_step", "router", "start_owner_wizard"]
 
 _log = logging.getLogger(__name__)
 router = Router(name="onboarding")
@@ -250,9 +250,7 @@ async def cb_persona_page(
     F.data.startswith(ONB_PERSONA_PREFIX),
     ~F.data.startswith(ONB_PERSONA_PAGE_PREFIX),
 )
-async def cb_persona(
-    callback: CallbackQuery, state: FSMContext, tenant: TenantContext
-) -> None:
+async def cb_persona(callback: CallbackQuery, state: FSMContext, tenant: TenantContext) -> None:
     if not isinstance(callback.message, Message) or callback.from_user is None:
         await callback.answer()
         return
@@ -262,9 +260,7 @@ async def cb_persona(
     except ValueError:
         tone = PersonaTone.FRIENDLY
     lang = await _lang(callback, tenant)
-    await _settings_update(
-        tenant.tenant_id, ai_persona_tone=tone.value, onboarding_step="greeting"
-    )
+    await _settings_update(tenant.tenant_id, ai_persona_tone=tone.value, onboarding_step="greeting")
     await callback.answer()
     await callback.message.edit_reply_markup(reply_markup=None)
     settings = await _tenant_settings(tenant.tenant_id)
@@ -319,9 +315,7 @@ async def cb_greeting_skip(
 
 
 @router.message(Onboarding.greeting, F.text & ~F.text.startswith("/"))
-async def msg_greeting_custom(
-    message: Message, state: FSMContext, tenant: TenantContext
-) -> None:
+async def msg_greeting_custom(message: Message, state: FSMContext, tenant: TenantContext) -> None:
     custom = (message.text or "").strip()[:1024]
     if not custom:
         return
@@ -398,9 +392,7 @@ async def _go_to_invite_step(message: Message, state: FSMContext, lang: str) -> 
 
 
 @router.callback_query(Onboarding.invite, F.data == ONB_SKIP)
-async def cb_invite_skip(
-    callback: CallbackQuery, state: FSMContext, tenant: TenantContext
-) -> None:
+async def cb_invite_skip(callback: CallbackQuery, state: FSMContext, tenant: TenantContext) -> None:
     if not isinstance(callback.message, Message):
         await callback.answer()
         return
@@ -409,9 +401,7 @@ async def cb_invite_skip(
 
 
 @router.message(Onboarding.invite)
-async def msg_invite_done(
-    message: Message, state: FSMContext, tenant: TenantContext
-) -> None:
+async def msg_invite_done(message: Message, state: FSMContext, tenant: TenantContext) -> None:
     if (message.text or "").strip().startswith("/invite"):
         return
     await _finish_wizard(message, state, tenant)

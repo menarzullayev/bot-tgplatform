@@ -33,7 +33,9 @@ async def main() -> None:
         assert row is not None and row.session_string_enc
         ss = decrypt_secret(row.session_string_enc)
 
-    app: Any = Client("probe2", api_id=s.api_id, api_hash=s.api_hash, session_string=ss, in_memory=True)
+    app: Any = Client(
+        "probe2", api_id=s.api_id, api_hash=s.api_hash, session_string=ss, in_memory=True
+    )
     await app.start()
 
     # 1) /post FSM boshlanishi
@@ -55,7 +57,7 @@ async def main() -> None:
     if menu_msg and menu_msg.reply_markup:
         try:
             await app.request_callback_answer(BOT, menu_msg.id, "nav:analytics", timeout=20)
-        except Exception as exc:  # noqa: BLE001
+        except Exception as exc:
             print(f"   (callback answer: {exc})")
         await asyncio.sleep(5)
         m = await _last(app)

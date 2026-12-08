@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: menarzullayev/.github/.github/workflows/ci-python.yml@v1.3
+    with:
+      # Flat docs until PR4; tier-A files are checked from PR4 on.
+      required-files: false
+      coverage-source: "src"
+      # legacy lines without tests; restored to 80 in PR3 (decision 0008.16)
+      diff-cover-min: 0

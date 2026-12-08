@@ -45,3 +45,6 @@ logs/
 
 # added by workspace migration
 webkit2gtk_*
+
+.ruff_cache/
+dist/

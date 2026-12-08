@@ -59,9 +59,7 @@ async def cmd_ref(message: Message, command: CommandObject, tenant: TenantContex
     async with session_scope() as session:
         role = await get_user_role(session, tenant.tenant_id, uid)
         lang = (
-            await resolve_lang(
-                session, tenant.tenant_id, uid, message.from_user.language_code
-            )
+            await resolve_lang(session, tenant.tenant_id, uid, message.from_user.language_code)
         ) or DEFAULT_LANG
     if role not in _GRANT_ROLES:
         await message.answer(t("ref.only_owner", lang))
@@ -102,9 +100,7 @@ async def cmd_vanity(message: Message, command: CommandObject, tenant: TenantCon
     async with session_scope() as session:
         role = await get_user_role(session, tenant.tenant_id, uid)
         lang = (
-            await resolve_lang(
-                session, tenant.tenant_id, uid, message.from_user.language_code
-            )
+            await resolve_lang(session, tenant.tenant_id, uid, message.from_user.language_code)
         ) or DEFAULT_LANG
     if role not in _GRANT_ROLES:
         await message.answer(t("ref.only_owner", lang))
@@ -116,9 +112,7 @@ async def cmd_vanity(message: Message, command: CommandObject, tenant: TenantCon
         return
 
     async with session_scope() as session:
-        result = await create_vanity(
-            session, tenant_id=tenant.tenant_id, created_by=uid, slug=slug
-        )
+        result = await create_vanity(session, tenant_id=tenant.tenant_id, created_by=uid, slug=slug)
     if isinstance(result, VanityError):
         await message.answer(t(f"vanity.{result.value}", lang, slug=slug))
         return
@@ -146,9 +140,7 @@ async def cmd_refs(message: Message, tenant: TenantContext) -> None:
     async with session_scope() as session:
         role = await get_user_role(session, tenant.tenant_id, uid)
         lang = (
-            await resolve_lang(
-                session, tenant.tenant_id, uid, message.from_user.language_code
-            )
+            await resolve_lang(session, tenant.tenant_id, uid, message.from_user.language_code)
         ) or DEFAULT_LANG
         if role not in _GRANT_ROLES:
             await message.answer(t("ref.only_owner", lang))

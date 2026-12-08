@@ -105,7 +105,9 @@ def _to_out(row: Any, *, include_owner: bool = False) -> AccountOut:
         media_chat_username=row.media_chat_username,
         is_premium=row.is_premium,
         is_active=row.is_active,
-        link_method=row.link_method.value if hasattr(row.link_method, "value") else str(row.link_method),
+        link_method=row.link_method.value
+        if hasattr(row.link_method, "value")
+        else str(row.link_method),
     )
 
 
@@ -230,9 +232,7 @@ async def admin_patch_account(
 
 
 @router.delete("/admin/{account_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def admin_delete_account(
-    account_id: int, user: PlatformUserDep, session: SessionDep
-) -> None:
+async def admin_delete_account(account_id: int, user: PlatformUserDep, session: SessionDep) -> None:
     if not is_root_admin(user.telegram_id):
         raise HTTPException(status_code=403, detail="Faqat ROOT admin")
     repo = UserLinkedAccountRepo(session)
@@ -251,9 +251,7 @@ async def admin_delete_account(
 
 
 @router.get("/{account_id}", response_model=AccountOut)
-async def get_account(
-    account_id: int, user: PlatformUserDep, session: SessionDep
-) -> AccountOut:
+async def get_account(account_id: int, user: PlatformUserDep, session: SessionDep) -> AccountOut:
     repo = UserLinkedAccountRepo(session)
     row = await repo.get_owned(account_id, user.telegram_id)
     if row is None:
@@ -286,9 +284,7 @@ async def patch_account(
 
 
 @router.delete("/{account_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_account(
-    account_id: int, user: PlatformUserDep, session: SessionDep
-) -> None:
+async def delete_account(account_id: int, user: PlatformUserDep, session: SessionDep) -> None:
     repo = UserLinkedAccountRepo(session)
     row = await repo.get_owned(account_id, user.telegram_id)
     if row is None:
@@ -311,9 +307,7 @@ async def qr_login_start(user: PlatformUserDep, session: SessionDep) -> LoginSta
 
 
 @router.get("/login/{login_id}", response_model=LoginStatusOut)
-async def login_status(
-    login_id: str, user: PlatformUserDep, session: SessionDep
-) -> LoginStatusOut:
+async def login_status(login_id: str, user: PlatformUserDep, session: SessionDep) -> LoginStatusOut:
     sess = get_login(login_id)
     if sess is None or sess.owner_telegram_id != user.telegram_id:
         raise HTTPException(status_code=404, detail="Login topilmadi")
@@ -380,9 +374,7 @@ async def phone_sign_in(
     if sess is None or sess.owner_telegram_id != user.telegram_id:
         raise HTTPException(status_code=404, detail="Login topilmadi")
     try:
-        sess = await complete_phone_login(
-            body.login_id, code=body.code, password=body.password
-        )
+        sess = await complete_phone_login(body.login_id, code=body.code, password=body.password)
     except Exception as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 

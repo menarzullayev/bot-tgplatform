@@ -14,8 +14,8 @@ from aiogram.types import CallbackQuery, Message
 from tgplatform.bot.routing import resolve_lang
 from tgplatform.bot.states.customer import CustomerChat
 from tgplatform.core.ai.client import AIClient
-from tgplatform.core.ai.persona import build_tenant_system_prompt
 from tgplatform.core.ai.guardrails import needs_escalation, strip_escalate
+from tgplatform.core.ai.persona import build_tenant_system_prompt
 from tgplatform.core.config import get_settings
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import t

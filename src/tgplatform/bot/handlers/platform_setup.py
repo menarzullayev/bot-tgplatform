@@ -7,20 +7,12 @@ import logging
 from aiogram import Bot, F, Router
 from aiogram.filters import Command, CommandStart, Filter
 from aiogram.fsm.context import FSMContext
-from aiogram.types import CallbackQuery, Message
+from aiogram.types import CallbackQuery, InlineKeyboardMarkup, Message
 
-from tgplatform.bot.handlers.onboarding import enter_persona_step
+from tgplatform.bot.handlers.onboarding import enter_persona_step, start_owner_wizard
 from tgplatform.bot.keyboards.industry import (
     build_industry_confirm_kb,
     build_setup_industry_kb,
-)
-from tgplatform.bot.language_picker import deliver_language_picker
-from tgplatform.bot.platform_setup_rich import (
-    SETUP_MSG_ID_KEY,
-    industry_confirm_preview,
-    setup_name_preview,
-    show_setup_step,
-    workspace_url_preview,
 )
 from tgplatform.bot.keyboards.platform_setup import (
     SETUP_NAME_DEFAULT,
@@ -31,6 +23,14 @@ from tgplatform.bot.keyboards.platform_setup import (
     build_name_kb,
     build_owner_kb,
     build_slug_kb,
+)
+from tgplatform.bot.language_picker import deliver_language_picker
+from tgplatform.bot.platform_setup_rich import (
+    SETUP_MSG_ID_KEY,
+    industry_confirm_preview,
+    setup_name_preview,
+    show_setup_step,
+    workspace_url_preview,
 )
 from tgplatform.bot.routing import get_user_role, resolve_lang
 from tgplatform.bot.states.platform_setup import PlatformSetup
@@ -47,7 +47,7 @@ from tgplatform.core.platform.setup_mode import (
 from tgplatform.core.templates import IndustryCode
 from tgplatform.core.tenancy import TenantContext
 
-__all__ = ["router", "begin_platform_setup", "show_setup_language_picker"]
+__all__ = ["begin_platform_setup", "router", "show_setup_language_picker"]
 
 _log = logging.getLogger(__name__)
 router = Router(name="platform_setup")
@@ -101,9 +101,7 @@ async def _setup_lang(state: FSMContext) -> str:
     return DEFAULT_LANG
 
 
-async def _require_setup_lang(
-    message: Message, state: FSMContext
-) -> str | None:
+async def _require_setup_lang(message: Message, state: FSMContext) -> str | None:
     data = await state.get_data()
     lang = data.get("setup_lang")
     if lang in CORE_LANGS:
@@ -187,9 +185,7 @@ async def handle_start_setup_mode(
         await _deny_non_root(message, ui_lang)
         return
     async with session_scope() as session:
-        saved = await get_user_lang(
-            session, SETUP_PLACEHOLDER_TENANT_ID, message.from_user.id
-        )
+        saved = await get_user_lang(session, SETUP_PLACEHOLDER_TENANT_ID, message.from_user.id)
     if saved in CORE_LANGS:
         await _begin_setup(
             message.bot,
@@ -215,7 +211,9 @@ async def cb_owner_me(callback: CallbackQuery, state: FSMContext) -> None:
     if lang is None:
         await callback.answer()
         return
-    await state.update_data(owner_id=callback.from_user.id, owner_username=callback.from_user.username)
+    await state.update_data(
+        owner_id=callback.from_user.id, owner_username=callback.from_user.username
+    )
     await callback.answer()
     await _go_slug_step(callback.message, state)
 
@@ -452,7 +450,9 @@ async def cb_industry_pick(callback: CallbackQuery, state: FSMContext) -> None:
     if await _require_setup_lang(callback.message, state) is None:
         await callback.answer()
         return
-    industry = (callback.data or "").removeprefix(SETUP_INDUSTRY_PREFIX)[:32] or IndustryCode.OTHER.value
+    industry = (callback.data or "").removeprefix(SETUP_INDUSTRY_PREFIX)[
+        :32
+    ] or IndustryCode.OTHER.value
     await callback.answer()
     await _go_industry_confirm(callback.message, state, industry)
 
@@ -492,9 +492,7 @@ async def cb_industry_list_back(callback: CallbackQuery, state: FSMContext) -> N
 
 
 @router.callback_query(PlatformSetup.industry_confirm, F.data == SETUP_INDUSTRY_CONFIRM)
-async def cb_industry_bootstrap(
-    callback: CallbackQuery, state: FSMContext
-) -> None:
+async def cb_industry_bootstrap(callback: CallbackQuery, state: FSMContext) -> None:
     if callback.from_user is None or not isinstance(callback.message, Message):
         await callback.answer()
         return

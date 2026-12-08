@@ -30,18 +30,14 @@ async def _make_tenant(session: AsyncSession, slug: str = "acme") -> int:
 
 async def _count_members(session: AsyncSession, tenant_id: int) -> int:
     stmt = (
-        sa.select(sa.func.count())
-        .select_from(TenantUser)
-        .where(TenantUser.tenant_id == tenant_id)
+        sa.select(sa.func.count()).select_from(TenantUser).where(TenantUser.tenant_id == tenant_id)
     )
     return int((await session.execute(stmt)).scalar_one() or 0)
 
 
 async def test_create_token_returns_valid_record(session: AsyncSession) -> None:
     tid = await _make_tenant(session)
-    invite = await create_token(
-        session, tenant_id=tid, role=UserRole.OPERATOR, created_by=OWNER
-    )
+    invite = await create_token(session, tenant_id=tid, role=UserRole.OPERATOR, created_by=OWNER)
     assert invite.token  # token bo'sh emas
     assert invite.role == UserRole.OPERATOR
     assert invite.used_by is None
@@ -50,9 +46,7 @@ async def test_create_token_returns_valid_record(session: AsyncSession) -> None:
 
 async def test_consume_valid_token_creates_tenant_user(session: AsyncSession) -> None:
     tid = await _make_tenant(session)
-    invite = await create_token(
-        session, tenant_id=tid, role=UserRole.ADMIN, created_by=OWNER
-    )
+    invite = await create_token(session, tenant_id=tid, role=UserRole.ADMIN, created_by=OWNER)
     before = await _count_members(session, tid)
     result = await consume_token(
         session,
@@ -76,9 +70,7 @@ async def test_consume_invalid_token_no_member(session: AsyncSession) -> None:
 
 async def test_consume_used_token_rejected(session: AsyncSession) -> None:
     tid = await _make_tenant(session)
-    invite = await create_token(
-        session, tenant_id=tid, role=UserRole.OPERATOR, created_by=OWNER
-    )
+    invite = await create_token(session, tenant_id=tid, role=UserRole.OPERATOR, created_by=OWNER)
     await consume_token(
         session,
         tenant_id=tid,
@@ -117,9 +109,7 @@ async def test_consume_expired_token_rejected(session: AsyncSession) -> None:
 
 async def test_consume_revoked_token_rejected(session: AsyncSession) -> None:
     tid = await _make_tenant(session)
-    invite = await create_token(
-        session, tenant_id=tid, role=UserRole.OPERATOR, created_by=OWNER
-    )
+    invite = await create_token(session, tenant_id=tid, role=UserRole.OPERATOR, created_by=OWNER)
     invite.revoked = True
     await session.flush()
     result = await consume_token(
@@ -135,9 +125,7 @@ async def test_consume_revoked_token_rejected(session: AsyncSession) -> None:
 async def test_already_member_returns_friendly_outcome(session: AsyncSession) -> None:
     tid = await _make_tenant(session)
     # OWNER allaqachon a'zo (create_tenant qo'shgan).
-    invite = await create_token(
-        session, tenant_id=tid, role=UserRole.OPERATOR, created_by=OWNER
-    )
+    invite = await create_token(session, tenant_id=tid, role=UserRole.OPERATOR, created_by=OWNER)
     result = await consume_token(
         session,
         tenant_id=tid,
@@ -151,9 +139,7 @@ async def test_already_member_returns_friendly_outcome(session: AsyncSession) ->
 async def test_invite_tokens_tenant_isolated(session: AsyncSession) -> None:
     tid_a = await _make_tenant(session, slug="acme")
     tid_b = await _make_tenant(session, slug="beta")
-    inv = await create_token(
-        session, tenant_id=tid_a, role=UserRole.OPERATOR, created_by=OWNER
-    )
+    inv = await create_token(session, tenant_id=tid_a, role=UserRole.OPERATOR, created_by=OWNER)
     # Boshqa tenant tokenni topa olmaydi.
     found = await InviteTokenRepo(session, tenant_id=tid_b).find_by_token(inv.token)
     assert found is None

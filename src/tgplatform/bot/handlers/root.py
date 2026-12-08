@@ -55,7 +55,9 @@ async def cmd_root(message: Message, state: FSMContext, tenant: TenantContext) -
 
 @router.callback_query(F.data == f"{ROOT_PREFIX}panel")
 @router.callback_query(F.data == f"{ROOT_PREFIX}stats")
-async def handle_root_panel(callback: CallbackQuery, state: FSMContext, tenant: TenantContext) -> None:
+async def handle_root_panel(
+    callback: CallbackQuery, state: FSMContext, tenant: TenantContext
+) -> None:
     actor = await _require_root(callback)
     if actor is None or callback.message is None:
         return
@@ -136,9 +138,7 @@ async def handle_root_all_accounts(callback: CallbackQuery) -> None:
     buttons: list[list[InlineKeyboardButton]] = []
     for row in rows:
         label = row.phone_masked or row.username or str(row.linked_telegram_id)
-        lines.append(
-            f"• #{row.id} owner=<code>{row.owner_telegram_id}</code> {label}"
-        )
+        lines.append(f"• #{row.id} owner=<code>{row.owner_telegram_id}</code> {label}")
         buttons.append(
             [
                 InlineKeyboardButton(

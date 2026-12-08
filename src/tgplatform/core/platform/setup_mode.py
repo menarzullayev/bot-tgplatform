@@ -146,13 +146,9 @@ async def bootstrap_platform(
                 "preset_source": "platform_setup",
             }
             bot_repo = TenantBotRepo(session, tenant_id=existing.id)
-            bots = await bot_repo.find(
-                TenantBot.kind == BotKind.BOT, TenantBot.is_active.is_(True)
-            )
+            bots = await bot_repo.find(TenantBot.kind == BotKind.BOT, TenantBot.is_active.is_(True))
             if not bots:
-                await bot_repo.add_bot(
-                    kind=BotKind.BOT, bot_token=token, bot_user_id=me.id
-                )
+                await bot_repo.add_bot(kind=BotKind.BOT, bot_token=token, bot_user_id=me.id)
             await session.flush()
             return int(existing.id)
 

@@ -27,7 +27,9 @@ async def main() -> None:
         assert row is not None and row.session_string_enc
         ss = decrypt_secret(row.session_string_enc)
 
-    app: Any = Client("probe_owner", api_id=s.api_id, api_hash=s.api_hash, session_string=ss, in_memory=True)
+    app: Any = Client(
+        "probe_owner", api_id=s.api_id, api_hash=s.api_hash, session_string=ss, in_memory=True
+    )
     await app.start()
     await app.send_message(BOT, "/start")
     await asyncio.sleep(4)

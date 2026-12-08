@@ -48,9 +48,7 @@ class StarsAdjustIn(BaseModel):
 
 
 @router.get("/subscription", response_model=SubscriptionOut | None)
-async def get_subscription(
-    session: SessionDep, ctx: TenantDep
-) -> SubscriptionOut | None:
+async def get_subscription(session: SessionDep, ctx: TenantDep) -> SubscriptionOut | None:
     """Tenant'ning trial/active obunasi (mavjud bo'lmasa null)."""
     repo = SubscriptionRepo(session, ctx.tenant_id)
     sub: Subscription | None = await repo.get_active()
@@ -84,7 +82,5 @@ async def adjust_stars(
     payload: StarsAdjustIn, session: SessionDep, ctx: AdminCtx
 ) -> StarsBalanceOut:
     """Stars balansini o'zgartiradi (to'ldirish/sarflash) va yangi balansni qaytaradi."""
-    new_balance = await add_stars(
-        session, ctx.tenant_id, payload.delta, payload.reason
-    )
+    new_balance = await add_stars(session, ctx.tenant_id, payload.delta, payload.reason)
     return StarsBalanceOut(balance=new_balance)

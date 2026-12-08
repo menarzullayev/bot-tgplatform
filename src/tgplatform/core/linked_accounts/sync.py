@@ -20,7 +20,11 @@ def mirror_account_to_disk(
     """DB yozuvini owner papkasiga nusxalaydi (USERBOT_STORE_PLAINTEXT=1)."""
     if not _plaintext_enabled():
         return
-    method = account.link_method.value if hasattr(account.link_method, "value") else str(account.link_method)
+    method = (
+        account.link_method.value
+        if hasattr(account.link_method, "value")
+        else str(account.link_method)
+    )
     local_store.save_local_account(
         owner_telegram_id=int(account.owner_telegram_id),
         linked_telegram_id=int(account.linked_telegram_id),

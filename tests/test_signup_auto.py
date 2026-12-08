@@ -219,7 +219,5 @@ async def test_approve_does_not_disturb_unrelated_active_tenant(
     # APPLICANT_2 ning active_tenant o'zgarmagan (hech qanday spilllik yo'q)
     from tgplatform.core.models.refs import UserActiveTenant, UserActiveTenantRepo
 
-    rows = await UserActiveTenantRepo(session).find(
-        UserActiveTenant.telegram_id == APPLICANT_2
-    )
+    rows = await UserActiveTenantRepo(session).find(UserActiveTenant.telegram_id == APPLICANT_2)
     assert len(rows) == 1 and rows[0].tenant_id == pid

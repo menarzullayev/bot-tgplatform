@@ -33,9 +33,7 @@ class BaseRepository[T: Base]:
 
     def __init__(self, session: AsyncSession, tenant_id: int | None = None) -> None:
         if self.tenant_scoped and tenant_id is None:
-            raise TenantLeakError(
-                f"{type(self).__name__} tenant-scoped, lekin tenant_id berilmadi"
-            )
+            raise TenantLeakError(f"{type(self).__name__} tenant-scoped, lekin tenant_id berilmadi")
         self.session = session
         self.tenant_id = tenant_id
 

@@ -17,7 +17,7 @@ __all__ = ["Onboarding"]
 
 class Onboarding(StatesGroup):
     template = State()  # 1/5 — industry preset tasdig'i (modullar avto)
-    persona = State()   # 2/5 — AI ohangi (formal / friendly / concise)
+    persona = State()  # 2/5 — AI ohangi (formal / friendly / concise)
     greeting = State()  # 3/5 — mijozga salom xabarni belgilash
-    kanal = State()     # 4/5 — Telegram kanal ulash (skip mumkin)
-    invite = State()    # 5/5 — jamoa taklif qilish (skip mumkin)
+    kanal = State()  # 4/5 — Telegram kanal ulash (skip mumkin)
+    invite = State()  # 5/5 — jamoa taklif qilish (skip mumkin)

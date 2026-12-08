@@ -10,7 +10,6 @@ from tgplatform.core.start.editor import (
     reset_view,
     save_view,
 )
-from tgplatform.core.start.types import StartViewKey
 
 
 def test_save_and_get_effective() -> None:
@@ -20,7 +19,9 @@ def test_save_and_get_effective() -> None:
         lang="uz",
         view_key="customer",
         html="<h2>Test {name}</h2>",
-        buttons=[{"id": "cust:ask", "label": "Savol", "action": "callback", "callback_data": "cust:ask"}],
+        buttons=[
+            {"id": "cust:ask", "label": "Savol", "action": "callback", "callback_data": "cust:ask"}
+        ],
         button_layout={"order": ["cust:ask"], "hidden": []},
     )
     merged = {**settings, **patch}

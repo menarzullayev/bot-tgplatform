@@ -24,6 +24,7 @@ from tgplatform.bot.handlers import (
     intent,
     invite,
     language,
+    language_inline,
     linked_accounts,
     marketplace,
     menu,
@@ -38,14 +39,12 @@ from tgplatform.bot.handlers import (
     start,
     workspace,
 )
-from tgplatform.bot.handlers import language_inline
 from tgplatform.bot.middlewares.active_tenant import ActiveTenantMiddleware
 from tgplatform.bot.middlewares.language_gate import LanguageGateMiddleware
 from tgplatform.bot.middlewares.profile import ProfileCaptureMiddleware
 from tgplatform.bot.middlewares.tenant import TenantMiddleware
 from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import init_engine, session_scope
-from tgplatform.core.i18n import load_catalog, seed_translations
+from tgplatform.core.db.session import session_scope
 from tgplatform.core.telegram.aiogram_factory import BotRegistry, make_dispatcher
 from tgplatform.core.tenancy import BotKind, TenantBotRepo
 from tgplatform.core.tenancy.models import TenantBot

@@ -57,9 +57,7 @@ _DEFAULT_PERSONA: str = (
     f"{guardrails.ESCALATE_MARKER} belgisini qo'shib, operatorga yo'naltirilishini bildir."
 )
 
-_ESCALATION_NOTICE: str = (
-    "Rahmat! So'rovingiz operatorga yuborildi — tez orada javob beramiz."
-)
+_ESCALATION_NOTICE: str = "Rahmat! So'rovingiz operatorga yuborildi — tez orada javob beramiz."
 
 
 @lru_cache
