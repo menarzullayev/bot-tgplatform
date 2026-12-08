@@ -9,8 +9,8 @@ from pydantic import BaseModel, Field
 
 from tgplatform.api.deps import PlatformUserDep, SessionDep
 from tgplatform.core.config import get_settings
-from tgplatform.core.linked_accounts.audit import log_root_action
-from tgplatform.core.linked_accounts.login_flow import (
+from tgplatform.modules.linked_accounts.application.audit import log_root_action
+from tgplatform.modules.linked_accounts.application.login_flow import (
     LoginStatus,
     complete_phone_login,
     get_login,
@@ -18,9 +18,9 @@ from tgplatform.core.linked_accounts.login_flow import (
     start_qr_login,
     submit_qr_password,
 )
-from tgplatform.core.linked_accounts.repo import UserLinkedAccountRepo
-from tgplatform.core.linked_accounts.root import is_root_admin
-from tgplatform.core.linked_accounts.sync import remove_account_from_disk
+from tgplatform.modules.linked_accounts.domain.root import is_root_admin
+from tgplatform.modules.linked_accounts.infrastructure.repo import UserLinkedAccountRepo
+from tgplatform.modules.linked_accounts.infrastructure.sync import remove_account_from_disk
 
 router = APIRouter(prefix="/accounts", tags=["linked-accounts"])
 

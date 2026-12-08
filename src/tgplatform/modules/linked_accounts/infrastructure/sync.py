@@ -3,8 +3,8 @@
 from __future__ import annotations
 
 from tgplatform.core.config import get_settings
-from tgplatform.core.linked_accounts import local_store
-from tgplatform.core.linked_accounts.models import UserLinkedAccount
+from tgplatform.modules.linked_accounts.infrastructure import local_store
+from tgplatform.modules.linked_accounts.infrastructure.models import UserLinkedAccount
 
 
 def _plaintext_enabled() -> bool:

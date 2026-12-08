@@ -11,7 +11,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from tgplatform.core.linked_accounts import local_store, root, sync
+from tgplatform.modules.linked_accounts.domain import root
+from tgplatform.modules.linked_accounts.infrastructure import local_store, sync
 
 
 def test_phone_digits_and_session_filename() -> None:

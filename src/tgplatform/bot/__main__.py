@@ -25,7 +25,6 @@ from tgplatform.bot.handlers import (
     invite,
     language,
     language_inline,
-    linked_accounts,
     marketplace,
     menu,
     moderation,
@@ -48,6 +47,7 @@ from tgplatform.core.db.session import session_scope
 from tgplatform.core.telegram.aiogram_factory import BotRegistry, make_dispatcher
 from tgplatform.core.tenancy import BotKind, TenantBotRepo
 from tgplatform.core.tenancy.models import TenantBot
+from tgplatform.modules.linked_accounts.presentation.bot import handlers as linked_accounts
 
 __all__ = ["build_dispatcher", "main"]
 

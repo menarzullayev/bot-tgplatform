@@ -10,9 +10,9 @@ from typing import Any, ClassVar, cast
 
 import pytest
 
-from tgplatform.core.linked_accounts import audit
 from tgplatform.core.platform import setup_mode
 from tgplatform.core.tenancy.models import AuditLog
+from tgplatform.modules.linked_accounts.application import audit
 
 
 class _Session:

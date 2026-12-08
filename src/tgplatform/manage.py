@@ -476,10 +476,10 @@ async def cmd_userbot_list_local(args: argparse.Namespace) -> None:
 
 async def cmd_sync_linked_accounts(args: argparse.Namespace) -> None:
     """data/linked_accounts/{owner}/ (+ ixtiyoriy data/userbots/) → DB."""
-    from tgplatform.core.linked_accounts import local_store as la_local
-    from tgplatform.core.linked_accounts.models import LinkMethod
-    from tgplatform.core.linked_accounts.repo import UserLinkedAccountRepo
     from tgplatform.core.userbot import local_store as legacy_local
+    from tgplatform.modules.linked_accounts.infrastructure import local_store as la_local
+    from tgplatform.modules.linked_accounts.infrastructure.models import LinkMethod
+    from tgplatform.modules.linked_accounts.infrastructure.repo import UserLinkedAccountRepo
 
     owner_id = args.owner_id
     synced = 0

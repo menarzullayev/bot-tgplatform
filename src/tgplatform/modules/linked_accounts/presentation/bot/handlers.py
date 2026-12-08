@@ -13,7 +13,7 @@ from aiogram.types import (
 
 from tgplatform.core.config import get_settings
 from tgplatform.core.db.session import session_scope
-from tgplatform.core.linked_accounts.repo import UserLinkedAccountRepo
+from tgplatform.modules.linked_accounts.infrastructure.repo import UserLinkedAccountRepo
 
 __all__ = ["accounts_button_row", "router"]
 

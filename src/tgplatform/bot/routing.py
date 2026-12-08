@@ -26,13 +26,13 @@ from tgplatform.bot.keyboards.marketplace import build_marketplace_kb
 from tgplatform.bot.keyboards.menu import build_main_menu
 from tgplatform.bot.states.customer import CustomerChat
 from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, t
-from tgplatform.core.linked_accounts.stats import fetch_platform_stats
 from tgplatform.core.models.content import Channel
 from tgplatform.core.models.crm import ContactRepo
 from tgplatform.core.models.signup import SignupRequestRepo, SignupStatus
 from tgplatform.core.start.types import StartViewKey
 from tgplatform.core.tenancy import TenantRepo, UserRole
 from tgplatform.core.tenancy.models import Tenant, TenantUser
+from tgplatform.modules.linked_accounts.infrastructure.stats import fetch_platform_stats
 
 
 class StartView(NamedTuple):

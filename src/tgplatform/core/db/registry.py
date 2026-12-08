@@ -5,7 +5,6 @@ models'ini shu yerga import qiling.
 """
 
 from tgplatform.core.i18n import models as _i18n_models  # noqa: F401
-from tgplatform.core.linked_accounts import models as _linked_accounts_models  # noqa: F401
 from tgplatform.core.models import (  # noqa: F401
     analytics,
     billing,
@@ -20,3 +19,4 @@ from tgplatform.core.models import (  # noqa: F401
     signup,
 )
 from tgplatform.core.tenancy import models as _tenancy_models  # noqa: F401
+from tgplatform.modules.linked_accounts.infrastructure import models as _linked_accounts_models  # noqa: F401

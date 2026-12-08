@@ -8,9 +8,12 @@ from dataclasses import dataclass
 import sqlalchemy as sa
 
 from tgplatform.core.db.repository import BaseRepository
-from tgplatform.core.linked_accounts.models import LinkMethod, UserLinkedAccount
-from tgplatform.core.linked_accounts.sync import mirror_account_to_disk, remove_account_from_disk
 from tgplatform.core.tenancy.crypto import decrypt_secret, encrypt_secret
+from tgplatform.modules.linked_accounts.infrastructure.models import LinkMethod, UserLinkedAccount
+from tgplatform.modules.linked_accounts.infrastructure.sync import (
+    mirror_account_to_disk,
+    remove_account_from_disk,
+)
 
 # Cheksiz — eski limit olib tashlandi (ROOT qarori 8/8).
 MAX_ACCOUNTS_PER_USER: int | None = None

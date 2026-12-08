@@ -7,9 +7,13 @@ from pathlib import Path
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.linked_accounts.models import LinkMethod
-from tgplatform.core.linked_accounts.repo import UserLinkedAccountRepo, mask_phone, normalize_phone
-from tgplatform.core.linked_accounts.root import is_root_admin, root_telegram_ids
+from tgplatform.modules.linked_accounts.domain.root import is_root_admin, root_telegram_ids
+from tgplatform.modules.linked_accounts.infrastructure.models import LinkMethod
+from tgplatform.modules.linked_accounts.infrastructure.repo import (
+    UserLinkedAccountRepo,
+    mask_phone,
+    normalize_phone,
+)
 
 
 def test_mask_phone() -> None:
@@ -107,10 +111,10 @@ async def test_list_by_owner(session: AsyncSession) -> None:
 
 def test_local_store_per_owner(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "tgplatform.core.linked_accounts.local_store.LINKED_ACCOUNTS_DIR",
+        "tgplatform.modules.linked_accounts.infrastructure.local_store.LINKED_ACCOUNTS_DIR",
         tmp_path / "linked_accounts",
     )
-    from tgplatform.core.linked_accounts import local_store
+    from tgplatform.modules.linked_accounts.infrastructure import local_store
 
     path = local_store.save_local_account(
         owner_telegram_id=1808327630,

@@ -12,8 +12,8 @@ from enum import StrEnum
 from typing import Any
 
 from tgplatform.core.config import get_settings
-from tgplatform.core.linked_accounts.models import LinkMethod
-from tgplatform.core.linked_accounts.repo import normalize_phone
+from tgplatform.modules.linked_accounts.infrastructure.models import LinkMethod
+from tgplatform.modules.linked_accounts.infrastructure.repo import normalize_phone
 
 
 class LoginStatus(StrEnum):

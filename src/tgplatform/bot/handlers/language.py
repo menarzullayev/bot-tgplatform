@@ -22,7 +22,6 @@ from tgplatform.bot.start_dispatch import deliver_start_view
 from tgplatform.core.config import get_settings
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, set_user_lang, t
-from tgplatform.core.linked_accounts.root import is_root_admin
 from tgplatform.core.models.invite import TOKEN_PREFIX, ConsumeOutcome, consume_token
 from tgplatform.core.platform.setup_mode import (
     SETUP_PLACEHOLDER_TENANT_ID,
@@ -30,6 +29,7 @@ from tgplatform.core.platform.setup_mode import (
     needs_platform_setup,
 )
 from tgplatform.core.tenancy import TenantContext
+from tgplatform.modules.linked_accounts.domain.root import is_root_admin
 
 __all__ = ["_apply_language_choice_from_user", "router"]
 

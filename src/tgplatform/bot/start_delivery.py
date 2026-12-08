@@ -8,10 +8,8 @@ from typing import Any
 from aiogram.fsm.context import FSMContext
 from aiogram.types import InlineKeyboardMarkup, Message
 
-from tgplatform.bot.handlers.linked_accounts import accounts_button_row
 from tgplatform.bot.routing import StartView
 from tgplatform.core.db.session import session_scope
-from tgplatform.core.linked_accounts.repo import UserLinkedAccountRepo
 from tgplatform.core.start.resolver import (
     apply_button_layout,
     render_start_html,
@@ -25,6 +23,8 @@ from tgplatform.core.telegram.rich_message import (
     merge_markups,
     send_rich_message,
 )
+from tgplatform.modules.linked_accounts.infrastructure.repo import UserLinkedAccountRepo
+from tgplatform.modules.linked_accounts.presentation.bot.handlers import accounts_button_row
 
 _log = logging.getLogger(__name__)
 
