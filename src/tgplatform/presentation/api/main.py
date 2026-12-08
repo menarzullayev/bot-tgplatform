@@ -7,6 +7,7 @@ hech qanday DB/tarmoq chaqiruvini ishga tushirmaydi.
 
 from __future__ import annotations
 
+import asyncio
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -31,10 +32,43 @@ from tgplatform.presentation.api.routers import (
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.bootstrap import ensure_schema
 from tgplatform.shared.db.session import init_engine
+from tgplatform.shared.observability.logs import configure_logging
+from tgplatform.shared.observability.probes import (
+    ReadyState,
+    db_ok,
+    run_checks,
+    start_probe_server,
+    telegram_check,
+)
+from tgplatform.shared.observability.sentry import init_sentry
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
+    """App lifespan plus the 127.0.0.1 probes (0008.22) once the engine is up."""
+    async with _app_lifespan(app):
+        settings = get_settings()
+        state = ReadyState()
+        runner = (
+            await start_probe_server(state, settings.probe_port) if settings.probe_port else None
+        )
+        checks = asyncio.create_task(
+            run_checks(
+                state,
+                db_check=db_ok,
+                telegram_check=telegram_check(settings.master_bot_token),
+            )
+        )
+        try:
+            yield
+        finally:
+            checks.cancel()
+            if runner is not None:
+                await runner.cleanup()
+
+
+@asynccontextmanager
+async def _app_lifespan(app: FastAPI) -> AsyncIterator[None]:
     """Startup: schema (migrate) + DB engine. Webhook rejimida setWebhook."""
     settings = get_settings()
     ensure_schema()
@@ -60,6 +94,9 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
 
 def create_app() -> FastAPI:
     """API ilovasini quradi va sozlangan FastAPI obyektini qaytaradi."""
+    settings = get_settings()
+    configure_logging(settings.log_level)
+    init_sentry(settings.sentry_dsn, settings.sentry_environment)
     app = FastAPI(title="tgplatform API", version="0.1.0", lifespan=lifespan)
 
     # `allow_credentials=True` + `allow_origins=["*"]` kombinatsiyasi XAVFLI:
