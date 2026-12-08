@@ -8,10 +8,10 @@ from typing import Any
 import sqlalchemy as sa
 from pyrogram import Client
 
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import init_engine, session_scope
-from tgplatform.core.tenancy import decrypt_secret
-from tgplatform.core.tenancy.models import BotKind, TenantBot
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import init_engine, session_scope
+from tgplatform.shared.tenancy import decrypt_secret
+from tgplatform.shared.tenancy.models import BotKind, TenantBot
 
 BOT = "BugVectorBot"
 CMDS = ["/menu", "/drafts", "/version"]

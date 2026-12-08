@@ -9,10 +9,10 @@ from alembic import context
 from sqlalchemy.engine import Connection
 
 # Barcha modellarni Base.metadata'ga ulash (import side-effect):
-import tgplatform.core.db.registry  # noqa: F401
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.base import Base
-from tgplatform.core.db.engine import make_engine
+import tgplatform.shared.db.registry  # noqa: F401
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.base import Base
+from tgplatform.shared.db.engine import make_engine
 
 config = context.config
 if config.config_file_name is not None:

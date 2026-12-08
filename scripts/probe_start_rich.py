@@ -26,17 +26,20 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pyrogram import Client
 
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import init_engine, session_scope
-from tgplatform.core.raw_api.telegram import TelegramRawAPIError, call_raw
-from tgplatform.core.start.resolver import render_start_html, resolve_start_template
-from tgplatform.core.telegram.rich_message import (
+from tgplatform.modules.start.application.resolver import render_start_html, resolve_start_template
+from tgplatform.modules.userbot.infrastructure.local_store import (
+    load_first_session,
+    load_session_string,
+)
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import init_engine, session_scope
+from tgplatform.shared.raw_api.telegram import TelegramRawAPIError, call_raw
+from tgplatform.shared.telegram.rich_message import (
     build_styled_inline_keyboard,
     send_rich_message,
 )
-from tgplatform.core.tenancy import TenantBotRepo, TenantRepo, decrypt_secret
-from tgplatform.core.tenancy.models import BotKind, TenantBot
-from tgplatform.core.userbot.local_store import load_first_session, load_session_string
+from tgplatform.shared.tenancy import TenantBotRepo, TenantRepo, decrypt_secret
+from tgplatform.shared.tenancy.models import BotKind, TenantBot
 
 OUT = ROOT / "data" / "probe_start_rich_report.json"
 DEFAULT_BOT = "BugVectorBot"
@@ -94,7 +97,7 @@ async def probe_api_direct(chat_id: int) -> dict[str, Any]:
 
     tmpl = resolve_start_template("customer", "uz", settings)
     html = render_start_html(tmpl, {"name": "Probe"})
-    from tgplatform.core.start.webapp import resolve_webapp_url
+    from tgplatform.modules.start.presentation.webapp import resolve_webapp_url
 
     webapp_url = resolve_webapp_url(tenant_slug=slug, settings=settings)
     markup = build_styled_inline_keyboard(tmpl.buttons, webapp_url=webapp_url)
