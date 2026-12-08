@@ -190,3 +190,18 @@ def test_api_factory_configures_logging(
     app = api_main.create_app()
     assert isinstance(app, FastAPI)
     assert seen == {"level": "DEBUG", "dsn": ""}
+
+
+async def test_userbot_check_uses_get_me_and_reports_errors() -> None:
+    import tgplatform.runtime.userbot.__main__ as userbot_main
+
+    class Ok:
+        async def get_me(self) -> None:
+            return None
+
+    class Down:
+        async def get_me(self) -> None:
+            raise ConnectionError("no route")
+
+    assert await userbot_main._userbot_check(Ok())() is True
+    assert await userbot_main._userbot_check(Down())() is False
