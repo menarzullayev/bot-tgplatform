@@ -5,9 +5,9 @@ from __future__ import annotations
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.bot.routing import resolve_start_view
-from tgplatform.core.models.crm import ContactRepo
-from tgplatform.core.models.refs import (
+from tgplatform.presentation.bot.routing import resolve_start_view
+from tgplatform.shared.models.crm import ContactRepo
+from tgplatform.shared.models.refs import (
     DEFAULT_REF_SOURCE,
     Membership,
     RefHit,
@@ -21,8 +21,8 @@ from tgplatform.core.models.refs import (
     resolve_ref_token,
     set_active_tenant,
 )
-from tgplatform.core.tenancy import TenantRepo, UserRole
-from tgplatform.core.tenancy.models import Tenant, TenantUser
+from tgplatform.shared.tenancy import TenantRepo, UserRole
+from tgplatform.shared.tenancy.models import Tenant, TenantUser
 
 OWNER_A = 111
 OWNER_B = 222
@@ -180,7 +180,7 @@ async def test_refs_tenant_isolated(session: AsyncSession) -> None:
     out = await resolve_ref_token(session, ref_a.token)
     assert isinstance(out, ResolvedRef) and out.tenant_id == t_a.id
     # B tenant'ning hech qanday refi yo'q.
-    from tgplatform.core.models.refs import TenantRefRepo
+    from tgplatform.shared.models.refs import TenantRefRepo
 
     refs_b = await TenantRefRepo(session, tenant_id=t_b.id).list_active()
     assert refs_b == []

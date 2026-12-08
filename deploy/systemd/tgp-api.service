@@ -9,7 +9,7 @@ Type=simple
 WorkingDirectory=%h/Telegram/tgplatform
 EnvironmentFile=%h/Telegram/tgplatform/.env
 Environment=PYTHONUNBUFFERED=1
-ExecStart=%h/Telegram/tgplatform/.venv/bin/uvicorn tgplatform.api.main:create_app --factory --host 0.0.0.0 --port 8000
+ExecStart=%h/Telegram/tgplatform/.venv/bin/uvicorn tgplatform.presentation.api.main:create_app --factory --host 0.0.0.0 --port 8000
 Restart=on-failure
 RestartSec=10
 StandardOutput=journal

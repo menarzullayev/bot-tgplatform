@@ -14,7 +14,7 @@ import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestServer
 
-from tgplatform.core.raw_api import telegram as raw
+from tgplatform.shared.raw_api import telegram as raw
 
 TOKEN = "123456:SECRET-token-value"
 Handler = Callable[[web.Request], Awaitable[web.StreamResponse]]

@@ -15,16 +15,16 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from aiogram import Bot
 
-from tgplatform.core.i18n.industry_emojis import (
+from tgplatform.shared.i18n.industry_emojis import (
     DEFAULT_INDUSTRY_EMOJI_PACK,
     emoji_icon_id,
     industry_icon_id,
     industry_ui_icon_id,
     load_industry_emoji_manifest,
 )
-from tgplatform.core.templates import INDUSTRIES
+from tgplatform.shared.templates import INDUSTRIES
 
-SEED_DIR = ROOT / "src/tgplatform/core/i18n/seed/industry_emojis"
+SEED_DIR = ROOT / "src/tgplatform/shared/i18n/seed/industry_emojis"
 CATALOG_PATH = SEED_DIR / "RestrictedEmoji.json"
 MANIFEST_PATH = SEED_DIR / "manifest.json"
 
@@ -136,7 +136,7 @@ async def main() -> None:
     _refresh_manifest(catalog)
 
     # LRU cache tozalash (validate yangi fayl bilan)
-    from tgplatform.core.i18n import industry_emojis as mod
+    from tgplatform.shared.i18n import industry_emojis as mod
 
     mod.load_emoji_catalog.cache_clear()
     mod._alt_index.cache_clear()

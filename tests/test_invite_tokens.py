@@ -7,14 +7,14 @@ from datetime import UTC, datetime, timedelta
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.models.invite import (
+from tgplatform.shared.models.invite import (
     ConsumeOutcome,
     InviteTokenRepo,
     consume_token,
     create_token,
 )
-from tgplatform.core.tenancy import TenantRepo, UserRole
-from tgplatform.core.tenancy.models import TenantUser
+from tgplatform.shared.tenancy import TenantRepo, UserRole
+from tgplatform.shared.tenancy.models import TenantUser
 
 OWNER = 111
 INVITEE = 222

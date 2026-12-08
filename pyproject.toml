@@ -4,12 +4,12 @@ version = "0.1.0"
 description = "All-in-one multi-tenant Telegram SaaS platform (bot + userbot + business + mini app)"
 requires-python = ">=3.14"
 dependencies = [
-    "sqlalchemy[asyncio]>=2.1.9",
+    "sqlalchemy[asyncio]>=2.1.10,<3",
     "alembic>=1.20.1",
     "aiosqlite>=0.22.1",
     "pydantic>=2.14.4",
-    "pydantic-settings>=2.16.3",
-    "cryptography>=50.0.2",
+    "pydantic-settings>=2.16.4,<3",
+    "cryptography>=51.0.1,<52",
     "structlog>=26.1.0",
 ]
 
@@ -22,12 +22,11 @@ runtime = [
     "Kurigram>=2.2.28",
     "qrcode>=8.2",
     "anthropic>=2.14.0",
-    "fastapi>=0.165.0",
-    "uvicorn>=0.55.0",
+    "fastapi>=0.165.2,<0.166",
+    "uvicorn>=0.56.0,<0.57",
     "watchfiles>=1.3.0",
     "pyjwt>=2.15.1",
     "aiohttp>=3.14.5",
-    "apscheduler>=3.11.3",
     "matplotlib>=3.11.2",
 ]
 # Og'ir ML — lazy-import, faqat kerakli muhitda o'rnatiladi
@@ -67,14 +66,15 @@ allowed-confusables = ["‘", "’", "ʻ", "ʼ", "´", "–"]
 
 [tool.ruff.lint.per-file-ignores]
 # CLI boshqaruv buyruqlari — bloklovchi fayl I/O (Path) maqbul (server hot-path emas).
-"src/tgplatform/manage.py" = ["ASYNC240"]
+"src/tgplatform/manage.py" = ["ASYNC240", "T201", "RUF001"]
 # Diagnostika capture — fayl yozish (faqat DEBUG_CAPTURE=1).
-"src/tgplatform/bot/middlewares/raw_capture.py" = ["ASYNC240"]
+"src/tgplatform/presentation/bot/middlewares/raw_capture.py" = ["ASYNC240"]
 "tests/**" = ["S101", "S105", "S106", "ASYNC109", "PT018", "E501"]
+# Operator CLI: print is its stdout output (ruling 2026-12-08), not a diagnostic log.
+# Russian spam-pattern data: Cyrillic lookalikes are the matched text, not typos.
+"src/tgplatform/modules/moderation/domain/scam.py" = ["RUF001"]
 # Operator CLIs in scripts/ (0008.17): print is their output, subprocess runs uv and tools, sys.path set before imports.
 "scripts/**" = ["T201", "S603", "S607", "E402", "E501", "S101", "ASYNC240", "ASYNC251", "DTZ005", "B007", "F841", "PT018"]
-# shortcut: legacy findings, removed file by file in PR2 (L3 move), before the PR2 merge
-"src/tgplatform/**" = ["T201", "S101", "S104", "S105", "S110", "SIM105", "SIM103", "SIM108", "F841", "B007", "E501", "N806", "DTZ007", "RUF001", "S311", "S603"]
 
 [tool.mypy]
 python_version = "3.14"
@@ -86,10 +86,6 @@ namespace_packages = true
 files = ["src", "tests"]
 
 # Stub'siz / untyped tashqi kutubxonalar (lazy-import qilinadi)
-# shortcut: legacy type holes, codes removed module by module in PR2 (typing is no behaviour change)
-[[tool.mypy.overrides]]
-module = ["tgplatform.*", "scripts.*", "tests.*"]
-disable_error_code = ["no-untyped-def", "no-any-return", "arg-type", "union-attr", "operator", "type-arg", "unused-ignore", "misc", "index", "assignment"]
 
 [[tool.mypy.overrides]]
 module = [
@@ -107,3 +103,66 @@ ignore_missing_imports = true
 asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.importlinter]
+root_packages = ["tgplatform"]
+
+[[tool.importlinter.contracts]]
+name = "linked_accounts: domain has no outer-layer imports"
+type = "forbidden"
+source_modules = ["tgplatform.modules.linked_accounts.domain"]
+forbidden_modules = [
+    "tgplatform.modules.linked_accounts.application",
+    "tgplatform.modules.linked_accounts.infrastructure",
+    "tgplatform.modules.linked_accounts.presentation",
+]
+
+[[tool.importlinter.contracts]]
+name = "linked_accounts: application does not import presentation"
+type = "forbidden"
+source_modules = ["tgplatform.modules.linked_accounts.application"]
+forbidden_modules = ["tgplatform.modules.linked_accounts.presentation"]
+
+[[tool.importlinter.contracts]]
+name = "linked_accounts: infrastructure does not import presentation"
+type = "forbidden"
+source_modules = ["tgplatform.modules.linked_accounts.infrastructure"]
+forbidden_modules = ["tgplatform.modules.linked_accounts.presentation"]
+
+[[tool.importlinter.contracts]]
+name = "analytics: domain has no outer-layer imports"
+type = "forbidden"
+source_modules = ["tgplatform.modules.analytics.domain"]
+forbidden_modules = [
+    "tgplatform.modules.analytics.infrastructure",
+    "tgplatform.modules.analytics.presentation",
+]
+
+[[tool.importlinter.contracts]]
+name = "moderation: domain has no outer-layer imports"
+type = "forbidden"
+source_modules = ["tgplatform.modules.moderation.domain"]
+forbidden_modules = ["tgplatform.modules.moderation.infrastructure"]
+
+[[tool.importlinter.contracts]]
+name = "ai: domain has no outer-layer imports"
+type = "forbidden"
+source_modules = ["tgplatform.modules.ai.domain"]
+forbidden_modules = ["tgplatform.modules.ai.infrastructure"]
+
+[[tool.importlinter.contracts]]
+name = "start: domain has no outer-layer imports"
+type = "forbidden"
+source_modules = ["tgplatform.modules.start.domain"]
+forbidden_modules = ["tgplatform.modules.start.application", "tgplatform.modules.start.presentation"]
+
+[tool.deptry]
+known_first_party = ["tgplatform"]
+
+# DEP002 exceptions (each reason below; the list is re-checked when the feature lands):
+# - aiosqlite, asyncpg, asyncmy: DB drivers selected by DATABASE_URL at runtime, never imported.
+# - structlog: core logging stack (0008.22); wired in PR3.
+# - pillow: image dependency of nudenet in the ml extra (NSFW), loaded lazily.
+# - onnxruntime: NSFW runtime loaded lazily (ml extra), see moderation/infrastructure/nsfw.py.
+[tool.deptry.per_rule_ignores]
+DEP002 = ["aiosqlite", "asyncpg", "asyncmy", "structlog", "pillow", "onnxruntime"]

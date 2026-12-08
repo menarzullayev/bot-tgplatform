@@ -1,6 +1,6 @@
 """Webhook URL va rejim sozlamalari."""
 
-from tgplatform.core.config import Settings
+from tgplatform.shared.config import Settings
 
 
 def test_webhook_url_for_bot_id() -> None:

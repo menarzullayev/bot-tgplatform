@@ -11,7 +11,7 @@ from urllib.parse import urlencode
 import jwt
 import pytest
 
-from tgplatform.api.auth.initdata import (
+from tgplatform.presentation.api.auth.initdata import (
     InitDataError,
     issue_jwt,
     validate_init_data,

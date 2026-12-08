@@ -8,11 +8,12 @@ from __future__ import annotations
 
 import importlib
 import inspect
+from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.db.repository import BaseRepository
-from tgplatform.core.tenancy import TenantRepo
+from tgplatform.shared.db.repository import BaseRepository
+from tgplatform.shared.tenancy import TenantRepo
 
 MODULES = [
     "conversation",
@@ -26,8 +27,8 @@ MODULES = [
 ]
 
 
-def _repos_in(module_name: str) -> list[type[BaseRepository]]:
-    mod = importlib.import_module(f"tgplatform.core.models.{module_name}")
+def _repos_in(module_name: str) -> list[type[BaseRepository[Any]]]:
+    mod = importlib.import_module(f"tgplatform.shared.models.{module_name}")
     return [
         obj
         for _, obj in inspect.getmembers(mod, inspect.isclass)

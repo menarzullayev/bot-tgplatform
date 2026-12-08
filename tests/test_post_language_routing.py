@@ -5,12 +5,12 @@ from __future__ import annotations
 from aiogram.types import InlineKeyboardMarkup
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.bot.routing import resolve_start_view
-from tgplatform.bot.states.customer import CustomerChat
-from tgplatform.core.models.content import ChannelRepo
-from tgplatform.core.models.crm import ContactRepo
-from tgplatform.core.models.signup import SignupRequestRepo, SignupStatus
-from tgplatform.core.tenancy import TenantRepo
+from tgplatform.presentation.bot.routing import resolve_start_view
+from tgplatform.presentation.bot.states.customer import CustomerChat
+from tgplatform.shared.models.content import ChannelRepo
+from tgplatform.shared.models.crm import ContactRepo
+from tgplatform.shared.models.signup import SignupRequestRepo, SignupStatus
+from tgplatform.shared.tenancy import TenantRepo
 
 OWNER = 111
 VISITOR = 222

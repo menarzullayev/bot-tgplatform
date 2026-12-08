@@ -32,12 +32,7 @@ from typing import Any
 
 import sqlalchemy as sa
 
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import init_engine, session_scope
-from tgplatform.core.models.content import ChannelRepo
-from tgplatform.core.tenancy import BotKind, TenantBotRepo, TenantRepo
-from tgplatform.core.tenancy.models import Tenant, TenantBot
-from tgplatform.core.userbot.local_store import (
+from tgplatform.modules.userbot.infrastructure.local_store import (
     clear_login_state,
     list_accounts,
     phone_digits,
@@ -45,9 +40,14 @@ from tgplatform.core.userbot.local_store import (
     session_path,
     write_login_state,
 )
-from tgplatform.core.userbot.local_store import (
+from tgplatform.modules.userbot.infrastructure.local_store import (
     save_session as save_local_session,
 )
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import init_engine, session_scope
+from tgplatform.shared.models.content import ChannelRepo
+from tgplatform.shared.tenancy import BotKind, TenantBotRepo, TenantRepo
+from tgplatform.shared.tenancy.models import Tenant, TenantBot
 
 
 def _alembic_reset() -> None:
@@ -55,7 +55,7 @@ def _alembic_reset() -> None:
     import subprocess
     import sys
 
-    from tgplatform.core.db.bootstrap import ensure_schema
+    from tgplatform.shared.db.bootstrap import ensure_schema
 
     root = Path(__file__).resolve().parents[2]
     proc = subprocess.run(
@@ -70,7 +70,7 @@ def _alembic_reset() -> None:
 
 async def cmd_migrate(_args: argparse.Namespace) -> None:
     """Faqat schema — alembic upgrade head (tenant/bot yaratmaydi)."""
-    from tgplatform.core.db.bootstrap import ensure_schema
+    from tgplatform.shared.db.bootstrap import ensure_schema
 
     ensure_schema()
     print("✅ Schema tayyor (alembic upgrade head). Tenant/bot — qo'lda bootstrap yoki add-bot.")
@@ -109,7 +109,10 @@ async def cmd_reset_db(args: argparse.Namespace) -> None:
     finally:
         await bot.session.close()
 
-    from tgplatform.core.platform.setup_mode import DEFAULT_PLATFORM_NAME, DEFAULT_PLATFORM_SLUG
+    from tgplatform.modules.platform_setup.application.setup_mode import (
+        DEFAULT_PLATFORM_NAME,
+        DEFAULT_PLATFORM_SLUG,
+    )
 
     async with session_scope() as session:
         repo = TenantRepo(session)
@@ -334,7 +337,7 @@ async def cmd_userbot_send_code(args: argparse.Namespace) -> None:
         print("❌ API_ID/API_HASH .env'da yo'q.")
         return
     pyrogram: Any = importlib.import_module("pyrogram")
-    from tgplatform.core.userbot.local_store import ensure_dir
+    from tgplatform.modules.userbot.infrastructure.local_store import ensure_dir
 
     ensure_dir()
     session_name = f"login_{phone_digits(args.phone)}"
@@ -357,7 +360,7 @@ async def cmd_userbot_sign_in(args: argparse.Namespace) -> None:
     settings = get_settings()
     pyrogram: Any = importlib.import_module("pyrogram")
     errors: Any = importlib.import_module("pyrogram.errors")
-    from tgplatform.core.userbot.local_store import ensure_dir
+    from tgplatform.modules.userbot.infrastructure.local_store import ensure_dir
 
     ensure_dir()
     state = read_login_state(args.phone)
@@ -476,10 +479,10 @@ async def cmd_userbot_list_local(args: argparse.Namespace) -> None:
 
 async def cmd_sync_linked_accounts(args: argparse.Namespace) -> None:
     """data/linked_accounts/{owner}/ (+ ixtiyoriy data/userbots/) → DB."""
-    from tgplatform.core.linked_accounts import local_store as la_local
-    from tgplatform.core.linked_accounts.models import LinkMethod
-    from tgplatform.core.linked_accounts.repo import UserLinkedAccountRepo
-    from tgplatform.core.userbot import local_store as legacy_local
+    from tgplatform.modules.linked_accounts.infrastructure import local_store as la_local
+    from tgplatform.modules.linked_accounts.infrastructure.models import LinkMethod
+    from tgplatform.modules.linked_accounts.infrastructure.repo import UserLinkedAccountRepo
+    from tgplatform.modules.userbot.infrastructure import local_store as legacy_local
 
     owner_id = args.owner_id
     synced = 0
@@ -564,16 +567,16 @@ async def cmd_approve_signup(args: argparse.Namespace) -> None:
     """
     from datetime import UTC, datetime
 
-    from tgplatform.core.models.refs import (
+    from tgplatform.shared.models.refs import (
         DEFAULT_REF_SOURCE,
         REF_PREFIX,
         create_ref,
         set_active_tenant,
     )
-    from tgplatform.core.models.signup import SignupRequest, SignupStatus
-    from tgplatform.core.raw_api.telegram import call_raw
-    from tgplatform.core.templates import IndustryCode, get_template
-    from tgplatform.core.tenancy import AuditLog
+    from tgplatform.shared.models.signup import SignupRequest, SignupStatus
+    from tgplatform.shared.raw_api.telegram import call_raw
+    from tgplatform.shared.templates import IndustryCode, get_template
+    from tgplatform.shared.tenancy import AuditLog
 
     req_id: int = args.id
     bot_token: str | None = None
@@ -684,9 +687,9 @@ async def cmd_approve_signup(args: argparse.Namespace) -> None:
 
 async def cmd_set_commands(args: argparse.Namespace) -> None:
     """Bot buyruqlar menyusini o'rnatadi — har core til + default fallback."""
-    from tgplatform.bot.commands import build_commands_for_lang
-    from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG
-    from tgplatform.core.raw_api.telegram import call_raw
+    from tgplatform.presentation.bot.commands import build_commands_for_lang
+    from tgplatform.shared.i18n import CORE_LANGS, DEFAULT_LANG
+    from tgplatform.shared.raw_api.telegram import call_raw
 
     async with session_scope() as session:
         tenant_id = await _resolve_tenant_id(session, args.tenant)
@@ -718,8 +721,8 @@ async def cmd_sync_bot_profile(args: argparse.Namespace) -> None:
     """Bot tavsifi (setMyDescription) va inline placeholder yo'riqnomasi."""
     from aiogram import Bot
 
-    from tgplatform.bot.bot_profile import sync_master_bot_profile
-    from tgplatform.core.i18n import t
+    from tgplatform.presentation.bot.bot_profile import sync_master_bot_profile
+    from tgplatform.shared.i18n import t
 
     async with session_scope() as session:
         tenant_id = await _resolve_tenant_id(session, args.tenant)

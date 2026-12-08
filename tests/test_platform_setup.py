@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import pytest
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.platform.setup_mode import (
+from tgplatform.modules.platform_setup.application.setup_mode import (
     SETUP_PLACEHOLDER_TENANT_ID,
     bootstrap_platform,
     needs_platform_setup,
@@ -12,14 +13,16 @@ from tgplatform.core.platform.setup_mode import (
 
 
 @pytest.mark.asyncio
-async def test_needs_setup_empty_db(session) -> None:
+async def test_needs_setup_empty_db(session: AsyncSession) -> None:
     assert await needs_platform_setup()
 
 
 @pytest.mark.asyncio
-async def test_bootstrap_creates_tenant(session, monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_bootstrap_creates_tenant(
+    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setenv("MASTER_BOT_TOKEN", "123456789:AAFakeTokenForTestOnly")
-    from tgplatform.core.config.settings import get_settings
+    from tgplatform.shared.config.settings import get_settings
 
     get_settings.cache_clear()
 
@@ -31,7 +34,7 @@ async def test_bootstrap_creates_tenant(session, monkeypatch: pytest.MonkeyPatch
         return Me()
 
     monkeypatch.setattr(
-        "tgplatform.core.platform.setup_mode.Bot.get_me",
+        "tgplatform.modules.platform_setup.application.setup_mode.Bot.get_me",
         fake_get_me,
     )
 
@@ -47,9 +50,11 @@ async def test_bootstrap_creates_tenant(session, monkeypatch: pytest.MonkeyPatch
 
 
 @pytest.mark.asyncio
-async def test_bootstrap_resumes_same_owner(session, monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_bootstrap_resumes_same_owner(
+    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setenv("MASTER_BOT_TOKEN", "123456789:AAFakeTokenForTestOnly")
-    from tgplatform.core.config.settings import get_settings
+    from tgplatform.shared.config.settings import get_settings
 
     get_settings.cache_clear()
 
@@ -61,7 +66,7 @@ async def test_bootstrap_resumes_same_owner(session, monkeypatch: pytest.MonkeyP
         return Me()
 
     monkeypatch.setattr(
-        "tgplatform.core.platform.setup_mode.Bot.get_me",
+        "tgplatform.modules.platform_setup.application.setup_mode.Bot.get_me",
         fake_get_me,
     )
 
@@ -87,19 +92,19 @@ def test_step_onboarding_html_safe_for_telegram() -> None:
     import json
     from pathlib import Path
 
-    for path in Path("src/tgplatform/core/i18n/seed").glob("*.json"):
-        data = json.loads(path.read_text())
+    for path in Path("src/tgplatform/shared/i18n/seed").glob("*.json"):
+        data = json.loads(path.read_text(encoding="utf-8"))
         text = data.get("platform_setup.step_onboarding", "")
         assert "<p>" not in text and "</p>" not in text, path.name
 
 
 @pytest.mark.asyncio
-async def test_setup_lang_persisted_for_placeholder_tenant(session) -> None:
-    from tgplatform.core.i18n import get_user_lang, set_user_lang
-    from tgplatform.core.platform.setup_mode import (
+async def test_setup_lang_persisted_for_placeholder_tenant(session: AsyncSession) -> None:
+    from tgplatform.modules.platform_setup.application.setup_mode import (
         SETUP_PLACEHOLDER_TENANT_ID,
         ensure_setup_placeholder_tenant,
     )
+    from tgplatform.shared.i18n import get_user_lang, set_user_lang
 
     await ensure_setup_placeholder_tenant(session)
     await set_user_lang(session, SETUP_PLACEHOLDER_TENANT_ID, 1808327630, "uz")

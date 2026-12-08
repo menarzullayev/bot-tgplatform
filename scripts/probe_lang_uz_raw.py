@@ -21,16 +21,16 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from pyrogram import Client
 from pyrogram.raw.functions.messages import GetBotCallbackAnswer
-
 from tgplatform.bot.routing import resolve_start_view
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import init_engine, session_scope
-from tgplatform.core.i18n import load_catalog, seed_translations
-from tgplatform.core.i18n.models import UserLocale
-from tgplatform.core.platform.setup_mode import SETUP_PLACEHOLDER_TENANT_ID
-from tgplatform.core.tenancy import TenantBotRepo, TenantRepo
-from tgplatform.core.tenancy.models import BotKind, TenantBot
-from tgplatform.core.userbot.local_store import load_session_string
+
+from tgplatform.modules.platform_setup.application.setup_mode import SETUP_PLACEHOLDER_TENANT_ID
+from tgplatform.modules.userbot.infrastructure.local_store import load_session_string
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import init_engine, session_scope
+from tgplatform.shared.i18n import load_catalog, seed_translations
+from tgplatform.shared.i18n.models import UserLocale
+from tgplatform.shared.tenancy import TenantBotRepo, TenantRepo
+from tgplatform.shared.tenancy.models import BotKind, TenantBot
 
 OUT = ROOT / "data" / "probe_lang_uz_raw.json"
 BOT = "BugVectorBot"
@@ -190,7 +190,8 @@ async def probe_e2e_live() -> dict[str, Any]:
 async def _picker_params(chat_id: int, telegram_lang: str) -> dict[str, Any]:
     from tgplatform.bot.keyboards.language import build_language_keyboard
     from tgplatform.bot.language_picker import build_language_picker_html
-    from tgplatform.core.telegram.rich_message import markup_to_api_dict
+
+    from tgplatform.shared.telegram.rich_message import markup_to_api_dict
 
     html = build_language_picker_html(subject_id=chat_id, telegram_lang=telegram_lang)
     kb = build_language_keyboard("en", subject_id=chat_id, telegram_lang=telegram_lang)
@@ -216,14 +217,14 @@ async def probe_bot_api_replay(
         message_id = picker_resp["result"].get("message_id")
 
     if message_id and tenant_id != SETUP_PLACEHOLDER_TENANT_ID:
-        from tgplatform.core.start.resolver import (
+        from tgplatform.modules.start.application.resolver import (
             apply_button_layout,
             render_start_html,
             resolve_button_layout,
             resolve_start_template,
         )
-        from tgplatform.core.start.webapp import resolve_webapp_url
-        from tgplatform.core.telegram.rich_message import (
+        from tgplatform.modules.start.presentation.webapp import resolve_webapp_url
+        from tgplatform.shared.telegram.rich_message import (
             build_styled_inline_keyboard,
             merge_markups,
         )

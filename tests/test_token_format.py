@@ -6,7 +6,7 @@ import re
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.models.refs import (
+from tgplatform.shared.models.refs import (
     RESERVED_VANITY,
     VANITY_SOURCE,
     VanityError,
@@ -16,7 +16,7 @@ from tgplatform.core.models.refs import (
     is_token_taken,
     validate_custom_token,
 )
-from tgplatform.core.tenancy import TenantRepo
+from tgplatform.shared.tenancy import TenantRepo
 
 OWNER_A = 111
 OWNER_B = 222

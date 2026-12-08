@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.i18n import load_catalog, seed_translations, t
-from tgplatform.core.i18n.locale import get_user_lang, set_user_lang
-from tgplatform.core.tenancy import TenantRepo
+from tgplatform.shared.i18n import load_catalog, seed_translations, t
+from tgplatform.shared.i18n.locale import get_user_lang, set_user_lang
+from tgplatform.shared.tenancy import TenantRepo
 
 
 async def test_seed_and_translate(session: AsyncSession) -> None:

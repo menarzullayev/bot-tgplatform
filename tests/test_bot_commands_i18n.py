@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from tgplatform.bot.commands import BOT_COMMAND_KEYS, build_commands_for_lang
-from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG
+from tgplatform.presentation.bot.commands import BOT_COMMAND_KEYS, build_commands_for_lang
+from tgplatform.shared.i18n import CORE_LANGS, DEFAULT_LANG
 
 
 def test_all_langs_have_command_descriptions() -> None:

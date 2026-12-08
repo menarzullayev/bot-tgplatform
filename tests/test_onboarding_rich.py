@@ -5,14 +5,18 @@ from __future__ import annotations
 import re
 
 import pytest_asyncio
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.bot.onboarding_rich import build_persona_step_html, persona_samples_html
-from tgplatform.core.i18n import load_catalog, seed_translations
-from tgplatform.core.i18n.industry_emojis import industry_icon_id, tg_emoji_html
+from tgplatform.presentation.bot.onboarding_rich import (
+    build_persona_step_html,
+    persona_samples_html,
+)
+from tgplatform.shared.i18n import load_catalog, seed_translations
+from tgplatform.shared.i18n.industry_emojis import industry_icon_id, tg_emoji_html
 
 
 @pytest_asyncio.fixture(autouse=True)
-async def _i18n(session) -> None:
+async def _i18n(session: AsyncSession) -> None:
     await seed_translations(session)
     await load_catalog(session)
 

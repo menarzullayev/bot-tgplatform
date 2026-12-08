@@ -2,11 +2,18 @@
 
 from __future__ import annotations
 
-import pytest
+from pathlib import Path
 
-from tgplatform.core.linked_accounts.models import LinkMethod
-from tgplatform.core.linked_accounts.repo import UserLinkedAccountRepo, mask_phone, normalize_phone
-from tgplatform.core.linked_accounts.root import is_root_admin, root_telegram_ids
+import pytest
+from sqlalchemy.ext.asyncio import AsyncSession
+
+from tgplatform.modules.linked_accounts.domain.root import is_root_admin, root_telegram_ids
+from tgplatform.modules.linked_accounts.infrastructure.models import LinkMethod
+from tgplatform.modules.linked_accounts.infrastructure.repo import (
+    UserLinkedAccountRepo,
+    mask_phone,
+    normalize_phone,
+)
 
 
 def test_mask_phone() -> None:
@@ -21,7 +28,7 @@ def test_normalize_phone() -> None:
 def test_root_admin(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ROOT_TELEGRAM_IDS", "1808327630,1396503733")
     root_telegram_ids.cache_clear()
-    from tgplatform.core.config.settings import get_settings
+    from tgplatform.shared.config.settings import get_settings
 
     get_settings.cache_clear()
     assert is_root_admin(1808327630)
@@ -30,7 +37,7 @@ def test_root_admin(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.mark.asyncio
-async def test_unlimited_accounts(session) -> None:
+async def test_unlimited_accounts(session: AsyncSession) -> None:
     repo = UserLinkedAccountRepo(session)
     owner = 900001
     for i in range(105):
@@ -44,14 +51,16 @@ async def test_unlimited_accounts(session) -> None:
 
 
 @pytest.mark.asyncio
-async def test_root_start_uses_normal_routing(session, monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_root_start_uses_normal_routing(
+    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """ROOT /start da root_home emas — panel faqat /root orqali."""
     monkeypatch.setenv("ROOT_TELEGRAM_IDS", "1808327630")
     root_telegram_ids.cache_clear()
-    from tgplatform.core.config.settings import get_settings
+    from tgplatform.shared.config.settings import get_settings
 
     get_settings.cache_clear()
-    from tgplatform.bot.routing import resolve_start_view
+    from tgplatform.presentation.bot.routing import resolve_start_view
 
     view = await resolve_start_view(
         session, tenant_id=1, telegram_id=1808327630, lang="uz", name="Root"
@@ -62,16 +71,16 @@ async def test_root_start_uses_normal_routing(session, monkeypatch: pytest.Monke
 
 @pytest.mark.asyncio
 async def test_root_workspace_owner_gets_staff_home(
-    session, monkeypatch: pytest.MonkeyPatch
+    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """ROOT workspace owner bo'lsa /start → staff_home (B qarori)."""
     monkeypatch.setenv("ROOT_TELEGRAM_IDS", "1808327630")
     root_telegram_ids.cache_clear()
-    from tgplatform.core.config.settings import get_settings
-    from tgplatform.core.tenancy import TenantRepo
+    from tgplatform.shared.config.settings import get_settings
+    from tgplatform.shared.tenancy import TenantRepo
 
     get_settings.cache_clear()
-    from tgplatform.bot.routing import resolve_start_view
+    from tgplatform.presentation.bot.routing import resolve_start_view
 
     tenant = await TenantRepo(session).create_tenant(
         slug="rootco", name="RootCo", owner_telegram_id=1808327630
@@ -85,7 +94,7 @@ async def test_root_workspace_owner_gets_staff_home(
 
 
 @pytest.mark.asyncio
-async def test_list_by_owner(session) -> None:
+async def test_list_by_owner(session: AsyncSession) -> None:
     repo = UserLinkedAccountRepo(session)
     await repo.add_account(
         owner_telegram_id=42,
@@ -100,12 +109,12 @@ async def test_list_by_owner(session) -> None:
     assert await repo.count_by_owner(42) == 1
 
 
-def test_local_store_per_owner(tmp_path, monkeypatch) -> None:
+def test_local_store_per_owner(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
-        "tgplatform.core.linked_accounts.local_store.LINKED_ACCOUNTS_DIR",
+        "tgplatform.modules.linked_accounts.infrastructure.local_store.LINKED_ACCOUNTS_DIR",
         tmp_path / "linked_accounts",
     )
-    from tgplatform.core.linked_accounts import local_store
+    from tgplatform.modules.linked_accounts.infrastructure import local_store
 
     path = local_store.save_local_account(
         owner_telegram_id=1808327630,
