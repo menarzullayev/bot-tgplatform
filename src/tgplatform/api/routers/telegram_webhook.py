@@ -7,7 +7,7 @@ from typing import Any
 
 from fastapi import APIRouter, Header, HTTPException, Request, status
 
-from tgplatform.bot.application import get_bot_application
+from tgplatform.presentation.bot.application import get_bot_application
 from tgplatform.shared.config import get_settings
 
 _log = logging.getLogger(__name__)

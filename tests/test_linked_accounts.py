@@ -60,7 +60,7 @@ async def test_root_start_uses_normal_routing(
     from tgplatform.shared.config.settings import get_settings
 
     get_settings.cache_clear()
-    from tgplatform.bot.routing import resolve_start_view
+    from tgplatform.presentation.bot.routing import resolve_start_view
 
     view = await resolve_start_view(
         session, tenant_id=1, telegram_id=1808327630, lang="uz", name="Root"
@@ -80,7 +80,7 @@ async def test_root_workspace_owner_gets_staff_home(
     from tgplatform.shared.tenancy import TenantRepo
 
     get_settings.cache_clear()
-    from tgplatform.bot.routing import resolve_start_view
+    from tgplatform.presentation.bot.routing import resolve_start_view
 
     tenant = await TenantRepo(session).create_tenant(
         slug="rootco", name="RootCo", owner_telegram_id=1808327630

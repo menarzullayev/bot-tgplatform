@@ -86,7 +86,9 @@ class Settings(BaseSettings):
     #: Bot update yetkazish: polling (dev) yoki webhook (API + tunnel/prod).
     bot_update_mode: Literal["polling", "webhook"] = Field(
         default="polling",
-        description="polling — python -m tgplatform.bot; webhook — API server + setWebhook.",
+        description=(
+            "polling — python -m tgplatform.presentation.bot; webhook — API server + setWebhook."
+        ),
     )
     #: Webhook bazaviy URL (bo'sh bo'lsa webapp_base_url ishlatiladi).
     webhook_base_url: str = Field(

@@ -5,7 +5,6 @@ from __future__ import annotations
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.bot.routing import resolve_start_view
 from tgplatform.core.models.crm import ContactRepo
 from tgplatform.core.models.refs import (
     DEFAULT_REF_SOURCE,
@@ -21,6 +20,7 @@ from tgplatform.core.models.refs import (
     resolve_ref_token,
     set_active_tenant,
 )
+from tgplatform.presentation.bot.routing import resolve_start_view
 from tgplatform.shared.tenancy import TenantRepo, UserRole
 from tgplatform.shared.tenancy.models import Tenant, TenantUser
 

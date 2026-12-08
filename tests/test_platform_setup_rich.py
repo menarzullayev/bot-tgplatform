@@ -5,12 +5,12 @@ from __future__ import annotations
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.bot.platform_setup_rich import (
+from tgplatform.core.i18n import load_catalog, seed_translations
+from tgplatform.presentation.bot.platform_setup_rich import (
     build_setup_step_html,
     progress_dots,
     workspace_url_preview,
 )
-from tgplatform.core.i18n import load_catalog, seed_translations
 
 
 @pytest_asyncio.fixture(autouse=True)
@@ -57,7 +57,7 @@ def test_build_setup_html_step3_slug_and_preview() -> None:
 
 
 def test_industry_confirm_preview_html() -> None:
-    from tgplatform.bot.platform_setup_rich import industry_confirm_preview
+    from tgplatform.presentation.bot.platform_setup_rich import industry_confirm_preview
 
     preview = industry_confirm_preview(
         "restaurant",

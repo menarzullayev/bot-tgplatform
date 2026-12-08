@@ -5,9 +5,12 @@ from __future__ import annotations
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.bot.keyboards.language import build_language_keyboard, resolve_auto_lang
-from tgplatform.bot.language_picker import build_language_picker_html
 from tgplatform.core.i18n import load_catalog, seed_translations
+from tgplatform.presentation.bot.keyboards.language import (
+    build_language_keyboard,
+    resolve_auto_lang,
+)
+from tgplatform.presentation.bot.language_picker import build_language_picker_html
 
 
 @pytest_asyncio.fixture(autouse=True)

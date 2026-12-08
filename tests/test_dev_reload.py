@@ -2,7 +2,7 @@
 
 import pytest
 
-from tgplatform.bot.dev_reload import uvicorn_reload_enabled
+from tgplatform.presentation.bot.dev_reload import uvicorn_reload_enabled
 
 
 def test_uvicorn_reload_only_in_dev(monkeypatch: pytest.MonkeyPatch) -> None:

@@ -5,8 +5,8 @@ from __future__ import annotations
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.bot.keyboards.platform_setup import build_slug_kb
 from tgplatform.core.i18n import load_catalog, seed_translations
+from tgplatform.presentation.bot.keyboards.platform_setup import build_slug_kb
 
 
 @pytest_asyncio.fixture(autouse=True)

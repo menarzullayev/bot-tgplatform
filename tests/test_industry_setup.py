@@ -5,11 +5,6 @@ from __future__ import annotations
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.bot.keyboards.industry import (
-    POPULAR_INDUSTRIES,
-    build_industry_confirm_kb,
-    build_setup_industry_kb,
-)
 from tgplatform.core.i18n import load_catalog, seed_translations
 from tgplatform.core.i18n.industry_emojis import (
     emoji_icon_id,
@@ -19,6 +14,11 @@ from tgplatform.core.i18n.industry_emojis import (
     load_manifest,
 )
 from tgplatform.core.templates import INDUSTRIES, IndustryCode
+from tgplatform.presentation.bot.keyboards.industry import (
+    POPULAR_INDUSTRIES,
+    build_industry_confirm_kb,
+    build_setup_industry_kb,
+)
 
 
 @pytest_asyncio.fixture(autouse=True)
@@ -108,7 +108,7 @@ def test_confirm_kb_primary() -> None:
 
 
 def test_persona_kb_recommends_it_tech_concise() -> None:
-    from tgplatform.bot.keyboards.wizard import PERSONA_PAGE_SIZE, build_persona_kb
+    from tgplatform.presentation.bot.keyboards.wizard import PERSONA_PAGE_SIZE, build_persona_kb
 
     kb = build_persona_kb("uz", industry=IndustryCode.IT_TECH)
     primary = [b for row in kb.inline_keyboard for b in row if b.style == "primary"]

@@ -69,7 +69,7 @@ allowed-confusables = ["‘", "’", "ʻ", "ʼ", "´", "–"]
 # CLI boshqaruv buyruqlari — bloklovchi fayl I/O (Path) maqbul (server hot-path emas).
 "src/tgplatform/manage.py" = ["ASYNC240", "T201", "RUF001"]
 # Diagnostika capture — fayl yozish (faqat DEBUG_CAPTURE=1).
-"src/tgplatform/bot/middlewares/raw_capture.py" = ["ASYNC240"]
+"src/tgplatform/presentation/bot/middlewares/raw_capture.py" = ["ASYNC240"]
 "tests/**" = ["S101", "S105", "S106", "ASYNC109", "PT018", "E501"]
 # Operator CLI: print is its stdout output (ruling 2026-12-08), not a diagnostic log.
 # Russian spam-pattern data: Cyrillic lookalikes are the matched text, not typos.

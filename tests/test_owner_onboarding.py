@@ -6,7 +6,6 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.bot.routing import _wizard_progress, resolve_start_view
 from tgplatform.core.models.content import ChannelRepo
 from tgplatform.core.models.signup import SignupRequestRepo, SignupStatus
 from tgplatform.core.templates import (
@@ -17,6 +16,7 @@ from tgplatform.core.templates import (
     PersonaTone,
     get_template,
 )
+from tgplatform.presentation.bot.routing import _wizard_progress, resolve_start_view
 from tgplatform.shared.tenancy import TenantRepo
 
 OWNER = 111

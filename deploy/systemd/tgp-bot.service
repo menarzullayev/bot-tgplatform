@@ -9,7 +9,7 @@ Type=simple
 WorkingDirectory=%h/Telegram/tgplatform
 EnvironmentFile=%h/Telegram/tgplatform/.env
 Environment=PYTHONUNBUFFERED=1
-ExecStart=%h/Telegram/tgplatform/.venv/bin/python -m tgplatform.bot
+ExecStart=%h/Telegram/tgplatform/.venv/bin/python -m tgplatform.presentation.bot
 Restart=on-failure
 RestartSec=10
 StandardOutput=journal

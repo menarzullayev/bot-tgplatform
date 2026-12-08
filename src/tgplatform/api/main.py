@@ -41,7 +41,10 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     init_engine(settings.database_url)
 
     if settings.is_webhook_mode:
-        from tgplatform.bot.application import get_bot_application, reset_bot_application
+        from tgplatform.presentation.bot.application import (
+            get_bot_application,
+            reset_bot_application,
+        )
 
         bot_app = await get_bot_application()
         app.state.webhook_urls = await bot_app.register_webhooks()

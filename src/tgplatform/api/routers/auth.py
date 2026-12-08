@@ -109,7 +109,7 @@ async def login_webapp(slug: str, body: InitDataLoginIn, session: SessionDep) ->
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="user yo'q")
 
     user_id = int(user_raw["id"])
-    from tgplatform.bot.routing import get_user_role
+    from tgplatform.presentation.bot.routing import get_user_role
 
     role = await get_user_role(session, tenant.id, user_id)
     role_str = role.value if role is not None else UserRole.OPERATOR.value

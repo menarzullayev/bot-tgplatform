@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from tgplatform.bot.keyboards.language import build_language_keyboard
 from tgplatform.core.i18n.emoji_flags import pick_flag_pack
+from tgplatform.presentation.bot.keyboards.language import build_language_keyboard
 
 
 def test_keyboard_uses_custom_emoji_icons() -> None:
