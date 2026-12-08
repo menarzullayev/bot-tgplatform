@@ -8,7 +8,9 @@ from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 
 from tgplatform.api.deps import SessionDep, require_role
-from tgplatform.core.start.editor import (
+from tgplatform.core.tenancy import TenantBotRepo, TenantContext, TenantRepo, UserRole
+from tgplatform.core.tenancy.models import BotKind, TenantBot
+from tgplatform.modules.start.application.editor import (
     apply_industry_preset,
     export_config,
     get_all_overrides,
@@ -19,9 +21,7 @@ from tgplatform.core.start.editor import (
     save_view,
     send_preview,
 )
-from tgplatform.core.start.types import StartViewKey
-from tgplatform.core.tenancy import TenantBotRepo, TenantContext, TenantRepo, UserRole
-from tgplatform.core.tenancy.models import BotKind, TenantBot
+from tgplatform.modules.start.domain.types import StartViewKey
 
 router = APIRouter(prefix="/start-templates", tags=["start-templates"])
 

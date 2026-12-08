@@ -6,24 +6,24 @@ import copy
 from typing import Any
 
 from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, t
-from tgplatform.core.start.defaults import get_platform_default
-from tgplatform.core.start.meta import (
+from tgplatform.core.telegram.rich_message import build_styled_inline_keyboard, send_rich_message
+from tgplatform.core.templates import INDUSTRIES, get_template
+from tgplatform.modules.start.application.meta import (
     DEFAULT_BUTTON_LABELS,
     HTML_PLACEHOLDERS,
     START_VIEW_KEYS,
     VIEW_BUTTON_CATALOG,
     VIEW_LABELS,
 )
-from tgplatform.core.start.resolver import (
+from tgplatform.modules.start.application.resolver import (
     apply_button_layout,
     render_start_html,
     resolve_button_layout,
     resolve_start_template,
 )
-from tgplatform.core.start.types import StartButtonSpec, StartViewKey, parse_button_spec
-from tgplatform.core.start.webapp import resolve_webapp_url
-from tgplatform.core.telegram.rich_message import build_styled_inline_keyboard, send_rich_message
-from tgplatform.core.templates import INDUSTRIES, get_template
+from tgplatform.modules.start.domain.defaults import get_platform_default
+from tgplatform.modules.start.domain.types import StartButtonSpec, StartViewKey, parse_button_spec
+from tgplatform.modules.start.presentation.webapp import resolve_webapp_url
 
 
 def _button_to_dict(spec: StartButtonSpec) -> dict[str, Any]:
@@ -239,7 +239,7 @@ async def send_preview(
             ]
             buttons = [spec for spec in specs if spec is not None]
             buttons = [b for b in buttons if b is not None]
-        from tgplatform.core.start.types import StartRichTemplate
+        from tgplatform.modules.start.domain.types import StartRichTemplate
 
         tmpl = StartRichTemplate(html=html_override, buttons=buttons)
     else:

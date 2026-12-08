@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from tgplatform.core.start.editor import (
+from tgplatform.modules.start.application.editor import (
     apply_industry_preset,
     export_config,
     get_effective,

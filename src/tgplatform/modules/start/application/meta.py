@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from tgplatform.core.start.types import StartViewKey
+from tgplatform.modules.start.domain.types import StartViewKey
 
 START_VIEW_KEYS: tuple[StartViewKey, ...] = (
     "root_home",

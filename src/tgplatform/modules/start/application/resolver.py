@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from tgplatform.core.start.defaults import get_platform_default
-from tgplatform.core.start.types import (
+from tgplatform.modules.start.domain.defaults import get_platform_default
+from tgplatform.modules.start.domain.types import (
     StartButtonLayout,
     StartButtonSpec,
     StartRichTemplate,

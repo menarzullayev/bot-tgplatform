@@ -7,8 +7,8 @@ from typing import Any
 from aiogram.types import InlineKeyboardMarkup
 
 from tgplatform.core.raw_api.telegram import call_raw
-from tgplatform.core.start.types import StartButtonSpec
-from tgplatform.core.start.webapp import is_valid_telegram_webapp_url
+from tgplatform.modules.start.domain.types import StartButtonSpec
+from tgplatform.modules.start.presentation.webapp import is_valid_telegram_webapp_url
 
 __all__ = [
     "edit_rich_message",

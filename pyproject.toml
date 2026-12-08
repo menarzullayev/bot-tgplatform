@@ -150,3 +150,9 @@ name = "ai: domain has no outer-layer imports"
 type = "forbidden"
 source_modules = ["tgplatform.modules.ai.domain"]
 forbidden_modules = ["tgplatform.modules.ai.infrastructure"]
+
+[[tool.importlinter.contracts]]
+name = "start: domain has no outer-layer imports"
+type = "forbidden"
+source_modules = ["tgplatform.modules.start.domain"]
+forbidden_modules = ["tgplatform.modules.start.application", "tgplatform.modules.start.presentation"]

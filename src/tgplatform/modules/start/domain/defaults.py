@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from tgplatform.core.i18n import CORE_LANGS
-from tgplatform.core.start.types import StartButtonSpec, StartRichTemplate, StartViewKey
+from tgplatform.modules.start.domain.types import StartButtonSpec, StartRichTemplate, StartViewKey
 
 # HTML — {name}, {channels}, {contacts}, {pending}, {done}, {total}, {business} placeholderlari.
 _DEFAULTS: dict[StartViewKey, dict[str, StartRichTemplate]] = {

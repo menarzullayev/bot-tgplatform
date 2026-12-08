@@ -2,14 +2,14 @@
 
 from __future__ import annotations
 
-from tgplatform.core.start.resolver import (
+from tgplatform.core.telegram.rich_message import build_styled_inline_keyboard
+from tgplatform.modules.start.application.resolver import (
     apply_button_layout,
     render_start_html,
     resolve_start_template,
 )
-from tgplatform.core.start.types import StartButtonLayout, StartButtonSpec
-from tgplatform.core.start.webapp import resolve_webapp_url
-from tgplatform.core.telegram.rich_message import build_styled_inline_keyboard
+from tgplatform.modules.start.domain.types import StartButtonLayout, StartButtonSpec
+from tgplatform.modules.start.presentation.webapp import resolve_webapp_url
 
 
 def test_resolve_tenant_html_override() -> None:

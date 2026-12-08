@@ -10,13 +10,6 @@ from aiogram.types import InlineKeyboardMarkup, Message
 
 from tgplatform.bot.routing import StartView
 from tgplatform.core.db.session import session_scope
-from tgplatform.core.start.resolver import (
-    apply_button_layout,
-    render_start_html,
-    resolve_button_layout,
-    resolve_start_template,
-)
-from tgplatform.core.start.webapp import resolve_webapp_url
 from tgplatform.core.telegram.rich_message import (
     build_styled_inline_keyboard,
     edit_rich_message,
@@ -25,6 +18,13 @@ from tgplatform.core.telegram.rich_message import (
 )
 from tgplatform.modules.linked_accounts.infrastructure.repo import UserLinkedAccountRepo
 from tgplatform.modules.linked_accounts.presentation.bot.handlers import accounts_button_row
+from tgplatform.modules.start.application.resolver import (
+    apply_button_layout,
+    render_start_html,
+    resolve_button_layout,
+    resolve_start_template,
+)
+from tgplatform.modules.start.presentation.webapp import resolve_webapp_url
 
 _log = logging.getLogger(__name__)
 
