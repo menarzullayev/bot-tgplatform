@@ -574,9 +574,9 @@ async def cmd_approve_signup(args: argparse.Namespace) -> None:
         set_active_tenant,
     )
     from tgplatform.core.models.signup import SignupRequest, SignupStatus
-    from tgplatform.core.raw_api.telegram import call_raw
     from tgplatform.core.templates import IndustryCode, get_template
     from tgplatform.core.tenancy import AuditLog
+    from tgplatform.shared.raw_api.telegram import call_raw
 
     req_id: int = args.id
     bot_token: str | None = None
@@ -689,7 +689,7 @@ async def cmd_set_commands(args: argparse.Namespace) -> None:
     """Bot buyruqlar menyusini o'rnatadi — har core til + default fallback."""
     from tgplatform.bot.commands import build_commands_for_lang
     from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG
-    from tgplatform.core.raw_api.telegram import call_raw
+    from tgplatform.shared.raw_api.telegram import call_raw
 
     async with session_scope() as session:
         tenant_id = await _resolve_tenant_id(session, args.tenant)
