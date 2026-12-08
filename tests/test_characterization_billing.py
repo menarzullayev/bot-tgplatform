@@ -10,8 +10,8 @@ import re
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.billing import stars
 from tgplatform.core.tenancy.models import Tenant
+from tgplatform.modules.billing.application import stars
 
 
 def test_current_period_is_utc_year_month() -> None:

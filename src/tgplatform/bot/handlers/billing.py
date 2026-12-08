@@ -3,7 +3,7 @@
 Oqim (aiogram 3):
     1. ``/buy`` -> ``Message.answer_invoice(currency="XTR", ...)`` — Stars invoice.
     2. ``pre_checkout_query`` -> ``query.answer(ok=True)`` — to'lovni tasdiqlash.
-    3. ``successful_payment`` -> :func:`tgplatform.core.billing.stars.add_stars`
+    3. ``successful_payment`` -> :func:`tgplatform.modules.billing.application.stars.add_stars`
        bilan tenant balansiga Stars qo'shish (``session_scope`` ichida).
 
 Reuse: ``project01/osint_bot/bot.py`` (``buy_stars`` / ``pre_checkout`` /
@@ -24,9 +24,9 @@ from aiogram import F, Router
 from aiogram.filters import Command
 from aiogram.types import LabeledPrice, Message, PreCheckoutQuery
 
-from tgplatform.core.billing import stars
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.tenancy import TenantContext
+from tgplatform.modules.billing.application import stars
 
 __all__ = ["STARS_PACKAGE", "router"]
 
