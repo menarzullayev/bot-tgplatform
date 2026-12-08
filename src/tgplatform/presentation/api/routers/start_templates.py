@@ -7,7 +7,6 @@ from typing import Annotated, Any
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 
-from tgplatform.api.deps import SessionDep, require_role
 from tgplatform.modules.start.application.editor import (
     apply_industry_preset,
     export_config,
@@ -20,6 +19,7 @@ from tgplatform.modules.start.application.editor import (
     send_preview,
 )
 from tgplatform.modules.start.domain.types import StartViewKey
+from tgplatform.presentation.api.deps import SessionDep, require_role
 from tgplatform.shared.tenancy import TenantBotRepo, TenantContext, TenantRepo, UserRole
 from tgplatform.shared.tenancy.models import BotKind, TenantBot
 

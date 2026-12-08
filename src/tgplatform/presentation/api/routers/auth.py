@@ -7,13 +7,13 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 
-from tgplatform.api.auth.initdata import (
+from tgplatform.presentation.api.auth.initdata import (
     InitDataError,
     issue_jwt,
     issue_platform_jwt,
     validate_init_data,
 )
-from tgplatform.api.deps import SessionDep
+from tgplatform.presentation.api.deps import SessionDep
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.tenancy import TenantBotRepo, TenantRepo, UserRole
 from tgplatform.shared.tenancy.models import BotKind, TenantBot

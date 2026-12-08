@@ -12,7 +12,6 @@ from typing import Annotated, Any
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel, Field
 
-from tgplatform.api.deps import SessionDep, TenantDep, require_role
 from tgplatform.core.models.content import (
     Channel,
     ChannelKind,
@@ -21,6 +20,7 @@ from tgplatform.core.models.content import (
     PostRepo,
     PostStatus,
 )
+from tgplatform.presentation.api.deps import SessionDep, TenantDep, require_role
 from tgplatform.shared.tenancy import TenantContext, UserRole
 
 router = APIRouter(prefix="/content", tags=["content"])

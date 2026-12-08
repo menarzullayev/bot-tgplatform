@@ -136,7 +136,7 @@ def _run_webhook_server() -> None:
     )
     reload_dir = str(_watch_root()) if reload else None
     uvicorn.run(
-        "tgplatform.api.main:create_app",
+        "tgplatform.presentation.api.main:create_app",
         factory=True,
         host="0.0.0.0",  # noqa: S104 - container bind; port is published by compose only
         port=8001,

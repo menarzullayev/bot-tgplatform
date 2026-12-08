@@ -12,7 +12,7 @@ from typing import Any
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel
 
-from tgplatform.api.deps import SessionDep, TenantDep
+from tgplatform.presentation.api.deps import SessionDep, TenantDep
 from tgplatform.shared.tenancy import TenantBotRepo, TenantRepo
 from tgplatform.shared.tenancy.models import BotKind, Tenant, TenantBot, TenantStatus
 

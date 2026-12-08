@@ -16,7 +16,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from tgplatform.api.routers import (
+from tgplatform.presentation.api.routers import (
     analytics,
     auth,
     billing,
@@ -84,7 +84,7 @@ def create_app() -> FastAPI:
     app.include_router(moderation.router)
     app.include_router(telegram_webhook.router)
 
-    webapp_dir = Path(__file__).resolve().parents[3] / "webapp"
+    webapp_dir = Path(__file__).resolve().parents[4] / "webapp"
     assets_dir = webapp_dir / "assets"
     if assets_dir.is_dir():
         app.mount("/app/assets", StaticFiles(directory=str(assets_dir)), name="webapp-assets")
@@ -115,4 +115,9 @@ def create_app() -> FastAPI:
 if __name__ == "__main__":  # pragma: no cover
     import uvicorn
 
-    uvicorn.run("tgplatform.api.main:create_app", factory=True, host="0.0.0.0", port=8000)  # noqa: S104 - container bind; port is published by compose only
+    uvicorn.run(
+        "tgplatform.presentation.api.main:create_app",
+        factory=True,
+        host="0.0.0.0",  # noqa: S104 - container bind; port is published by compose only
+        port=8000,
+    )
