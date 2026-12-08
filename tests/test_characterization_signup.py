@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import pytest
 
-from tgplatform.core.services.signup_auto import _is_reserved_name, _slugify
+from tgplatform.modules.signup.application.auto import _is_reserved_name, _slugify
 
 
 @pytest.mark.parametrize(

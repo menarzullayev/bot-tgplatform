@@ -8,7 +8,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.core.models.refs import set_active_tenant
 from tgplatform.core.models.signup import SignupRequest, SignupRequestRepo, SignupStatus
-from tgplatform.core.services.signup_auto import (
+from tgplatform.core.tenancy import TenantRepo
+from tgplatform.core.tenancy.models import TenantUser
+from tgplatform.modules.signup.application.auto import (
     DEFAULT_RATE_LIMIT_24H,
     ApprovalOutcome,
     SignupMode,
@@ -17,8 +19,6 @@ from tgplatform.core.services.signup_auto import (
     get_signup_mode,
     process_signup_request,
 )
-from tgplatform.core.tenancy import TenantRepo
-from tgplatform.core.tenancy.models import TenantUser
 
 PLATFORM_OWNER = 1
 APPLICANT = 222
