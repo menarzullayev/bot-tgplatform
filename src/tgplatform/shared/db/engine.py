@@ -6,6 +6,8 @@ o'zgarmaydi. Pool argumentlari va SQLite PRAGMA'lari dialektga qarab qo'llanilad
 
 from __future__ import annotations
 
+from typing import Any
+
 from sqlalchemy import event
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
@@ -43,6 +45,16 @@ def make_engine(database_url: str | None = None, *, echo: bool = False) -> Async
             cur.execute("PRAGMA journal_mode=WAL")
             cur.execute("PRAGMA foreign_keys=ON")
             cur.execute("PRAGMA busy_timeout=5000")
+            cur.close()
+
+    if engine.dialect.name == "mysql":
+
+        @event.listens_for(engine.sync_engine, "connect")
+        def _mysql_sql_mode(dbapi_conn: Any, _record: object) -> None:
+            # id=0 is the setup placeholder tenant (FK target). Without this MySQL
+            # turns an explicit 0 into AUTO_INCREMENT; PG and SQLite keep it as 0.
+            cur = dbapi_conn.cursor()
+            cur.execute("SET SESSION sql_mode = CONCAT(@@sql_mode, ',NO_AUTO_VALUE_ON_ZERO')")
             cur.close()
 
     return engine
