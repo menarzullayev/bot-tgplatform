@@ -6,7 +6,7 @@ Must pass on the pre-move code and on the moved code unchanged.
 
 from __future__ import annotations
 
-from tgplatform.core.ai import guardrails
+from tgplatform.modules.ai.domain import guardrails
 
 
 def test_escalation_marker_detection() -> None:

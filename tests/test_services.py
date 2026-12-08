@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.ai import guardrails
 from tgplatform.core.models.billing import UsageCounterRepo
 from tgplatform.core.tenancy import TenantRepo
+from tgplatform.modules.ai.domain import guardrails
 from tgplatform.modules.billing.application import stars
 from tgplatform.modules.moderation.domain import scam
 

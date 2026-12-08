@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-from tgplatform.core.ai.persona import recommended_persona_tone
 from tgplatform.core.i18n import t
 from tgplatform.core.i18n.industry_emojis import industry_ui_icon_id
 from tgplatform.core.templates import PERSONA_TONES, IndustryCode, PersonaTone
+from tgplatform.modules.ai.domain.persona import recommended_persona_tone
 
 ONB_NEXT = "onb:next"
 ONB_SKIP = "onb:skip"

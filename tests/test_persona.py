@@ -5,13 +5,13 @@ from __future__ import annotations
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.ai.persona import (
+from tgplatform.core.i18n import load_catalog, seed_translations, t
+from tgplatform.core.templates import IndustryCode, PersonaTone
+from tgplatform.modules.ai.domain.persona import (
     build_tenant_system_prompt,
     recommended_persona_tone,
     resolve_persona_tone,
 )
-from tgplatform.core.i18n import load_catalog, seed_translations, t
-from tgplatform.core.templates import IndustryCode, PersonaTone
 
 
 @pytest_asyncio.fixture(autouse=True)

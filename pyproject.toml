@@ -144,3 +144,9 @@ name = "moderation: domain has no outer-layer imports"
 type = "forbidden"
 source_modules = ["tgplatform.modules.moderation.domain"]
 forbidden_modules = ["tgplatform.modules.moderation.infrastructure"]
+
+[[tool.importlinter.contracts]]
+name = "ai: domain has no outer-layer imports"
+type = "forbidden"
+source_modules = ["tgplatform.modules.ai.domain"]
+forbidden_modules = ["tgplatform.modules.ai.infrastructure"]

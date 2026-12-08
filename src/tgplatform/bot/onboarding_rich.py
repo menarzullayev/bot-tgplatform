@@ -8,7 +8,6 @@ from aiogram import Bot
 from aiogram.fsm.context import FSMContext
 from aiogram.types import InlineKeyboardMarkup
 
-from tgplatform.core.ai.persona import recommended_persona_tone
 from tgplatform.core.i18n import t
 from tgplatform.core.i18n.industry_emojis import (
     industry_emoji_alt,
@@ -22,6 +21,7 @@ from tgplatform.core.telegram.rich_message import (
     send_rich_message,
 )
 from tgplatform.core.templates import PERSONA_TONES, IndustryCode, PersonaTone, get_template
+from tgplatform.modules.ai.domain.persona import recommended_persona_tone
 
 _log = logging.getLogger(__name__)
 

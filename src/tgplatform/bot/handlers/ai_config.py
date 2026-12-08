@@ -6,7 +6,7 @@ va inline tugmalar orqali o'zgartirishga imkon beradi:
   * **Rejim** — ``grounded`` (faqat faktlar doirasida) ⇄ ``persona`` (erkin uslub);
   * **Model-tier** — ``haiku`` (tez/arzon) ⇄ ``sonnet`` (kuchli);
   * **Guardrails** — taqiqlangan mavzular (kalit-so'zlar) ro'yxati. Default
-    himoya toifalari (:mod:`tgplatform.core.ai.guardrails` dan) ham ko'rsatiladi;
+    himoya toifalari (:mod:`tgplatform.modules.ai.domain.guardrails` dan) ham ko'rsatiladi;
     foydalanuvchi qo'shimcha mavzu qo'sha oladi yoki ro'yxatni tozalaydi;
   * **Hujjat yuklash** — foydalanuvchi botga fayl yuborsa, u bilim bazasiga
     (:class:`~tgplatform.core.models.knowledge.KbDocumentRepo`) ``source_type=doc``,
@@ -42,7 +42,6 @@ from aiogram.types import (
 )
 
 from tgplatform.bot.states.ai_config import AiConfigStates
-from tgplatform.core.ai import guardrails
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.knowledge import (
     KbDocumentRepo,
@@ -50,6 +49,7 @@ from tgplatform.core.models.knowledge import (
     KbSourceType,
 )
 from tgplatform.core.tenancy import Tenant, TenantContext, TenantRepo
+from tgplatform.modules.ai.domain import guardrails
 
 __all__ = ["router"]
 
