@@ -86,10 +86,6 @@ namespace_packages = true
 files = ["src", "tests"]
 
 # Stub'siz / untyped tashqi kutubxonalar (lazy-import qilinadi)
-# shortcut: legacy type holes, codes removed module by module in PR2 (typing is no behaviour change)
-[[tool.mypy.overrides]]
-module = ["tgplatform.*", "scripts.*", "tests.*"]
-disable_error_code = ["no-untyped-def", "no-any-return", "arg-type", "union-attr", "operator", "type-arg", "unused-ignore", "misc", "index", "assignment"]
 
 [[tool.mypy.overrides]]
 module = [
