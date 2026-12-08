@@ -14,13 +14,13 @@ Buyruqlar (Saved Messages uslubidagi nuqta-buyruqlar, bu yerda bot chatida):
 Har bir mutatsiya ``AuditLog`` ga audit qoldiradi (``bot.monitor.*``).
 
 MUHIM: bu BOT tomoni — faqat boshqaruv UI. Haqiqiy story sync userbot'da
-(:mod:`tgplatform.userbot.handlers.consent`) bo'ladi. Shuning uchun bu yerda
+(:mod:`tgplatform.runtime.userbot.handlers.consent`) bo'ladi. Shuning uchun bu yerda
 Telegram orqali username -> id kanonlashtirish YO'Q: target xom holda
 (``id:<id>`` yoki ``username:<name>``) saqlanadi. Userbot keyinchalik
 kanonlashtiradi.
 
 Reuse: project01/osint_bot/userbot_listener.py + core/story_commands.py va
-loyihaning :mod:`tgplatform.userbot.handlers.consent` modulidagi sof tahlil
+loyihaning :mod:`tgplatform.runtime.userbot.handlers.consent` modulidagi sof tahlil
 (``parse_target_arg`` / ``_alias_keys``) mantiqi.
 
 Dizayn qoidalari:

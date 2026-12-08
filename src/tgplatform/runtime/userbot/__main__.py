@@ -31,12 +31,12 @@ import logging
 import os
 from typing import Any
 
+from tgplatform.runtime.userbot.handlers.consent import register_consent_handlers
+from tgplatform.runtime.userbot.handlers.story_monitor import StoryMonitor
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.session import init_engine
 from tgplatform.shared.telegram.session_pool import SessionPool
 from tgplatform.shared.tenancy.context import TenantContext, UserRole
-from tgplatform.userbot.handlers.consent import register_consent_handlers
-from tgplatform.userbot.handlers.story_monitor import StoryMonitor
 
 logger = logging.getLogger(__name__)
 
