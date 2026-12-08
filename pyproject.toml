@@ -104,3 +104,28 @@ ignore_missing_imports = true
 asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["src"]
+
+[tool.importlinter]
+root_packages = ["tgplatform"]
+
+[[tool.importlinter.contracts]]
+name = "linked_accounts: domain has no outer-layer imports"
+type = "forbidden"
+source_modules = ["tgplatform.modules.linked_accounts.domain"]
+forbidden_modules = [
+    "tgplatform.modules.linked_accounts.application",
+    "tgplatform.modules.linked_accounts.infrastructure",
+    "tgplatform.modules.linked_accounts.presentation",
+]
+
+[[tool.importlinter.contracts]]
+name = "linked_accounts: application does not import presentation"
+type = "forbidden"
+source_modules = ["tgplatform.modules.linked_accounts.application"]
+forbidden_modules = ["tgplatform.modules.linked_accounts.presentation"]
+
+[[tool.importlinter.contracts]]
+name = "linked_accounts: infrastructure does not import presentation"
+type = "forbidden"
+source_modules = ["tgplatform.modules.linked_accounts.infrastructure"]
+forbidden_modules = ["tgplatform.modules.linked_accounts.presentation"]

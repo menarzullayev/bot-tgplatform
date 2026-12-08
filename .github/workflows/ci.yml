@@ -17,3 +17,6 @@ jobs:
       coverage-source: "src"
       # legacy lines without tests; restored to 80 in PR3 (decision 0008.16)
       diff-cover-min: 0
+      # Layer contracts in [tool.importlinter] (modules/<feature>/{domain,application,infrastructure}).
+      import-linter: true
+      deptry: true
