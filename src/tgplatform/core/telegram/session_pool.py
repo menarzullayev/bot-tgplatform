@@ -35,7 +35,7 @@ from tgplatform.core.tenancy.repo import TenantBotRepo
 if TYPE_CHECKING:
     # Faqat type-checking uchun; runtime'da kurigram import qilinmaydi.
     # kurigram `pyrogram` nomi bilan keladi va Client'ni explicit eksport qilmaydi.
-    from pyrogram import Client  # type: ignore[attr-defined]
+    from pyrogram import Client
 
 
 class SessionPoolError(RuntimeError):
@@ -161,7 +161,7 @@ class SessionPool:
         """Kurigram Client'ni LAZY yaratadi (faqat shu yerda import qilinadi)."""
         try:
             # kurigram `pyrogram` nomi bilan import qilinadi; Client'ni explicit eksport qilmaydi.
-            from pyrogram import Client  # type: ignore[attr-defined]
+            from pyrogram import Client
         except ImportError as exc:  # pragma: no cover - muhitga bog'liq
             raise SessionPoolError(
                 "kurigram o'rnatilmagan — userbot sessiya pool ishlamaydi (`pip install Kurigram`)"

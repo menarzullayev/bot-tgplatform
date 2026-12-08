@@ -51,7 +51,8 @@ class SignupRequestRepo(BaseRepository[SignupRequest]):
             .order_by(SignupRequest.id.desc())
             .limit(1)
         )
-        return (await self.session.execute(stmt)).scalar_one_or_none()
+        found: SignupRequest | None = (await self.session.execute(stmt)).scalar_one_or_none()
+        return found
 
     async def count_pending(self) -> int:
         stmt = self._scope(sa.select(sa.func.count()).select_from(SignupRequest)).where(

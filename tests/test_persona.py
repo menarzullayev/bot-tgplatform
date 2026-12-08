@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest_asyncio
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.core.ai.persona import (
     build_tenant_system_prompt,
@@ -14,7 +15,7 @@ from tgplatform.core.templates import IndustryCode, PersonaTone
 
 
 @pytest_asyncio.fixture(autouse=True)
-async def _i18n(session) -> None:
+async def _i18n(session: AsyncSession) -> None:
     await seed_translations(session)
     await load_catalog(session)
 
@@ -31,7 +32,7 @@ def test_resolve_persona_tone_from_settings() -> None:
     assert resolve_persona_tone({"ai_persona_tone": "formal"}) == PersonaTone.FORMAL
 
 
-def test_build_tenant_system_prompt_includes_base_and_tone(session) -> None:
+def test_build_tenant_system_prompt_includes_base_and_tone(session: AsyncSession) -> None:
     prompt = build_tenant_system_prompt(
         {"industry": "it_tech", "ai_persona_tone": "concise"},
         "uz",
@@ -40,7 +41,7 @@ def test_build_tenant_system_prompt_includes_base_and_tone(session) -> None:
     assert t("persona.tone.concise", "uz")[:15] in prompt
 
 
-def test_build_tenant_system_prompt_includes_greeting(session) -> None:
+def test_build_tenant_system_prompt_includes_greeting(session: AsyncSession) -> None:
     prompt = build_tenant_system_prompt(
         {
             "industry": "other",

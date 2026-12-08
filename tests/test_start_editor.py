@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from tgplatform.core.start.editor import (
     apply_industry_preset,
     export_config,
@@ -13,7 +15,7 @@ from tgplatform.core.start.editor import (
 
 
 def test_save_and_get_effective() -> None:
-    settings: dict = {}
+    settings: dict[str, Any] = {}
     patch = save_view(
         settings,
         lang="uz",

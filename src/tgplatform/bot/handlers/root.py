@@ -72,6 +72,8 @@ async def handle_root_panel(
             payload={"view": "root_home"},
         )
     await callback.answer()
+    if not isinstance(callback.message, Message):
+        return
     await deliver_start_view(callback.message, state, view, tenant.tenant_id)
 
 

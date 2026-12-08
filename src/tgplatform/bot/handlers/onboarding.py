@@ -95,7 +95,7 @@ async def enter_persona_step(
     await _settings_update(tenant.tenant_id, onboarding_step="persona")
     await state.set_state(Onboarding.persona)
     if edit_message_id is not None:
-        await state.update_data(**{ONB_MSG_ID_KEY: edit_message_id})
+        await state.update_data({ONB_MSG_ID_KEY: edit_message_id})
 
     html = build_persona_step_html(
         lang,

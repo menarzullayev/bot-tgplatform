@@ -31,7 +31,8 @@ DEFAULT_INDUSTRY_EMOJI_PACK = "RestrictedEmoji"
 
 @lru_cache(maxsize=1)
 def load_manifest() -> dict[str, Any]:
-    return json.loads(_MANIFEST_PATH.read_text(encoding="utf-8"))
+    data: dict[str, Any] = json.loads(_MANIFEST_PATH.read_text(encoding="utf-8"))
+    return data
 
 
 @lru_cache(maxsize=1)
@@ -40,7 +41,8 @@ def load_emoji_catalog(*, pack_key: str = DEFAULT_INDUSTRY_EMOJI_PACK) -> dict[s
     manifest = load_manifest()
     pack = manifest.get("packs", {}).get(pack_key, {})
     filename = pack.get("file") or f"{pack_key}.json"
-    return json.loads((_SEED_DIR / filename).read_text(encoding="utf-8"))
+    data: dict[str, Any] = json.loads((_SEED_DIR / filename).read_text(encoding="utf-8"))
+    return data
 
 
 @lru_cache(maxsize=1)
@@ -58,7 +60,8 @@ def _alt_index(*, pack_key: str = DEFAULT_INDUSTRY_EMOJI_PACK) -> dict[str, str]
 @lru_cache(maxsize=1)
 def load_industry_emoji_manifest() -> dict[str, Any]:
     """Industry/UI alt mapping."""
-    return json.loads(_MAP_PATH.read_text(encoding="utf-8"))
+    data: dict[str, Any] = json.loads(_MAP_PATH.read_text(encoding="utf-8"))
+    return data
 
 
 def emoji_icon_id(alt: str, *, pack_key: str = DEFAULT_INDUSTRY_EMOJI_PACK) -> str | None:

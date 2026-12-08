@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
 StartViewKey = Literal[
     "root_home",
@@ -68,7 +68,9 @@ def parse_button_spec(raw: Any, *, fallback_label: str = "") -> StartButtonSpec 
         return None
     action_raw = str(raw.get("action") or "callback")
     action: ButtonAction = (
-        action_raw if action_raw in ("callback", "web_app", "url") else "callback"
+        cast(ButtonAction, action_raw)
+        if action_raw in ("callback", "web_app", "url")
+        else "callback"
     )
     style_raw = raw.get("style")
     style: ButtonStyle = None

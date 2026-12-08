@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.bot.routing import _wizard_progress, resolve_start_view
@@ -25,7 +27,7 @@ async def _make_tenant(
     *,
     slug: str = "acme",
     industry: str | None = None,
-    settings_extra: dict | None = None,
+    settings_extra: dict[str, Any] | None = None,
 ) -> int:
     tenant = await TenantRepo(session).create_tenant(
         slug=slug, name=slug.upper(), owner_telegram_id=OWNER

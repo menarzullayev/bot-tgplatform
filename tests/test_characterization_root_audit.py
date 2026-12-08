@@ -11,6 +11,7 @@ from typing import Any, ClassVar, cast
 import pytest
 
 from tgplatform.core.linked_accounts import audit
+from tgplatform.core.platform import setup_mode
 from tgplatform.core.tenancy.models import AuditLog
 
 
@@ -57,7 +58,7 @@ async def test_non_root_action_writes_nothing(root: None) -> None:
 
 
 async def test_root_action_is_prefixed_and_defaults_payload_to_empty(root: None) -> None:
-    _Repo.tenants = {audit.DEFAULT_PLATFORM_SLUG: SimpleNamespace(id=7)}
+    _Repo.tenants = {setup_mode.DEFAULT_PLATFORM_SLUG: SimpleNamespace(id=7)}
     session = _Session()
 
     await audit.log_root_action(cast(Any, session), actor_id=1, action="unlink")

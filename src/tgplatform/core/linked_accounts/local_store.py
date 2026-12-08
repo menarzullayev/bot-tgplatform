@@ -54,7 +54,8 @@ def load_index(owner_telegram_id: int) -> list[dict[str, Any]]:
     path = index_path(owner_telegram_id)
     if not path.is_file():
         return []
-    return json.loads(path.read_text(encoding="utf-8"))
+    data: list[dict[str, Any]] = json.loads(path.read_text(encoding="utf-8"))
+    return data
 
 
 def save_index(owner_telegram_id: int, entries: list[dict[str, Any]]) -> None:

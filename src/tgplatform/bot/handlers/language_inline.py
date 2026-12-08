@@ -8,6 +8,7 @@ from aiogram.types import (
     ChosenInlineResult,
     InlineQuery,
     InlineQueryResultArticle,
+    InlineQueryResultUnion,
     InputTextMessageContent,
     Message,
 )
@@ -47,7 +48,7 @@ async def handle_lang_inline_search(inline_query: InlineQuery) -> None:
     elif raw:
         return
 
-    results: list[InlineQueryResultArticle] = []
+    results: list[InlineQueryResultUnion] = []
     for code in _search_lang_codes(raw)[:20]:
         info = LANG_INFO.get(code)
         if info is None:

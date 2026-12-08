@@ -134,12 +134,12 @@ class AIClient:
             raise ValueError(f"Noto'g'ri role: {role!r} (user/assistant kutilgan)")
         content = message.get("content")
         if isinstance(content, str):
-            return MessageParam(role=role, content=content)
+            return cast(MessageParam, {"role": role, "content": content})
         if isinstance(content, list):
             blocks: list[ContentBlockParam] = [
                 cast("ContentBlockParam", b) for b in content if isinstance(b, dict)
             ]
-            return MessageParam(role=role, content=blocks)
+            return cast(MessageParam, {"role": role, "content": blocks})
         raise ValueError(
             f"Noto'g'ri content turi: {type(content).__name__} (str yoki list kutilgan)"
         )
@@ -168,9 +168,9 @@ class AIClient:
             else:
                 blocks.extend(cast("list[ContentBlockParam]", list(content)))
             blocks.insert(0, image_block)
-            result[-1] = MessageParam(role="user", content=blocks)
+            result[-1] = cast(MessageParam, {"role": "user", "content": blocks})
         else:
-            result.append(MessageParam(role="user", content=[image_block]))
+            result.append(cast(MessageParam, {"role": "user", "content": [image_block]}))
         return result
 
 

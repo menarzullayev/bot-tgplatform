@@ -30,11 +30,13 @@ def pick_flag_pack(*, subject_id: int, ab_bucket: str | None = None) -> str:
 @lru_cache(maxsize=4)
 def _load_pack_file(pack_key: str) -> dict[str, Any]:
     path = _SEED_DIR / f"{pack_key}.json"
-    return json.loads(path.read_text(encoding="utf-8"))
+    data: dict[str, Any] = json.loads(path.read_text(encoding="utf-8"))
+    return data
 
 
 def load_manifest() -> dict[str, Any]:
-    return json.loads((_SEED_DIR / "manifest.json").read_text(encoding="utf-8"))
+    data: dict[str, Any] = json.loads((_SEED_DIR / "manifest.json").read_text(encoding="utf-8"))
+    return data
 
 
 def flag_icon_id(

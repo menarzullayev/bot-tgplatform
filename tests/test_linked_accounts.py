@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.core.linked_accounts.models import LinkMethod
 from tgplatform.core.linked_accounts.repo import UserLinkedAccountRepo, mask_phone, normalize_phone
@@ -30,7 +33,7 @@ def test_root_admin(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.mark.asyncio
-async def test_unlimited_accounts(session) -> None:
+async def test_unlimited_accounts(session: AsyncSession) -> None:
     repo = UserLinkedAccountRepo(session)
     owner = 900001
     for i in range(105):
@@ -44,7 +47,9 @@ async def test_unlimited_accounts(session) -> None:
 
 
 @pytest.mark.asyncio
-async def test_root_start_uses_normal_routing(session, monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_root_start_uses_normal_routing(
+    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
     """ROOT /start da root_home emas — panel faqat /root orqali."""
     monkeypatch.setenv("ROOT_TELEGRAM_IDS", "1808327630")
     root_telegram_ids.cache_clear()
@@ -62,7 +67,7 @@ async def test_root_start_uses_normal_routing(session, monkeypatch: pytest.Monke
 
 @pytest.mark.asyncio
 async def test_root_workspace_owner_gets_staff_home(
-    session, monkeypatch: pytest.MonkeyPatch
+    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     """ROOT workspace owner bo'lsa /start → staff_home (B qarori)."""
     monkeypatch.setenv("ROOT_TELEGRAM_IDS", "1808327630")
@@ -85,7 +90,7 @@ async def test_root_workspace_owner_gets_staff_home(
 
 
 @pytest.mark.asyncio
-async def test_list_by_owner(session) -> None:
+async def test_list_by_owner(session: AsyncSession) -> None:
     repo = UserLinkedAccountRepo(session)
     await repo.add_account(
         owner_telegram_id=42,
@@ -100,7 +105,7 @@ async def test_list_by_owner(session) -> None:
     assert await repo.count_by_owner(42) == 1
 
 
-def test_local_store_per_owner(tmp_path, monkeypatch) -> None:
+def test_local_store_per_owner(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(
         "tgplatform.core.linked_accounts.local_store.LINKED_ACCOUNTS_DIR",
         tmp_path / "linked_accounts",

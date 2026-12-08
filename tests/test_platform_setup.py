@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.core.platform.setup_mode import (
     SETUP_PLACEHOLDER_TENANT_ID,
@@ -12,12 +13,14 @@ from tgplatform.core.platform.setup_mode import (
 
 
 @pytest.mark.asyncio
-async def test_needs_setup_empty_db(session) -> None:
+async def test_needs_setup_empty_db(session: AsyncSession) -> None:
     assert await needs_platform_setup()
 
 
 @pytest.mark.asyncio
-async def test_bootstrap_creates_tenant(session, monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_bootstrap_creates_tenant(
+    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setenv("MASTER_BOT_TOKEN", "123456789:AAFakeTokenForTestOnly")
     from tgplatform.core.config.settings import get_settings
 
@@ -47,7 +50,9 @@ async def test_bootstrap_creates_tenant(session, monkeypatch: pytest.MonkeyPatch
 
 
 @pytest.mark.asyncio
-async def test_bootstrap_resumes_same_owner(session, monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_bootstrap_resumes_same_owner(
+    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setenv("MASTER_BOT_TOKEN", "123456789:AAFakeTokenForTestOnly")
     from tgplatform.core.config.settings import get_settings
 
@@ -88,13 +93,13 @@ def test_step_onboarding_html_safe_for_telegram() -> None:
     from pathlib import Path
 
     for path in Path("src/tgplatform/core/i18n/seed").glob("*.json"):
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         text = data.get("platform_setup.step_onboarding", "")
         assert "<p>" not in text and "</p>" not in text, path.name
 
 
 @pytest.mark.asyncio
-async def test_setup_lang_persisted_for_placeholder_tenant(session) -> None:
+async def test_setup_lang_persisted_for_placeholder_tenant(session: AsyncSession) -> None:
     from tgplatform.core.i18n import get_user_lang, set_user_lang
     from tgplatform.core.platform.setup_mode import (
         SETUP_PLACEHOLDER_TENANT_ID,

@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import importlib
 import inspect
+from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -26,7 +27,7 @@ MODULES = [
 ]
 
 
-def _repos_in(module_name: str) -> list[type[BaseRepository]]:
+def _repos_in(module_name: str) -> list[type[BaseRepository[Any]]]:
     mod = importlib.import_module(f"tgplatform.core.models.{module_name}")
     return [
         obj

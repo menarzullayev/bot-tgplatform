@@ -188,7 +188,7 @@ async def show_onboarding_rich(
                 reply_markup=markup,
             )
             mid = int(message_id)
-            await state.update_data(**{ONB_MSG_ID_KEY: mid})
+            await state.update_data({ONB_MSG_ID_KEY: mid})
             return mid
         except Exception:
             _log.warning("onboarding rich edit xato, yangi xabar", exc_info=True)
@@ -196,5 +196,5 @@ async def show_onboarding_rich(
     result = await send_rich_message(token, chat_id, html, reply_markup=markup)
     mid = int(result.get("message_id", 0))
     if mid:
-        await state.update_data(**{ONB_MSG_ID_KEY: mid})
+        await state.update_data({ONB_MSG_ID_KEY: mid})
     return mid

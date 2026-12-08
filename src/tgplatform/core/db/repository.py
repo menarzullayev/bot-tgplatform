@@ -38,7 +38,7 @@ class BaseRepository[T: Base]:
         self.tenant_id = tenant_id
 
     # ─── scoping ───
-    def _scope(self, stmt: sa.Select[Any]) -> sa.Select[Any]:
+    def _scope[*Ts](self, stmt: sa.Select[*Ts]) -> sa.Select[*Ts]:
         if self.tenant_scoped and hasattr(self.model, "tenant_id"):
             stmt = stmt.where(self.model.tenant_id == self.tenant_id)  # type: ignore[attr-defined]
         return stmt
@@ -63,7 +63,8 @@ class BaseRepository[T: Base]:
             stmt = stmt.where(clause)
         if limit is not None:
             stmt = stmt.limit(limit)
-        return (await self.session.execute(stmt)).scalars().all()
+        rows: Sequence[T] = (await self.session.execute(stmt)).scalars().all()
+        return rows
 
     # ─── writes ───
     async def add(self, **values: Any) -> T:

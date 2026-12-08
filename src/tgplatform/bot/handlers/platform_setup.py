@@ -133,7 +133,7 @@ async def _begin_setup(
     await state.update_data(setup_lang=lang)
     await state.set_state(PlatformSetup.owner)
     if edit_message_id is not None:
-        await state.update_data(**{SETUP_MSG_ID_KEY: edit_message_id})
+        await state.update_data({SETUP_MSG_ID_KEY: edit_message_id})
     await show_setup_step(
         bot,
         chat_id,
@@ -390,7 +390,7 @@ async def _go_industry_confirm(message: Message, state: FSMContext, industry: st
     tenant_name = str(data.get("tenant_name") or DEFAULT_PLATFORM_NAME)
     slug = str(data.get("tenant_slug") or DEFAULT_PLATFORM_SLUG)
     owner_id = int(data.get("owner_id") or (message.from_user.id if message.from_user else 0))
-    await state.update_data(**{PENDING_INDUSTRY_KEY: industry})
+    await state.update_data({PENDING_INDUSTRY_KEY: industry})
     await state.set_state(PlatformSetup.industry_confirm)
     if message.bot is None:
         return
@@ -429,7 +429,7 @@ async def cb_industry_more(callback: CallbackQuery, state: FSMContext) -> None:
     if await _require_setup_lang(callback.message, state) is None:
         await callback.answer()
         return
-    await state.update_data(**{INDUSTRY_EXPANDED_KEY: True})
+    await state.update_data({INDUSTRY_EXPANDED_KEY: True})
     await callback.answer()
     await _go_industry_step(callback.message, state)
 
@@ -486,7 +486,7 @@ async def cb_industry_list_back(callback: CallbackQuery, state: FSMContext) -> N
     if await _require_setup_lang(callback.message, state) is None:
         await callback.answer()
         return
-    await state.update_data(**{INDUSTRY_EXPANDED_KEY: False})
+    await state.update_data({INDUSTRY_EXPANDED_KEY: False})
     await callback.answer()
     await _go_industry_step(callback.message, state)
 

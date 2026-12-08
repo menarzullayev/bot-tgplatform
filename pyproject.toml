@@ -73,8 +73,6 @@ allowed-confusables = ["‘", "’", "ʻ", "ʼ", "´", "–"]
 "tests/**" = ["S101", "S105", "S106", "ASYNC109", "PT018", "E501"]
 # Operator CLIs in scripts/ (0008.17): print is their output, subprocess runs uv and tools, sys.path set before imports.
 "scripts/**" = ["T201", "S603", "S607", "E402", "E501", "S101", "ASYNC240", "ASYNC251", "DTZ005", "B007", "F841", "PT018"]
-# shortcut: legacy findings, removed file by file in PR2 (L3 move), before the PR2 merge
-"src/tgplatform/**" = ["T201", "S101", "S104", "S105", "S110", "SIM105", "SIM103", "SIM108", "F841", "B007", "E501", "N806", "DTZ007", "RUF001", "S311", "S603"]
 
 [tool.mypy]
 python_version = "3.14"

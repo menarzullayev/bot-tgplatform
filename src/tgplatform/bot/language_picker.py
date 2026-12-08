@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from typing import Any
+
 from aiogram.types import Message
 
 from tgplatform.bot.keyboards.language import (
@@ -87,7 +89,7 @@ async def send_language_picker(
     *,
     subject_id: int,
     telegram_lang: str | None,
-) -> dict:
+) -> dict[str, Any]:
     """sendRichMessage — til tanlash matni + keyboard."""
     ui = resolve_auto_lang(telegram_lang)
     html = build_language_picker_html(subject_id=subject_id, telegram_lang=telegram_lang)

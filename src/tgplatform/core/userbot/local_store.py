@@ -41,7 +41,8 @@ def load_index() -> list[dict[str, Any]]:
     ensure_dir()
     if not INDEX_FILE.is_file():
         return []
-    return json.loads(INDEX_FILE.read_text(encoding="utf-8"))
+    data: list[dict[str, Any]] = json.loads(INDEX_FILE.read_text(encoding="utf-8"))
+    return data
 
 
 def save_index(entries: list[dict[str, Any]]) -> None:
@@ -151,7 +152,8 @@ def read_login_state(phone: str) -> dict[str, str] | None:
     path = login_state_path(phone)
     if not path.is_file():
         return None
-    return json.loads(path.read_text(encoding="utf-8"))
+    data: dict[str, str] = json.loads(path.read_text(encoding="utf-8"))
+    return data
 
 
 def clear_login_state(phone: str) -> None:

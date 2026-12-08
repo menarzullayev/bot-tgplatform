@@ -128,11 +128,8 @@ def save_view(
 ) -> dict[str, Any]:
     """Tenant settings patch qaytaradi (to'liq settings emas)."""
     patch: dict[str, Any] = {}
-    start_rich = (
-        copy.deepcopy(settings.get("start_rich"))
-        if isinstance(settings.get("start_rich"), dict)
-        else {}
-    )
+    raw_rich = settings.get("start_rich")
+    start_rich: dict[str, Any] = copy.deepcopy(raw_rich) if isinstance(raw_rich, dict) else {}
     lang_block = start_rich.setdefault(lang, {})
     view_block: dict[str, Any] = {"html": html.strip()}
     if buttons is not None:
@@ -141,10 +138,9 @@ def save_view(
     patch["start_rich"] = start_rich
 
     if button_layout is not None:
-        start_buttons = (
-            copy.deepcopy(settings.get("start_buttons"))
-            if isinstance(settings.get("start_buttons"), dict)
-            else {}
+        raw_buttons = settings.get("start_buttons")
+        start_buttons: dict[str, Any] = (
+            copy.deepcopy(raw_buttons) if isinstance(raw_buttons, dict) else {}
         )
         start_buttons[view_key] = {
             "order": list(button_layout.get("order") or []),
@@ -156,21 +152,17 @@ def save_view(
 
 def reset_view(settings: dict[str, Any], *, lang: str, view_key: StartViewKey) -> dict[str, Any]:
     patch: dict[str, Any] = {}
-    start_rich = (
-        copy.deepcopy(settings.get("start_rich"))
-        if isinstance(settings.get("start_rich"), dict)
-        else {}
-    )
+    raw_rich = settings.get("start_rich")
+    start_rich: dict[str, Any] = copy.deepcopy(raw_rich) if isinstance(raw_rich, dict) else {}
     lang_block = start_rich.get(lang)
     if isinstance(lang_block, dict) and view_key in lang_block:
         del lang_block[view_key]
         if not lang_block:
             del start_rich[lang]
         patch["start_rich"] = start_rich
-    start_buttons = (
-        copy.deepcopy(settings.get("start_buttons"))
-        if isinstance(settings.get("start_buttons"), dict)
-        else {}
+    raw_buttons = settings.get("start_buttons")
+    start_buttons: dict[str, Any] = (
+        copy.deepcopy(raw_buttons) if isinstance(raw_buttons, dict) else {}
     )
     if view_key in start_buttons:
         del start_buttons[view_key]
@@ -239,12 +231,13 @@ async def send_preview(
         tmpl = resolve_start_template(view_key, lang, settings)
         buttons = tmpl.buttons
         if buttons_override is not None:
-            buttons = [
+            specs = [
                 parse_button_spec(
                     b, fallback_label=DEFAULT_BUTTON_LABELS.get(str(b.get("id", "")), "")
                 )
                 for b in buttons_override
             ]
+            buttons = [spec for spec in specs if spec is not None]
             buttons = [b for b in buttons if b is not None]
         from tgplatform.core.start.types import StartRichTemplate
 

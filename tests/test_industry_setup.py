@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest_asyncio
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.bot.keyboards.industry import (
     POPULAR_INDUSTRIES,
@@ -21,7 +22,7 @@ from tgplatform.core.templates import INDUSTRIES, IndustryCode
 
 
 @pytest_asyncio.fixture(autouse=True)
-async def _i18n(session) -> None:
+async def _i18n(session: AsyncSession) -> None:
     await seed_translations(session)
     await load_catalog(session)
 
@@ -63,7 +64,7 @@ def test_setup_kb_compact_has_more_button() -> None:
         expanded=False,
         more_callback="setup:ind:__more__",
     )
-    callbacks = [b.callback_data for row in kb.inline_keyboard for b in row]
+    callbacks = [b.callback_data or "" for row in kb.inline_keyboard for b in row]
     assert "setup:ind:__more__" in callbacks
     assert sum(1 for c in callbacks if c.startswith("setup:ind:") and "__" not in c) == 6
 
@@ -75,7 +76,7 @@ def test_setup_kb_expanded_has_back() -> None:
         expanded=True,
         back_callback="setup:ind:__back__",
     )
-    callbacks = [b.callback_data for row in kb.inline_keyboard for b in row]
+    callbacks = [b.callback_data or "" for row in kb.inline_keyboard for b in row]
     assert "setup:ind:__back__" in callbacks
     industry_callbacks = [
         c for c in callbacks if c.startswith("setup:ind:") and "__" not in (c or "")
@@ -132,7 +133,7 @@ def test_persona_kb_recommends_it_tech_concise() -> None:
     ]
     assert nav_btns
     assert all(b.icon_custom_emoji_id for b in nav_btns)
-    assert "onb:change:setup" in [b.callback_data for row in kb.inline_keyboard for b in row]
+    assert "onb:change:setup" in [b.callback_data or "" for row in kb.inline_keyboard for b in row]
 
 
 def test_restaurant_icon_from_restricted_pack() -> None:

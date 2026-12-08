@@ -117,7 +117,8 @@ async def _persist_login_result(
     login_sess: Any,
 ) -> int | None:
     if login_sess.saved_account_id is not None:
-        return login_sess.saved_account_id
+        saved_id: int | None = login_sess.saved_account_id
+        return saved_id
     if not login_sess.result:
         return None
     repo = UserLinkedAccountRepo(session)
@@ -132,7 +133,8 @@ async def _persist_login_result(
         is_premium=bool(login_sess.result.get("is_premium")),
     )
     login_sess.saved_account_id = int(row.id)
-    return login_sess.saved_account_id
+    saved_acc: int | None = login_sess.saved_account_id
+    return saved_acc
 
 
 @router.get("", response_model=AccountListOut)

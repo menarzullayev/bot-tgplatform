@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
+
 from aiogram import Bot, F, Router
 from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.fsm.context import FSMContext
@@ -47,7 +49,7 @@ def _proxy_message(
     """Inline/chosen natijasi uchun minimal Message (deliver_start_view)."""
     return Message(
         message_id=0,
-        date=0,
+        date=datetime.fromtimestamp(0, tz=UTC),
         chat=Chat(id=chat_id, type="private"),
         from_user=User(id=user_id, is_bot=False, first_name=first_name),
         bot=bot,
