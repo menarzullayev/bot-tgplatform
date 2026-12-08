@@ -1,7 +1,7 @@
-from tgplatform.core.db.base import Base
-from tgplatform.core.db.repository import BaseRepository, TenantLeakError
-from tgplatform.core.db.session import get_engine, get_sessionmaker, init_engine, session_scope
-from tgplatform.core.db.types import (
+from tgplatform.shared.db.base import Base
+from tgplatform.shared.db.repository import BaseRepository, TenantLeakError
+from tgplatform.shared.db.session import get_engine, get_sessionmaker, init_engine, session_scope
+from tgplatform.shared.db.types import (
     BigIntPK,
     JSONType,
     TelegramId,

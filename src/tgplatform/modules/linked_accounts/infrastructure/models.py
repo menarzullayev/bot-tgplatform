@@ -8,8 +8,8 @@ from enum import StrEnum
 import sqlalchemy as sa
 from sqlalchemy.orm import Mapped, mapped_column
 
-from tgplatform.core.db.base import Base
-from tgplatform.core.db.types import BigIntPK, TelegramId, TimestampMixin, str_enum
+from tgplatform.shared.db.base import Base
+from tgplatform.shared.db.types import BigIntPK, TelegramId, TimestampMixin, str_enum
 
 
 class LinkMethod(StrEnum):

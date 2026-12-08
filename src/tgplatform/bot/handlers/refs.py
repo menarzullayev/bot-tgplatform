@@ -14,7 +14,6 @@ from aiogram.filters import Command, CommandObject
 from aiogram.types import Message
 
 from tgplatform.bot.routing import get_user_role, resolve_lang
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import DEFAULT_LANG, t
 from tgplatform.core.models.refs import (
     DEFAULT_REF_SOURCE,
@@ -24,6 +23,7 @@ from tgplatform.core.models.refs import (
     create_ref,
     create_vanity,
 )
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext, UserRole
 
 __all__ = ["router"]

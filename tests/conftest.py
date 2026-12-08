@@ -7,9 +7,9 @@ from collections.abc import AsyncIterator
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession
 
-import tgplatform.core.db.registry  # noqa: F401  (Base.metadata'ni to'ldiradi)
-from tgplatform.core.db.base import Base
-from tgplatform.core.db.session import get_sessionmaker, init_engine
+import tgplatform.shared.db.registry  # noqa: F401  (Base.metadata'ni to'ldiradi)
+from tgplatform.shared.db.base import Base
+from tgplatform.shared.db.session import get_sessionmaker, init_engine
 
 
 @pytest_asyncio.fixture

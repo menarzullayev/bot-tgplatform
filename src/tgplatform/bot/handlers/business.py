@@ -29,8 +29,6 @@ from aiogram import Bot, Router
 from aiogram.types import BusinessConnection, Message
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.conversation import (
     Conversation,
     ConversationRepo,
@@ -40,6 +38,8 @@ from tgplatform.core.models.conversation import (
 )
 from tgplatform.modules.ai.domain import guardrails
 from tgplatform.modules.ai.infrastructure.client import AIClient
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["build_ai_client", "router"]

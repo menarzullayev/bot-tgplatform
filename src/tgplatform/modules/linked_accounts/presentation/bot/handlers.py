@@ -11,9 +11,9 @@ from aiogram.types import (
     WebAppInfo,
 )
 
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import session_scope
 from tgplatform.modules.linked_accounts.infrastructure.repo import UserLinkedAccountRepo
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import session_scope
 
 __all__ = ["accounts_button_row", "router"]
 

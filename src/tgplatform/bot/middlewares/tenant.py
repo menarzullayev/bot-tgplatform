@@ -29,8 +29,8 @@ import sqlalchemy as sa
 from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject
 
-from tgplatform.core.db.session import session_scope
 from tgplatform.modules.platform_setup.application.setup_mode import resolve_setup_tenant
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 from tgplatform.shared.tenancy.models import TenantBot
 

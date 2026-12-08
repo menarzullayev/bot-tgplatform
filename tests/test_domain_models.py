@@ -12,7 +12,7 @@ from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.db.repository import BaseRepository
+from tgplatform.shared.db.repository import BaseRepository
 from tgplatform.shared.tenancy import TenantRepo
 
 MODULES = [

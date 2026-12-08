@@ -19,8 +19,6 @@ from tgplatform.bot.language_picker import (
 )
 from tgplatform.bot.routing import resolve_start_view
 from tgplatform.bot.start_dispatch import deliver_start_view
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, set_user_lang, t
 from tgplatform.core.models.invite import TOKEN_PREFIX, ConsumeOutcome, consume_token
 from tgplatform.modules.linked_accounts.domain.root import is_root_admin
@@ -29,6 +27,8 @@ from tgplatform.modules.platform_setup.application.setup_mode import (
     ensure_setup_placeholder_tenant,
     needs_platform_setup,
 )
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["_apply_language_choice_from_user", "router"]

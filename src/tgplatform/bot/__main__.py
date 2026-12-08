@@ -42,9 +42,9 @@ from tgplatform.bot.middlewares.active_tenant import ActiveTenantMiddleware
 from tgplatform.bot.middlewares.language_gate import LanguageGateMiddleware
 from tgplatform.bot.middlewares.profile import ProfileCaptureMiddleware
 from tgplatform.bot.middlewares.tenant import TenantMiddleware
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import session_scope
 from tgplatform.modules.linked_accounts.presentation.bot import handlers as linked_accounts
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.telegram.aiogram_factory import BotRegistry, make_dispatcher
 from tgplatform.shared.tenancy import BotKind, TenantBotRepo
 from tgplatform.shared.tenancy.models import TenantBot
@@ -56,7 +56,7 @@ _log = logging.getLogger(__name__)
 
 def build_dispatcher() -> Dispatcher:
     """Router'larni include qilib, tenant middleware'i ulangan Dispatcher quradi."""
-    from tgplatform.core.config import get_settings
+    from tgplatform.shared.config import get_settings
 
     dp = make_dispatcher()
     if get_settings().debug_capture:

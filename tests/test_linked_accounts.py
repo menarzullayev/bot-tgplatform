@@ -28,7 +28,7 @@ def test_normalize_phone() -> None:
 def test_root_admin(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ROOT_TELEGRAM_IDS", "1808327630,1396503733")
     root_telegram_ids.cache_clear()
-    from tgplatform.core.config.settings import get_settings
+    from tgplatform.shared.config.settings import get_settings
 
     get_settings.cache_clear()
     assert is_root_admin(1808327630)
@@ -57,7 +57,7 @@ async def test_root_start_uses_normal_routing(
     """ROOT /start da root_home emas — panel faqat /root orqali."""
     monkeypatch.setenv("ROOT_TELEGRAM_IDS", "1808327630")
     root_telegram_ids.cache_clear()
-    from tgplatform.core.config.settings import get_settings
+    from tgplatform.shared.config.settings import get_settings
 
     get_settings.cache_clear()
     from tgplatform.bot.routing import resolve_start_view
@@ -76,7 +76,7 @@ async def test_root_workspace_owner_gets_staff_home(
     """ROOT workspace owner bo'lsa /start → staff_home (B qarori)."""
     monkeypatch.setenv("ROOT_TELEGRAM_IDS", "1808327630")
     root_telegram_ids.cache_clear()
-    from tgplatform.core.config.settings import get_settings
+    from tgplatform.shared.config.settings import get_settings
     from tgplatform.shared.tenancy import TenantRepo
 
     get_settings.cache_clear()

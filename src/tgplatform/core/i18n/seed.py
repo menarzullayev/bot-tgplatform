@@ -11,8 +11,8 @@ from pathlib import Path
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.db.repository import BaseRepository
 from tgplatform.core.i18n.models import GLOBAL_TENANT_ID, Translation
+from tgplatform.shared.db.repository import BaseRepository
 
 _SEED_DIR = Path(__file__).parent / "seed"
 

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.db.repository import BaseRepository
 from tgplatform.core.i18n.models import UserLocale
+from tgplatform.shared.db.repository import BaseRepository
 
 
 class UserLocaleRepo(BaseRepository[UserLocale]):

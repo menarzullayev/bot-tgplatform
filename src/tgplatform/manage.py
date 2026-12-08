@@ -32,8 +32,6 @@ from typing import Any
 
 import sqlalchemy as sa
 
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import init_engine, session_scope
 from tgplatform.core.models.content import ChannelRepo
 from tgplatform.modules.userbot.infrastructure.local_store import (
     clear_login_state,
@@ -46,6 +44,8 @@ from tgplatform.modules.userbot.infrastructure.local_store import (
 from tgplatform.modules.userbot.infrastructure.local_store import (
     save_session as save_local_session,
 )
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import init_engine, session_scope
 from tgplatform.shared.tenancy import BotKind, TenantBotRepo, TenantRepo
 from tgplatform.shared.tenancy.models import Tenant, TenantBot
 
@@ -55,7 +55,7 @@ def _alembic_reset() -> None:
     import subprocess
     import sys
 
-    from tgplatform.core.db.bootstrap import ensure_schema
+    from tgplatform.shared.db.bootstrap import ensure_schema
 
     root = Path(__file__).resolve().parents[2]
     proc = subprocess.run(
@@ -70,7 +70,7 @@ def _alembic_reset() -> None:
 
 async def cmd_migrate(_args: argparse.Namespace) -> None:
     """Faqat schema — alembic upgrade head (tenant/bot yaratmaydi)."""
-    from tgplatform.core.db.bootstrap import ensure_schema
+    from tgplatform.shared.db.bootstrap import ensure_schema
 
     ensure_schema()
     print("✅ Schema tayyor (alembic upgrade head). Tenant/bot — qo'lda bootstrap yoki add-bot.")

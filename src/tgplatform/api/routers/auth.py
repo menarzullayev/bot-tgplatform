@@ -14,7 +14,7 @@ from tgplatform.api.auth.initdata import (
     validate_init_data,
 )
 from tgplatform.api.deps import SessionDep
-from tgplatform.core.config import get_settings
+from tgplatform.shared.config import get_settings
 from tgplatform.shared.tenancy import TenantBotRepo, TenantRepo, UserRole
 from tgplatform.shared.tenancy.models import BotKind, TenantBot
 

@@ -13,12 +13,12 @@ from aiogram.types import CallbackQuery, Message
 
 from tgplatform.bot.routing import resolve_lang
 from tgplatform.bot.states.customer import CustomerChat
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import t
 from tgplatform.modules.ai.domain.guardrails import needs_escalation, strip_escalate
 from tgplatform.modules.ai.domain.persona import build_tenant_system_prompt
 from tgplatform.modules.ai.infrastructure.client import AIClient
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext, TenantRepo
 
 __all__ = ["router"]

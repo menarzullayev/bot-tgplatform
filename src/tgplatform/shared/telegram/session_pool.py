@@ -28,8 +28,8 @@ import time
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import session_scope
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy.models import BotKind
 from tgplatform.shared.tenancy.repo import TenantBotRepo
 

@@ -7,12 +7,12 @@ from dataclasses import dataclass
 
 import sqlalchemy as sa
 
-from tgplatform.core.db.repository import BaseRepository
 from tgplatform.modules.linked_accounts.infrastructure.models import LinkMethod, UserLinkedAccount
 from tgplatform.modules.linked_accounts.infrastructure.sync import (
     mirror_account_to_disk,
     remove_account_from_disk,
 )
+from tgplatform.shared.db.repository import BaseRepository
 from tgplatform.shared.tenancy.crypto import decrypt_secret, encrypt_secret
 
 # Cheksiz — eski limit olib tashlandi (ROOT qarori 8/8).

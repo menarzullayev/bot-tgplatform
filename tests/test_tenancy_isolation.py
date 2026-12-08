@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.db.repository import TenantLeakError
+from tgplatform.shared.db.repository import TenantLeakError
 from tgplatform.shared.tenancy import BotKind, TenantBotRepo, TenantRepo
 
 

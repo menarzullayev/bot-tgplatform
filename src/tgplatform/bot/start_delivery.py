@@ -9,7 +9,6 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import InlineKeyboardMarkup, Message
 
 from tgplatform.bot.routing import StartView
-from tgplatform.core.db.session import session_scope
 from tgplatform.modules.linked_accounts.infrastructure.repo import UserLinkedAccountRepo
 from tgplatform.modules.linked_accounts.presentation.bot.handlers import accounts_button_row
 from tgplatform.modules.start.application.resolver import (
@@ -19,6 +18,7 @@ from tgplatform.modules.start.application.resolver import (
     resolve_start_template,
 )
 from tgplatform.modules.start.presentation.webapp import resolve_webapp_url
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.telegram.rich_message import (
     build_styled_inline_keyboard,
     edit_rich_message,

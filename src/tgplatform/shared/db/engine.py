@@ -15,7 +15,7 @@ from sqlalchemy.ext.asyncio import (
 )
 from sqlalchemy.pool import StaticPool
 
-from tgplatform.core.config import get_settings
+from tgplatform.shared.config import get_settings
 
 
 def make_engine(database_url: str | None = None, *, echo: bool = False) -> AsyncEngine:

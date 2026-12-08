@@ -16,7 +16,7 @@ from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.api.auth.initdata import verify_jwt
-from tgplatform.core.db.session import get_sessionmaker
+from tgplatform.shared.db.session import get_sessionmaker
 from tgplatform.shared.tenancy import TenantContext, UserRole
 
 _bearer = HTTPBearer(auto_error=True)

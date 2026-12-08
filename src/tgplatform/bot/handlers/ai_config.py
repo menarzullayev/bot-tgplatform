@@ -42,13 +42,13 @@ from aiogram.types import (
 )
 
 from tgplatform.bot.states.ai_config import AiConfigStates
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.knowledge import (
     KbDocumentRepo,
     KbDocumentStatus,
     KbSourceType,
 )
 from tgplatform.modules.ai.domain import guardrails
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import Tenant, TenantContext, TenantRepo
 
 __all__ = ["router"]

@@ -28,9 +28,9 @@ from tgplatform.api.routers import (
     telegram_webhook,
     tenants,
 )
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.bootstrap import ensure_schema
-from tgplatform.core.db.session import init_engine
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.bootstrap import ensure_schema
+from tgplatform.shared.db.session import init_engine
 
 
 @asynccontextmanager

@@ -36,7 +36,6 @@ from aiogram.types import (
 )
 
 from tgplatform.bot.states.moderation import ModSettingsState
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.moderation import (
     BanRepo,
     GroupSetting,
@@ -46,6 +45,7 @@ from tgplatform.core.models.moderation import (
     Whitelist,
     WhitelistRepo,
 )
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext, UserRole
 
 __all__ = ["router"]

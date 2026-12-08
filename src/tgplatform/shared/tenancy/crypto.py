@@ -8,7 +8,7 @@ from functools import lru_cache
 
 from cryptography.fernet import Fernet
 
-from tgplatform.core.config import get_settings
+from tgplatform.shared.config import get_settings
 
 
 @lru_cache

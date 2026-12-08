@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import sqlalchemy as sa
 
-from tgplatform.core.db.repository import BaseRepository
+from tgplatform.shared.db.repository import BaseRepository
 from tgplatform.shared.tenancy.context import UserRole
 from tgplatform.shared.tenancy.crypto import decrypt_secret, encrypt_secret
 from tgplatform.shared.tenancy.models import BotKind, Tenant, TenantBot, TenantUser

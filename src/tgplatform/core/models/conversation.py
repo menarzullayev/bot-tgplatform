@@ -19,9 +19,9 @@ from typing import Any
 import sqlalchemy as sa
 from sqlalchemy.orm import Mapped, mapped_column
 
-from tgplatform.core.db.base import Base
-from tgplatform.core.db.repository import BaseRepository, TenantLeakError
-from tgplatform.core.db.types import (
+from tgplatform.shared.db.base import Base
+from tgplatform.shared.db.repository import BaseRepository, TenantLeakError
+from tgplatform.shared.db.types import (
     BigIntPK,
     JSONType,
     TelegramId,

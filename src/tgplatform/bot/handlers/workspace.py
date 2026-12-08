@@ -14,9 +14,9 @@ from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMar
 
 from tgplatform.bot.routing import resolve_lang, resolve_start_view
 from tgplatform.bot.start_dispatch import deliver_start_view
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import DEFAULT_LANG, t
 from tgplatform.core.models.refs import Membership, list_user_memberships, set_active_tenant
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]

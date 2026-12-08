@@ -22,7 +22,7 @@ async def test_bootstrap_creates_tenant(
     session: AsyncSession, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setenv("MASTER_BOT_TOKEN", "123456789:AAFakeTokenForTestOnly")
-    from tgplatform.core.config.settings import get_settings
+    from tgplatform.shared.config.settings import get_settings
 
     get_settings.cache_clear()
 
@@ -54,7 +54,7 @@ async def test_bootstrap_resumes_same_owner(
     session: AsyncSession, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     monkeypatch.setenv("MASTER_BOT_TOKEN", "123456789:AAFakeTokenForTestOnly")
-    from tgplatform.core.config.settings import get_settings
+    from tgplatform.shared.config.settings import get_settings
 
     get_settings.cache_clear()
 

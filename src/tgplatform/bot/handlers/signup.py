@@ -25,7 +25,6 @@ from tgplatform.bot.keyboards.intent import (
 )
 from tgplatform.bot.routing import resolve_lang
 from tgplatform.bot.states.signup import Signup
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import DEFAULT_LANG, get_user_lang, t
 from tgplatform.core.models.refs import (
     DEFAULT_REF_SOURCE,
@@ -39,6 +38,7 @@ from tgplatform.modules.signup.application.auto import (
     ApprovalOutcome,
     process_signup_request,
 )
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import AuditLog, TenantContext, TenantRepo, UserRole
 from tgplatform.shared.tenancy.models import TenantUser
 

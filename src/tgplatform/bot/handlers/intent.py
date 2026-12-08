@@ -14,8 +14,8 @@ from tgplatform.bot.handlers.signup import begin_signup
 from tgplatform.bot.keyboards.intent import INTENT_CUSTOMER, INTENT_OWNER
 from tgplatform.bot.routing import resolve_lang, resolve_start_view
 from tgplatform.bot.start_dispatch import deliver_start_view
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.crm import ContactRepo
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]

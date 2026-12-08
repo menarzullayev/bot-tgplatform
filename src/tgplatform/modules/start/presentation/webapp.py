@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from tgplatform.core.config import get_settings
+from tgplatform.shared.config import get_settings
 
 
 def is_valid_telegram_webapp_url(url: str) -> bool:

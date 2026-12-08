@@ -18,7 +18,7 @@ from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.db.base import Base
+from tgplatform.shared.db.base import Base
 
 
 class TenantLeakError(RuntimeError):

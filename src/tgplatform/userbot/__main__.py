@@ -31,8 +31,8 @@ import logging
 import os
 from typing import Any
 
-from tgplatform.core.config import get_settings
-from tgplatform.core.db.session import init_engine
+from tgplatform.shared.config import get_settings
+from tgplatform.shared.db.session import init_engine
 from tgplatform.shared.telegram.session_pool import SessionPool
 from tgplatform.shared.tenancy.context import TenantContext, UserRole
 from tgplatform.userbot.handlers.consent import register_consent_handlers

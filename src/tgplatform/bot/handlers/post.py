@@ -48,7 +48,6 @@ from aiogram.types import (
 )
 
 from tgplatform.bot.states.post import PostFlow
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.content import (
     Channel,
     ChannelRepo,
@@ -57,6 +56,7 @@ from tgplatform.core.models.content import (
     PostTargetRepo,
     ScheduleRepo,
 )
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]

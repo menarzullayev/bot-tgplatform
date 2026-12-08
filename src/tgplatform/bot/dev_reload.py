@@ -6,7 +6,7 @@ import logging
 from collections.abc import Callable
 from pathlib import Path
 
-from tgplatform.core.config import get_settings
+from tgplatform.shared.config import get_settings
 
 _log = logging.getLogger(__name__)
 

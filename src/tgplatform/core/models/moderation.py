@@ -9,9 +9,9 @@ from __future__ import annotations
 import sqlalchemy as sa
 from sqlalchemy.orm import Mapped, mapped_column
 
-from tgplatform.core.db.base import Base
-from tgplatform.core.db.repository import BaseRepository
-from tgplatform.core.db.types import BigIntPK, TelegramId, TimestampMixin
+from tgplatform.shared.db.base import Base
+from tgplatform.shared.db.repository import BaseRepository
+from tgplatform.shared.db.types import BigIntPK, TelegramId, TimestampMixin
 from tgplatform.shared.tenancy.mixins import TenantScopedMixin
 
 

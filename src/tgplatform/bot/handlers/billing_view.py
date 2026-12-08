@@ -36,7 +36,6 @@ from aiogram.types import (
 )
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.billing import (
     StarLedgerRepo,
     Subscription,
@@ -44,6 +43,7 @@ from tgplatform.core.models.billing import (
     UsageCounter,
     UsageCounterRepo,
 )
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]

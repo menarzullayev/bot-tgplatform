@@ -11,9 +11,9 @@ from tgplatform.bot.keyboards.language import (
     order_langs_with_detected_first,
     resolve_auto_lang,
 )
-from tgplatform.core.config import get_settings
 from tgplatform.core.i18n import LANG_INFO, t
 from tgplatform.core.i18n.emoji_flags import lang_flag_icon_id, pick_flag_pack
+from tgplatform.shared.config import get_settings
 from tgplatform.shared.telegram.message_effects import (
     DEFAULT_PICKER_EFFECT_ID,
     DEFAULT_SELECTED_EFFECT_ID,

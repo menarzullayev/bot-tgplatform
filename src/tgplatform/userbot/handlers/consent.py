@@ -26,11 +26,11 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any, Literal
 
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.sessions import (
     MonitorStatus,
     MonitorTargetRepo,
 )
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy.context import TenantContext
 from tgplatform.shared.tenancy.models import AuditLog
 

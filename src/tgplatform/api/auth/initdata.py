@@ -25,7 +25,7 @@ from urllib.parse import parse_qsl
 
 import jwt
 
-from tgplatform.core.config import get_settings
+from tgplatform.shared.config import get_settings
 
 #: initData eskirgan deb hisoblanadigan standart yosh (sekund). Telegram `auth_date`
 #: epoch sekundda keladi; bundan eski so'rovlar replay xavfi sifatida rad etiladi.

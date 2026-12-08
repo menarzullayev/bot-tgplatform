@@ -9,11 +9,11 @@ from aiogram import Bot
 from aiogram.fsm.context import FSMContext
 from aiogram.types import InlineKeyboardMarkup
 
-from tgplatform.core.config import get_settings
 from tgplatform.core.i18n import t
 from tgplatform.core.i18n.industry_emojis import industry_icon_id
 from tgplatform.core.i18n.module_labels import format_module_labels_html
 from tgplatform.core.templates import IndustryCode, get_template
+from tgplatform.shared.config import get_settings
 from tgplatform.shared.telegram.rich_message import (
     edit_rich_message,
     markup_to_api_dict,

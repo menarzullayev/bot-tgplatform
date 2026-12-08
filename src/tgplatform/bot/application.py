@@ -9,10 +9,10 @@ from aiogram import Bot, Dispatcher
 from aiogram.types import Update
 
 from tgplatform.bot import __main__ as bot_main
-from tgplatform.core.config import Settings, get_settings
-from tgplatform.core.db.bootstrap import ensure_schema
-from tgplatform.core.db.session import init_engine, session_scope
 from tgplatform.core.i18n import load_catalog, seed_translations
+from tgplatform.shared.config import Settings, get_settings
+from tgplatform.shared.db.bootstrap import ensure_schema
+from tgplatform.shared.db.session import init_engine, session_scope
 from tgplatform.shared.telegram.aiogram_factory import BotRegistry, _bot_id_from_token
 
 _log = logging.getLogger(__name__)

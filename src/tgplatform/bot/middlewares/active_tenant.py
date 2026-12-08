@@ -28,7 +28,6 @@ from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject, Update
 
 from tgplatform.bot.middlewares.tenant import DATA_TENANT
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.crm import ContactRepo
 from tgplatform.core.models.refs import (
     REF_PREFIX,
@@ -41,6 +40,7 @@ from tgplatform.core.models.refs import (
     set_active_tenant,
 )
 from tgplatform.modules.platform_setup.application.setup_mode import SETUP_PLACEHOLDER_TENANT_ID
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["ActiveTenantMiddleware"]

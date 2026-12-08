@@ -28,7 +28,6 @@ from aiogram import Bot, Router
 from aiogram.filters import Command, CommandObject
 from aiogram.types import Message, MessageEntity
 
-from tgplatform.core.db.session import session_scope
 from tgplatform.core.models.content import (
     Channel,
     ChannelRepo,
@@ -38,6 +37,7 @@ from tgplatform.core.models.content import (
     PostTarget,
     PostTargetRepo,
 )
+from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]

@@ -9,8 +9,8 @@ from typing import Any
 import sqlalchemy as sa
 from sqlalchemy.orm import Mapped, mapped_column
 
-from tgplatform.core.db.base import Base
-from tgplatform.core.db.types import BigIntPK, JSONType, TelegramId, TimestampMixin, str_enum
+from tgplatform.shared.db.base import Base
+from tgplatform.shared.db.types import BigIntPK, JSONType, TelegramId, TimestampMixin, str_enum
 from tgplatform.shared.tenancy.context import UserRole
 from tgplatform.shared.tenancy.mixins import TenantScopedMixin
 

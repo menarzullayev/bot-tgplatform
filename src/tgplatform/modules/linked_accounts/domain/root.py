@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
-from tgplatform.core.config import get_settings
+from tgplatform.shared.config import get_settings
 
 
 @lru_cache

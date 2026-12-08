@@ -11,9 +11,9 @@ from dataclasses import dataclass, field
 from enum import StrEnum
 from typing import Any
 
-from tgplatform.core.config import get_settings
 from tgplatform.modules.linked_accounts.infrastructure.models import LinkMethod
 from tgplatform.modules.linked_accounts.infrastructure.repo import normalize_phone
+from tgplatform.shared.config import get_settings
 
 
 class LoginStatus(StrEnum):
