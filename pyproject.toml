@@ -27,7 +27,6 @@ runtime = [
     "watchfiles>=1.3.0",
     "pyjwt>=2.15.1",
     "aiohttp>=3.14.5",
-    "apscheduler>=3.11.3",
     "matplotlib>=3.11.2",
 ]
 # Og'ir ML — lazy-import, faqat kerakli muhitda o'rnatiladi
@@ -156,3 +155,14 @@ name = "start: domain has no outer-layer imports"
 type = "forbidden"
 source_modules = ["tgplatform.modules.start.domain"]
 forbidden_modules = ["tgplatform.modules.start.application", "tgplatform.modules.start.presentation"]
+
+[tool.deptry]
+known_first_party = ["tgplatform"]
+
+# DEP002 exceptions (each reason below; the list is re-checked when the feature lands):
+# - aiosqlite, asyncpg, asyncmy: DB drivers selected by DATABASE_URL at runtime, never imported.
+# - structlog: core logging stack (0008.22); wired in PR3.
+# - pillow: image dependency of nudenet in the ml extra (NSFW), loaded lazily.
+# - onnxruntime: NSFW runtime loaded lazily (ml extra), see moderation/infrastructure/nsfw.py.
+[tool.deptry.per_rule_ignores]
+DEP002 = ["aiosqlite", "asyncpg", "asyncmy", "structlog", "pillow", "onnxruntime"]
