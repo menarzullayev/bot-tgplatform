@@ -67,10 +67,13 @@ allowed-confusables = ["‘", "’", "ʻ", "ʼ", "´", "–"]
 
 [tool.ruff.lint.per-file-ignores]
 # CLI boshqaruv buyruqlari — bloklovchi fayl I/O (Path) maqbul (server hot-path emas).
-"src/tgplatform/manage.py" = ["ASYNC240"]
+"src/tgplatform/manage.py" = ["ASYNC240", "T201", "RUF001"]
 # Diagnostika capture — fayl yozish (faqat DEBUG_CAPTURE=1).
 "src/tgplatform/bot/middlewares/raw_capture.py" = ["ASYNC240"]
 "tests/**" = ["S101", "S105", "S106", "ASYNC109", "PT018", "E501"]
+# Operator CLI: print is its stdout output (ruling 2026-12-08), not a diagnostic log.
+# Russian spam-pattern data: Cyrillic lookalikes are the matched text, not typos.
+"src/tgplatform/core/moderation/scam.py" = ["RUF001"]
 # Operator CLIs in scripts/ (0008.17): print is their output, subprocess runs uv and tools, sys.path set before imports.
 "scripts/**" = ["T201", "S603", "S607", "E402", "E501", "S101", "ASYNC240", "ASYNC251", "DTZ005", "B007", "F841", "PT018"]
 

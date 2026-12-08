@@ -281,7 +281,7 @@ for key, tmpl in _EN.items():
 for lang in CORE_LANGS:
     if lang in ("uz", "en"):
         continue
-    for view_key, by_lang in _DEFAULTS.items():
+    for _view_key, by_lang in _DEFAULTS.items():
         by_lang.setdefault(lang, by_lang["uz"])
 
 

@@ -113,7 +113,8 @@ class ActiveTenantMiddleware(BaseMiddleware):
             if isinstance(result, ResolveError):
                 _log.info("ref token resolg' qilinmadi: %s (%s)", token, result.value)
                 return None
-            assert isinstance(result, ResolvedRef)
+            if not (isinstance(result, ResolvedRef)):
+                raise RuntimeError("internal invariant violated")
             existing = await ContactRepo(session, tenant_id=result.tenant_id).get_by_telegram_id(
                 user_id
             )

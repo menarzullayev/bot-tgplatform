@@ -78,10 +78,7 @@ def _build_detector() -> _Detector:
 
     model_path = os.getenv(_MODEL_PATH_ENV, "").strip()
     detector: _Detector
-    if model_path:
-        detector = NudeDetector(model_path=model_path)
-    else:
-        detector = NudeDetector()
+    detector = NudeDetector(model_path=model_path) if model_path else NudeDetector()
     return detector
 
 
@@ -135,7 +132,7 @@ def _extract_frames(path: str, frames: int, out_dir: str) -> None:
     ffmpeg_bin = os.getenv(_FFMPEG_BIN_ENV, "ffmpeg")
     pattern = os.path.join(out_dir, "f%03d.jpg")
     try:
-        subprocess.run(
+        subprocess.run(  # noqa: S603 - fixed argv list, no shell
             [
                 ffmpeg_bin,
                 "-y",

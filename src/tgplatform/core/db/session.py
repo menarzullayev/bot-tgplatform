@@ -30,7 +30,8 @@ def get_engine() -> AsyncEngine:
 def get_sessionmaker() -> async_sessionmaker[AsyncSession]:
     if _sessionmaker is None:
         init_engine()
-    assert _sessionmaker is not None
+    if not (_sessionmaker is not None):
+        raise RuntimeError("internal invariant violated")
     return _sessionmaker
 
 

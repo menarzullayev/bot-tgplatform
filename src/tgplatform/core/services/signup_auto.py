@@ -127,9 +127,7 @@ def _is_reserved_name(name: str) -> bool:
         return True
     # Boshlanish brand-squatting (masalan, "google something")
     tokens = normalized.replace("/", " ").split()
-    if tokens and tokens[0] in RESERVED_VANITY:
-        return True
-    return False
+    return bool(tokens and tokens[0] in RESERVED_VANITY)
 
 
 async def evaluate_signup(

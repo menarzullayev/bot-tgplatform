@@ -185,7 +185,6 @@ async def _signup_status_view(
 ) -> StartView:
     repo = SignupRequestRepo(session, tenant_id=tenant_id)
     latest = await repo.latest_for(telegram_id)
-    hidden: frozenset[str] = frozenset()
 
     if latest is None:
         body = t("signup.submitted", lang)

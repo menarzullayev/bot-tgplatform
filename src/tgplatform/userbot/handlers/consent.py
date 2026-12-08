@@ -257,7 +257,8 @@ class ConsentCommandHandler:
         if parsed.command == "list":
             return await self.cmd_list()
 
-        assert parsed.raw_arg is not None  # validate_command kafolatlaydi
+        if not (parsed.raw_arg is not None):
+            raise RuntimeError("internal invariant violated")
         try:
             target = await self.resolve_target(client, parsed.raw_arg)
         except Exception as exc:  # kurigram istalgan xato turini ko'taradi

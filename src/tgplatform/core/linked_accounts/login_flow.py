@@ -18,7 +18,7 @@ from tgplatform.core.linked_accounts.repo import normalize_phone
 
 class LoginStatus(StrEnum):
     PENDING = "pending"
-    NEED_PASSWORD = "need_password"
+    NEED_PASSWORD = "need_password"  # noqa: S105 - login state label, not a secret
     DONE = "done"
     ERROR = "error"
     EXPIRED = "expired"
@@ -126,11 +126,11 @@ async def _qr_worker(sess: LoginSession) -> None:
     client = _make_client(f"la_qr_{sess.login_id[:8]}")
     sess._client = client
     qr_mod = importlib.import_module("pyrogram.qrlogin")
-    QRLogin = qr_mod.QRLogin
+    qr_login_cls = qr_mod.QRLogin
 
     try:
         await client.connect()
-        qr_login = QRLogin(client, [])
+        qr_login = qr_login_cls(client, [])
         sess._qr_login = qr_login
         await qr_login.recreate()
         sess.qr_url = qr_login.url

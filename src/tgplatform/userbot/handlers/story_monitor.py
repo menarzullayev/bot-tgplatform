@@ -172,7 +172,7 @@ class StoryMonitor:
             functions.messages.CreateForumTopic(
                 peer=await client.resolve_peer(self.topic_chat_id),
                 title=topic_title,
-                random_id=random.randint(1, 2**63 - 1),
+                random_id=random.randint(1, 2**63 - 1),  # noqa: S311 - Telegram random_id, no crypto needed
             )
         )
         thread_id = (

@@ -90,10 +90,7 @@ def build_setup_industry_kb(
     back_callback: str | None = None,
 ) -> InlineKeyboardMarkup:
     """Setup wizard: 6 mashhur yoki to'liq ro'yxat (+ Ko'proq / Orqaga)."""
-    if expanded:
-        codes = list(INDUSTRIES)
-    else:
-        codes = list(POPULAR_INDUSTRIES)
+    codes = list(INDUSTRIES) if expanded else list(POPULAR_INDUSTRIES)
 
     buttons = [_industry_btn(code, lang, callback_prefix=callback_prefix) for code in codes]
     rows: list[list[InlineKeyboardButton]] = [buttons[i : i + 2] for i in range(0, len(buttons), 2)]

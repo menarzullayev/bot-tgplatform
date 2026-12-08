@@ -37,7 +37,7 @@ __all__ = [
     "create_token",
 ]
 
-TOKEN_PREFIX = "inv_"
+TOKEN_PREFIX = "inv_"  # noqa: S105 - public token prefix, not a secret
 DEFAULT_TTL_DAYS = 7
 
 

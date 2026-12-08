@@ -20,7 +20,9 @@ class Settings(BaseSettings):
     #: Manba: faqat ``DATABASE_URL`` (.env). Default — dev fallback; prod'da .env majburiy.
     database_url: str = Field(
         default="sqlite+aiosqlite:///./data/tgplatform.db",
-        description="SQLAlchemy async URL (.env: DATABASE_URL). Kod boshqa joyda path hardcode qilmaydi.",
+        description=(
+            "SQLAlchemy async URL (.env: DATABASE_URL). Kod boshqa joyda path hardcode qilmaydi."
+        ),
     )
 
     # ─── Security ───

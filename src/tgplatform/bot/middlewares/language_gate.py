@@ -1,7 +1,8 @@
 """Til-gate middleware — til tanlanmaguncha HECH NIMA ishlamaydi (global majburlash).
 
 Tili (UserLocale) yo'q foydalanuvchining istalgan update'i (faqat `lang:set:` callback,
-inline til qidiruv va ruxsat etilgan buyruqlar dan tashqari) bloklanadi va majburiy til picker ko'rsatiladi.
+inline til qidiruv va ruxsat etilgan buyruqlar dan tashqari) bloklanadi
+va majburiy til picker ko'rsatiladi.
 TenantMiddleware + ProfileCapture'dan KEYIN ro'yxatdan o'tadi (tenant kerak; profil
 baribir saqlanadi).
 """

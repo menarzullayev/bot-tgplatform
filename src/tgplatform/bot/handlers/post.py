@@ -160,7 +160,7 @@ def _confirm_keyboard() -> InlineKeyboardMarkup:
 def _parse_run_at(raw: str) -> datetime | None:
     """``YYYY-MM-DD HH:MM`` (UTC) ni ``datetime`` ga; noto'g'ri bo'lsa ``None``."""
     try:
-        naive = datetime.strptime(raw.strip(), _DT_FORMAT)
+        naive = datetime.strptime(raw.strip(), _DT_FORMAT)  # noqa: DTZ007 - UTC by contract, tzinfo set below
     except ValueError:
         return None
     return naive.replace(tzinfo=UTC)

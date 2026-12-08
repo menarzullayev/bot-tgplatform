@@ -138,7 +138,7 @@ def _run_webhook_server() -> None:
     uvicorn.run(
         "tgplatform.api.main:create_app",
         factory=True,
-        host="0.0.0.0",
+        host="0.0.0.0",  # noqa: S104 - container bind; port is published by compose only
         port=8001,
         log_level=settings.log_level.lower(),
         reload=reload,

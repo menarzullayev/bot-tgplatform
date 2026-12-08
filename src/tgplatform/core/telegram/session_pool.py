@@ -23,6 +23,7 @@ tenant-scoped, async va lazy DB yuklash bilan qayta yozilgan.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import time
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
@@ -225,9 +226,9 @@ class SessionPool:
                 if client is None:
                     continue
                 try:
-                    if client.is_connected:
-                        await client.stop()
-                except Exception:  # yopishda har qanday xato yutiladi (best-effort)
-                    pass
+                    # yopishda har qanday xato yutiladi (best-effort)
+                    with contextlib.suppress(Exception):
+                        if client.is_connected:
+                            await client.stop()
                 finally:
                     slot.client = None

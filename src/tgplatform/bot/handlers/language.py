@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 from datetime import UTC, datetime
 
 from aiogram import Bot, F, Router
@@ -102,10 +103,8 @@ async def _apply_language_choice_from_user(
         message_effect_id=selected_message_effect_id(),
     )
     if edit_id:
-        try:
+        with contextlib.suppress(Exception):
             await bot.delete_message(chat_id=chat_id, message_id=edit_id)
-        except Exception:
-            pass
 
 
 @router.message(CommandStart())
@@ -193,7 +192,8 @@ async def handle_lang_set(
         await callback.answer()
         return
     await callback.answer()
-    assert callback.message.bot is not None
+    if not (callback.message.bot is not None):
+        raise RuntimeError("internal invariant violated")
     await _apply_language_choice_from_user(
         bot=callback.message.bot,
         chat_id=callback.message.chat.id,

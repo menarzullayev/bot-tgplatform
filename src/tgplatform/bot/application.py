@@ -66,7 +66,8 @@ class BotApplication:
 
     async def start_polling(self) -> None:
         await self.initialize()
-        assert self.dp is not None
+        if not (self.dp is not None):
+            raise RuntimeError("internal invariant violated")
         for bot in self.bots:
             await bot.delete_webhook(drop_pending_updates=True)
             _log.info("deleteWebhook (polling rejimi) bot_id=%s", _bot_id_from_token(bot.token))

@@ -112,4 +112,4 @@ def create_app() -> FastAPI:
 if __name__ == "__main__":  # pragma: no cover
     import uvicorn
 
-    uvicorn.run("tgplatform.api.main:create_app", factory=True, host="0.0.0.0", port=8000)
+    uvicorn.run("tgplatform.api.main:create_app", factory=True, host="0.0.0.0", port=8000)  # noqa: S104 - container bind; port is published by compose only

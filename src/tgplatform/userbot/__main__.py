@@ -25,6 +25,7 @@ Konfiguratsiya (muhit o'zgaruvchilari orqali — secrets settings'da/DB'da):
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import importlib
 import logging
 import os
@@ -107,11 +108,9 @@ async def run() -> None:
         monitor.stop()
         if monitor_task is not None:
             monitor_task.cancel()
-            try:
+            # Yopishda istalgan xato (cancel ham) yutiladi — best-effort.
+            with contextlib.suppress(asyncio.CancelledError, Exception):
                 await monitor_task
-            except asyncio.CancelledError, Exception:
-                # Yopishda istalgan xato (cancel ham) yutiladi — best-effort.
-                pass
         await pool.aclose()
         logger.info("Userbot worker to'xtadi (tenant=%s).", tenant_id)
 

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+
 from aiogram import Bot, F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.types import (
@@ -101,8 +103,6 @@ async def handle_via_bot_lang_message(
         return
     for info in LANG_INFO.values():
         if info.native == message.text.strip():
-            try:
+            with contextlib.suppress(Exception):
                 await message.delete()
-            except Exception:
-                pass
             return

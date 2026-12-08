@@ -27,7 +27,7 @@ class InitDataLoginIn(BaseModel):
 
 class TokenOut(BaseModel):
     access_token: str
-    token_type: str = "bearer"
+    token_type: str = "bearer"  # noqa: S105 - OAuth token-type label, not a secret
     tenant_id: int
     user_id: int
     role: str
@@ -40,7 +40,7 @@ class DevLoginIn(BaseModel):
 
 class PlatformTokenOut(BaseModel):
     access_token: str
-    token_type: str = "bearer"
+    token_type: str = "bearer"  # noqa: S105 - OAuth token-type label, not a secret
     user_id: int
 
 

@@ -218,7 +218,6 @@ async def handle_root_account_detail(callback: CallbackQuery) -> None:
             action="bot.account_view",
             payload={"account_id": account_id, "owner_id": row.owner_telegram_id},
         )
-    label = row.phone_masked or row.username or str(row.linked_telegram_id)
     text = (
         f"📱 <b>Account #{row.id}</b>\n\n"
         f"Owner: <code>{row.owner_telegram_id}</code>\n"
