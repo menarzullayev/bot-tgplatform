@@ -45,9 +45,12 @@ dev = [
     "diff-cover>=12.0.0",
     "mypy>=2.4.1",
     "pytest>=9.2.0",
-    "pytest-asyncio>=1.5.0",
-    "pytest-cov>=7.1.0",
+    "pytest-asyncio==1.5.0",
+    "pytest-cov==7.1.0",
     "ruff>=0.17.6",
+    "pytest-timeout==2.4.0",
+    "pytest-randomly==5.1.0",
+    "pytest-xdist==3.8.0",
 ]
 
 [build-system]
@@ -103,6 +106,7 @@ module = [
 ignore_missing_imports = true
 
 [tool.pytest.ini_options]
+timeout = 60
 asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["src"]
@@ -169,3 +173,8 @@ known_first_party = ["tgplatform"]
 # - onnxruntime: NSFW runtime loaded lazily (ml extra), see moderation/infrastructure/nsfw.py.
 [tool.deptry.per_rule_ignores]
 DEP002 = ["aiosqlite", "asyncpg", "asyncmy", "structlog", "pillow", "onnxruntime"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_untyped_calls = false
