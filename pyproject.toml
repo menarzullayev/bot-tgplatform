@@ -73,7 +73,7 @@ allowed-confusables = ["‘", "’", "ʻ", "ʼ", "´", "–"]
 "tests/**" = ["S101", "S105", "S106", "ASYNC109", "PT018", "E501"]
 # Operator CLI: print is its stdout output (ruling 2026-12-08), not a diagnostic log.
 # Russian spam-pattern data: Cyrillic lookalikes are the matched text, not typos.
-"src/tgplatform/core/moderation/scam.py" = ["RUF001"]
+"src/tgplatform/modules/moderation/domain/scam.py" = ["RUF001"]
 # Operator CLIs in scripts/ (0008.17): print is their output, subprocess runs uv and tools, sys.path set before imports.
 "scripts/**" = ["T201", "S603", "S607", "E402", "E501", "S101", "ASYNC240", "ASYNC251", "DTZ005", "B007", "F841", "PT018"]
 
@@ -138,3 +138,9 @@ forbidden_modules = [
     "tgplatform.modules.analytics.infrastructure",
     "tgplatform.modules.analytics.presentation",
 ]
+
+[[tool.importlinter.contracts]]
+name = "moderation: domain has no outer-layer imports"
+type = "forbidden"
+source_modules = ["tgplatform.modules.moderation.domain"]
+forbidden_modules = ["tgplatform.modules.moderation.infrastructure"]

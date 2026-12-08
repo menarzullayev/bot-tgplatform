@@ -6,7 +6,7 @@ Must pass on the pre-move code and on the moved code unchanged.
 
 from __future__ import annotations
 
-from tgplatform.core.moderation import scam
+from tgplatform.modules.moderation.domain import scam
 
 
 def test_plain_text_scores_zero() -> None:
