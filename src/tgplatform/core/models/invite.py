@@ -144,9 +144,7 @@ async def consume_token(
         invite.used_by = user_telegram_id
         invite.used_at = datetime.now(UTC)
         tenant = await TenantRepo(session).get(tenant_id)
-        await set_active_tenant(
-            session, telegram_id=user_telegram_id, tenant_id=tenant_id
-        )
+        await set_active_tenant(session, telegram_id=user_telegram_id, tenant_id=tenant_id)
         return ConsumeResult(
             ConsumeOutcome.ALREADY_MEMBER,
             role=existing.role,

@@ -97,11 +97,8 @@ def build_language_keyboard(
     detected, ordered = order_langs_with_detected_first(telegram_lang)
 
     buttons = [
-        _lang_button(code, pack_key=pack_key, highlighted=(code == detected))
-        for code in ordered
+        _lang_button(code, pack_key=pack_key, highlighted=(code == detected)) for code in ordered
     ]
-    rows: list[list[InlineKeyboardButton]] = [
-        buttons[i : i + 2] for i in range(0, len(buttons), 2)
-    ]
+    rows: list[list[InlineKeyboardButton]] = [buttons[i : i + 2] for i in range(0, len(buttons), 2)]
     rows.append([_search_button(ui_lang=ui_lang, pack_key=pack_key)])
     return InlineKeyboardMarkup(inline_keyboard=rows)

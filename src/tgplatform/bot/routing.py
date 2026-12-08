@@ -26,10 +26,10 @@ from tgplatform.bot.keyboards.marketplace import build_marketplace_kb
 from tgplatform.bot.keyboards.menu import build_main_menu
 from tgplatform.bot.states.customer import CustomerChat
 from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, t
+from tgplatform.core.linked_accounts.stats import fetch_platform_stats
 from tgplatform.core.models.content import Channel
 from tgplatform.core.models.crm import ContactRepo
 from tgplatform.core.models.signup import SignupRequestRepo, SignupStatus
-from tgplatform.core.linked_accounts.stats import fetch_platform_stats
 from tgplatform.core.start.types import StartViewKey
 from tgplatform.core.tenancy import TenantRepo, UserRole
 from tgplatform.core.tenancy.models import Tenant, TenantUser
@@ -47,9 +47,7 @@ class StartView(NamedTuple):
     button_hidden: frozenset[str] = frozenset()
 
 
-async def get_user_role(
-    session: AsyncSession, tenant_id: int, telegram_id: int
-) -> UserRole | None:
+async def get_user_role(session: AsyncSession, tenant_id: int, telegram_id: int) -> UserRole | None:
     stmt = sa.select(TenantUser.role).where(
         TenantUser.tenant_id == tenant_id, TenantUser.telegram_id == telegram_id
     )
@@ -99,14 +97,15 @@ def _wizard_progress(settings: dict[str, object], has_channel: bool) -> tuple[bo
 
 
 def _checklist_lines_html(progress: tuple[bool, ...], labels: list[str]) -> str:
-    parts = [f"{'✅' if ok else '⬜'} {html.escape(label)}" for ok, label in zip(progress, labels, strict=False)]
+    parts = [
+        f"{'✅' if ok else '⬜'} {html.escape(label)}"
+        for ok, label in zip(progress, labels, strict=False)
+    ]
     return "<br/>".join(parts)
 
 
 # ─── staff ko'rinishlari ───
-async def _home_view(
-    session: AsyncSession, tenant_id: int, lang: str, name: str
-) -> StartView:
+async def _home_view(session: AsyncSession, tenant_id: int, lang: str, name: str) -> StartView:
     channels = await _count_channels(session, tenant_id)
     contacts = await ContactRepo(session, tenant_id=tenant_id).count_all()
     pending = await SignupRequestRepo(session, tenant_id=tenant_id).count_pending()
@@ -116,11 +115,7 @@ async def _home_view(
     done = sum(1 for ok in progress if ok)
     total = len(progress)
 
-    onb_line = (
-        t("home.stat_onboarding", lang, done=done, total=total)
-        if done < total
-        else None
-    )
+    onb_line = t("home.stat_onboarding", lang, done=done, total=total) if done < total else None
     onboarding_row = ""
     if done < total:
         onboarding_row = f"<tr><td>🚀 Onboarding</td><td>{done}/{total}</td></tr>"
@@ -153,9 +148,7 @@ async def _home_view(
     )
 
 
-async def _checklist_view(
-    session: AsyncSession, tenant_id: int, lang: str
-) -> StartView:
+async def _checklist_view(session: AsyncSession, tenant_id: int, lang: str) -> StartView:
     has_channel = await _count_channels(session, tenant_id) > 0
     tenant = await TenantRepo(session).get(tenant_id)
     settings = dict(tenant.settings) if tenant else {}
@@ -260,9 +253,7 @@ async def _marketplace_view(
     )
 
 
-async def build_root_home_view(
-    session: AsyncSession, lang: str, name: str
-) -> StartView:
+async def build_root_home_view(session: AsyncSession, lang: str, name: str) -> StartView:
     """ROOT panel — faqat ``/root`` yoki ``root:*`` callback orqali (``/start`` emas)."""
     stats = await fetch_platform_stats(session)
     plain = (

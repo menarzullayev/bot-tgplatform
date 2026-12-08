@@ -225,19 +225,13 @@ class ResolvedRef:
     campaign: str | None
 
 
-async def resolve_ref_token(
-    session: AsyncSession, token: str
-) -> ResolvedRef | ResolveError:
+async def resolve_ref_token(session: AsyncSession, token: str) -> ResolvedRef | ResolveError:
     """Tokenni topadi (har qaysi tenant'da) va kerakli ma'lumotni qaytaradi.
 
     Platforma-darajada qidiruv — chunki ref qaysi tenant'ga olib borishini
     tokendan tashqari hech narsa bilmaymiz.
     """
-    stmt = (
-        sa.select(TenantRef)
-        .where(TenantRef.token == token)
-        .limit(1)
-    )
+    stmt = sa.select(TenantRef).where(TenantRef.token == token).limit(1)
     ref = (await session.execute(stmt)).scalar_one_or_none()
     if ref is None:
         return ResolveError.NOT_FOUND
@@ -341,9 +335,7 @@ async def create_vanity(
     )
 
 
-async def set_active_tenant(
-    session: AsyncSession, *, telegram_id: int, tenant_id: int
-) -> None:
+async def set_active_tenant(session: AsyncSession, *, telegram_id: int, tenant_id: int) -> None:
     """Foydalanuvchining joriy faol tenant'ini yangilaydi (upsert, global jadval)."""
     repo = UserActiveTenantRepo(session)
     await repo.upsert(
@@ -365,9 +357,7 @@ class Membership:
     role: str  # "staff" | "customer"
 
 
-async def list_user_memberships(
-    session: AsyncSession, telegram_id: int
-) -> list[Membership]:
+async def list_user_memberships(session: AsyncSession, telegram_id: int) -> list[Membership]:
     """Foydalanuvchi a'zo bo'lgan barcha tenant'lar (staff yoki mijoz sifatida)."""
     # Staff a'zoligi: TenantUser
     from tgplatform.core.models.crm import Contact

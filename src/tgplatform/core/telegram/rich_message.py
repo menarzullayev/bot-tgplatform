@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
+from aiogram.types import InlineKeyboardMarkup
 
 from tgplatform.core.raw_api.telegram import call_raw
 from tgplatform.core.start.types import StartButtonSpec
@@ -12,10 +12,10 @@ from tgplatform.core.start.webapp import is_valid_telegram_webapp_url
 
 __all__ = [
     "edit_rich_message",
+    "markup_to_api_dict",
+    "merge_markups",
     "send_rich_message",
     "send_rich_message_draft",
-    "merge_markups",
-    "markup_to_api_dict",
     "strip_invalid_webapp_buttons",
 ]
 

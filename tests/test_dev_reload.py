@@ -1,6 +1,6 @@
 """Dev auto-reload — faqat ENV=dev."""
 
-from tgplatform.bot.dev_reload import maybe_run_with_reload, uvicorn_reload_enabled
+from tgplatform.bot.dev_reload import uvicorn_reload_enabled
 
 
 def test_uvicorn_reload_only_in_dev(monkeypatch) -> None:

@@ -103,16 +103,14 @@ def _label_of(det: dict[str, Any]) -> str:
 def _confidence_of(det: dict[str, Any]) -> float:
     try:
         return float(det.get("score", 0.0))
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return 0.0
 
 
 def _score_image_sync(path: str) -> float:
     """Bitta rasm uchun explicit ehtimol (0..1) — bloklovchi (sync) ish."""
     detections = _get_detector().detect(path) or []
-    scores = [
-        _confidence_of(det) for det in detections if _label_of(det) in EXPLICIT_LABELS
-    ]
+    scores = [_confidence_of(det) for det in detections if _label_of(det) in EXPLICIT_LABELS]
     return max(scores, default=0.0)
 
 

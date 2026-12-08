@@ -97,6 +97,4 @@ async def handle_successful_payment(message: Message, tenant: TenantContext) -> 
             reason="topup",
         )
 
-    await message.answer(
-        f"✅ To'lov qabul qilindi! +{amount} ⭐️\nJoriy balans: {new_balance} ⭐️"
-    )
+    await message.answer(f"✅ To'lov qabul qilindi! +{amount} ⭐️\nJoriy balans: {new_balance} ⭐️")

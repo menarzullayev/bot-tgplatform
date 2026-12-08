@@ -91,7 +91,7 @@ async def effective(
 
 
 @router.get("/overrides")
-async def overrides(session: SessionDep, ctx: _admin) -> dict[str, Any]:
+async def overrides(session: SessionDep, ctx: AdminCtx) -> dict[str, Any]:
     tenant = await _load_tenant(session, ctx)
     return get_all_overrides(dict(tenant.settings))
 
@@ -153,7 +153,7 @@ async def industry_preset(
 
 
 @router.get("/export")
-async def export_templates(session: SessionDep, ctx: _admin) -> dict[str, Any]:
+async def export_templates(session: SessionDep, ctx: AdminCtx) -> dict[str, Any]:
     tenant = await _load_tenant(session, ctx)
     return export_config(dict(tenant.settings))
 
@@ -187,7 +187,9 @@ async def preview(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Bot topilmadi")
     token = TenantBotRepo.reveal_token(active[0])
     if not token:
-        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Token ochilmadi")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail="Token ochilmadi"
+        )
 
     return await send_preview(
         bot_token=token,

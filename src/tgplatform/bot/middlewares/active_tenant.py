@@ -114,9 +114,9 @@ class ActiveTenantMiddleware(BaseMiddleware):
                 _log.info("ref token resolg' qilinmadi: %s (%s)", token, result.value)
                 return None
             assert isinstance(result, ResolvedRef)
-            existing = await ContactRepo(
-                session, tenant_id=result.tenant_id
-            ).get_by_telegram_id(user_id)
+            existing = await ContactRepo(session, tenant_id=result.tenant_id).get_by_telegram_id(
+                user_id
+            )
             await record_ref_hit(
                 session,
                 tenant_id=result.tenant_id,
@@ -124,9 +124,7 @@ class ActiveTenantMiddleware(BaseMiddleware):
                 telegram_id=user_id,
                 existing_contact=existing is not None,
             )
-            await set_active_tenant(
-                session, telegram_id=user_id, tenant_id=result.tenant_id
-            )
+            await set_active_tenant(session, telegram_id=user_id, tenant_id=result.tenant_id)
         return result.tenant_id
 
     @staticmethod

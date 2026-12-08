@@ -26,9 +26,7 @@ async def _session() -> Client:
     settings = get_settings()
     init_engine(settings.database_url)
     with session_scope() as db:
-        row = db.scalar(
-            sa.select(TenantBot).where(TenantBot.kind == BotKind.USERBOT).limit(1)
-        )
+        row = db.scalar(sa.select(TenantBot).where(TenantBot.kind == BotKind.USERBOT).limit(1))
         if not row:
             raise SystemExit("USERBOT topilmadi (TenantBot kind=USERBOT)")
         api_id = settings.telegram_api_id

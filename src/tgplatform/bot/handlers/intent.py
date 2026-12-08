@@ -48,9 +48,7 @@ async def intent_customer(
 
 
 @router.callback_query(F.data == INTENT_OWNER)
-async def intent_owner(
-    callback: CallbackQuery, state: FSMContext, tenant: TenantContext
-) -> None:
+async def intent_owner(callback: CallbackQuery, state: FSMContext, tenant: TenantContext) -> None:
     """Prospekt: niyatni saqlab workspace signup (biznes nomi) so'roviga o'tadi."""
     if not isinstance(callback.message, Message) or callback.from_user is None:
         await callback.answer()

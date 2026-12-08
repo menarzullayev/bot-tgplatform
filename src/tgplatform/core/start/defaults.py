@@ -77,8 +77,7 @@ _DEFAULTS: dict[StartViewKey, dict[str, StartRichTemplate]] = {
     "staff_checklist": {
         "uz": StartRichTemplate(
             html=(
-                "<h2>🚀 Workspace'ingizni sozlaymiz ({done}/{total})</h2>"
-                "<p>{checklist_lines}</p>"
+                "<h2>🚀 Workspace'ingizni sozlaymiz ({done}/{total})</h2><p>{checklist_lines}</p>"
             ),
             buttons=[
                 StartButtonSpec(
@@ -233,10 +232,7 @@ _EN: dict[StartViewKey, StartRichTemplate] = {
         buttons=_DEFAULTS["staff_home"]["uz"].buttons,
     ),
     "staff_checklist": StartRichTemplate(
-        html=(
-            "<h2>🚀 Setting up your workspace ({done}/{total})</h2>"
-            "<p>{checklist_lines}</p>"
-        ),
+        html=("<h2>🚀 Setting up your workspace ({done}/{total})</h2><p>{checklist_lines}</p>"),
         buttons=[
             StartButtonSpec(
                 id="onb:start",
@@ -273,10 +269,7 @@ _EN: dict[StartViewKey, StartRichTemplate] = {
         buttons=_DEFAULTS["intent"]["uz"].buttons,
     ),
     "marketplace": StartRichTemplate(
-        html=(
-            "<h2>🏪 Marketplace</h2>"
-            "<p>Pick a workspace below or open your own:</p>"
-        ),
+        html=("<h2>🏪 Marketplace</h2><p>Pick a workspace below or open your own:</p>"),
         buttons=_DEFAULTS["marketplace"]["uz"].buttons,
     ),
 }

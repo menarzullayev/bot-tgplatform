@@ -21,21 +21,30 @@ MINIBROWSERS = [
 
 ENV_PROFILES = [
     ("default", {}),
-    ("dmabuf_off", {
-        "WEBKIT_DISABLE_DMABUF_RENDERER": "1",
-        "WEBKIT_DISABLE_COMPOSITING_MODE": "1",
-    }),
-    ("software_gl", {
-        "WEBKIT_DISABLE_DMABUF_RENDERER": "1",
-        "LIBGL_ALWAYS_SOFTWARE": "1",
-    }),
-    ("telegram_env", {
-        "WEBKIT_DISABLE_DMABUF_RENDERER": "1",
-        "WEBKIT_DISABLE_COMPOSITING_MODE": "1",
-        "QT_QPA_PLATFORM": "xcb",
-        "GDK_BACKEND": "x11",
-        "GDK_GL": "disable",
-    }),
+    (
+        "dmabuf_off",
+        {
+            "WEBKIT_DISABLE_DMABUF_RENDERER": "1",
+            "WEBKIT_DISABLE_COMPOSITING_MODE": "1",
+        },
+    ),
+    (
+        "software_gl",
+        {
+            "WEBKIT_DISABLE_DMABUF_RENDERER": "1",
+            "LIBGL_ALWAYS_SOFTWARE": "1",
+        },
+    ),
+    (
+        "telegram_env",
+        {
+            "WEBKIT_DISABLE_DMABUF_RENDERER": "1",
+            "WEBKIT_DISABLE_COMPOSITING_MODE": "1",
+            "QT_QPA_PLATFORM": "xcb",
+            "GDK_BACKEND": "x11",
+            "GDK_GL": "disable",
+        },
+    ),
 ]
 
 
@@ -93,7 +102,8 @@ def run_test(browser_id: str, browser_path: str, profile_id: str, env: dict) -> 
         "env": profile_id,
         "minibrowser_alive_after_5s": mb_alive,
         "webkit_spawned": new_webkit,
-        "likely_crash": webkit_crashed or (not mb_alive and proc.returncode not in (0, None, -9, -15)),
+        "likely_crash": webkit_crashed
+        or (not mb_alive and proc.returncode not in (0, None, -9, -15)),
         "returncode": proc.returncode,
         "stderr": stderr or None,
     }
@@ -102,7 +112,12 @@ def run_test(browser_id: str, browser_path: str, profile_id: str, env: dict) -> 
 def flatpak_test(profile_id: str, env: dict) -> dict:
     env_args = [f"--env={k}={v}" for k, v in {**env, "DISPLAY": DISPLAY}.items()]
     cmd = [
-        "flatpak", "run", *env_args, "--command=sh", "org.telegram.desktop", "-c",
+        "flatpak",
+        "run",
+        *env_args,
+        "--command=sh",
+        "org.telegram.desktop",
+        "-c",
         f"/usr/libexec/webkitgtk-6.0/MiniBrowser file://{HTML}",
     ]
     before = webkit_pids()
@@ -167,7 +182,9 @@ def main() -> None:
 
     # Verdict
     crashes = [r for r in results if r.get("likely_crash")]
-    mb_ok = [r for r in results if r.get("minibrowser_alive_after_5s") and not r.get("likely_crash")]
+    mb_ok = [
+        r for r in results if r.get("minibrowser_alive_after_5s") and not r.get("likely_crash")
+    ]
     if crashes and not mb_ok:
         verdict = "B_or_A: WebKit/NVIDIA — MiniBrowser ham crash"
     elif mb_ok and report["system"]["telegram_panel_hide"] > 0:

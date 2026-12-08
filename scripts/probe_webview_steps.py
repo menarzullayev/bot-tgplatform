@@ -58,7 +58,11 @@ def _log_marker(label: str) -> None:
 
 
 def _log_slice(start: int, end: int | None = None) -> list[str]:
-    lines = LOG_FILE.read_text(encoding="utf-8", errors="replace").splitlines() if LOG_FILE.exists() else []
+    lines = (
+        LOG_FILE.read_text(encoding="utf-8", errors="replace").splitlines()
+        if LOG_FILE.exists()
+        else []
+    )
     return lines[start:end]
 
 
@@ -229,17 +233,21 @@ def cmd_step3(args: argparse.Namespace) -> None:
 
     if mode in ("deep", "both"):
         link = "tg://resolve?domain=BotFather&startapp"
-        dl = subprocess.run([str(LAUNCHER), link], capture_output=True, text=True, env=_env(), timeout=8)
+        dl = subprocess.run(
+            [str(LAUNCHER), link], capture_output=True, text=True, env=_env(), timeout=8
+        )
         methods.append({"method": "deep_link", "link": link, "rc": dl.returncode})
         time.sleep(5)
 
     if mode in ("click", "both"):
-        methods.append({
-            "method": "click_open_button",
-            "x": open_x,
-            "y": open_y,
-            "clicks": _click(wid, open_x, open_y),
-        })
+        methods.append(
+            {
+                "method": "click_open_button",
+                "x": open_x,
+                "y": open_y,
+                "clicks": _click(wid, open_x, open_y),
+            }
+        )
         time.sleep(5)
 
     shot = _screenshot(wid, OUT_DIR / "step3_tma_open.png")
@@ -252,7 +260,12 @@ def cmd_step3(args: argparse.Namespace) -> None:
     payload["suggested_click_zones"] = {
         "open_button": {"x": open_x, "y": open_y, "note": "composer past-chap ko'k Open"},
         "tma_bot_rows": [
-            {"row": 1, "x": int(w * 0.55), "y": int(h * 0.22), "note": "TMA ochilgandan keyin screenshot bilan tekshirish"},
+            {
+                "row": 1,
+                "x": int(w * 0.55),
+                "y": int(h * 0.22),
+                "note": "TMA ochilgandan keyin screenshot bilan tekshirish",
+            },
             {"row": 2, "x": int(w * 0.55), "y": int(h * 0.32)},
             {"row": 3, "x": int(w * 0.55), "y": int(h * 0.42)},
         ],
@@ -313,7 +326,9 @@ def cmd_mouse(_: argparse.Namespace) -> None:
         rel["geometry"] = g
         rel["relative_x"] = int(vals["X"]) - g.get("X", 0)
         rel["relative_y"] = int(vals["Y"]) - g.get("Y", 0)
-        rel["step4_cmd"] = f"uv run python scripts/probe_webview_steps.py step4 --x {rel['relative_x']} --y {rel['relative_y']}"
+        rel["step4_cmd"] = (
+            f"uv run python scripts/probe_webview_steps.py step4 --x {rel['relative_x']} --y {rel['relative_y']}"
+        )
 
     payload = {"at": _now(), "absolute": vals, "window_relative": rel}
     p = _save_step("mouse_position", payload)
@@ -354,7 +369,9 @@ def main() -> None:
     sub.add_parser("step2", help="BotFather chat ochish")
     p3 = sub.add_parser("step3", help="Open TMA + screenshot")
     p3.add_argument("--mode", choices=["click", "deep", "both"], default="click")
-    p3.add_argument("--open-x", type=int, default=460, help="Open tugma X (oyna nisbatan, chat pane)")
+    p3.add_argument(
+        "--open-x", type=int, default=460, help="Open tugma X (oyna nisbatan, chat pane)"
+    )
     p3.add_argument("--open-y", type=int, default=635, help="Open tugma Y (oyna nisbatan)")
     p4 = sub.add_parser("step4", help="Bot click + log")
     p4.add_argument("--x", type=int)

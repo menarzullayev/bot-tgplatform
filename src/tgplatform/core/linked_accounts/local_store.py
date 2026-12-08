@@ -77,14 +77,15 @@ def load_session_string(
 ) -> str | None:
     """Owner papkasidan session_string o'qish."""
     if linked_telegram_id is not None:
-        path = session_path(
-            owner_telegram_id, phone=phone, linked_telegram_id=linked_telegram_id
-        )
+        path = session_path(owner_telegram_id, phone=phone, linked_telegram_id=linked_telegram_id)
         if path.is_file():
             text = path.read_text(encoding="utf-8").strip()
             return text or None
     for row in load_index(owner_telegram_id):
-        if linked_telegram_id is not None and int(row.get("linked_telegram_id", 0)) != linked_telegram_id:
+        if (
+            linked_telegram_id is not None
+            and int(row.get("linked_telegram_id", 0)) != linked_telegram_id
+        ):
             continue
         if phone is not None and phone_digits(str(row.get("phone", ""))) != phone_digits(phone):
             continue

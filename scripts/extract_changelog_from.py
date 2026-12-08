@@ -34,8 +34,14 @@ def main() -> None:
             encoding="utf-8",
         )
     # 9.1+ index
-    new = [v for v in sorted(versions.keys(), key=lambda x: tuple(map(int, x.split(".")))) if tuple(map(int, v.split("."))) >= (9, 1)]
-    idx = ["# Bot API 9.1+ (yangi o'zgarishlar)\n\n"] + [f"- [Bot API {v}](./bot-api-{v}.md)" for v in new]
+    new = [
+        v
+        for v in sorted(versions.keys(), key=lambda x: tuple(map(int, x.split("."))))
+        if tuple(map(int, v.split("."))) >= (9, 1)
+    ]
+    idx = ["# Bot API 9.1+ (yangi o'zgarishlar)\n\n"] + [
+        f"- [Bot API {v}](./bot-api-{v}.md)" for v in new
+    ]
     (out_dir / "INDEX-9.1-plus.md").write_text("\n".join(idx) + "\n", encoding="utf-8")
     print(f"Versions: {len(versions)}, 9.1+: {len(new)} -> {out_dir}")
 

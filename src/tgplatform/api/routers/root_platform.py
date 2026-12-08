@@ -4,14 +4,12 @@ from __future__ import annotations
 
 from fastapi import APIRouter, HTTPException, status
 from pydantic import BaseModel
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from tgplatform.api.deps import PlatformUserDep, SessionDep
 from tgplatform.core.linked_accounts.audit import log_root_action
 from tgplatform.core.linked_accounts.root import is_root_admin
 from tgplatform.core.linked_accounts.stats import PlatformStats, fetch_platform_stats
 from tgplatform.core.tenancy.models import Tenant
-from tgplatform.core.tenancy.repo import TenantRepo
 
 router = APIRouter(prefix="/platform/admin", tags=["root-admin"])
 

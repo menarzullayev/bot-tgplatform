@@ -92,8 +92,10 @@ async def get_signup_mode(session: AsyncSession, platform_tenant_id: int) -> Sig
 
 async def _applicant_owner_count(session: AsyncSession, telegram_id: int) -> int:
     """Applicant qancha tenant'da OWNER ekanligini sanaydi (per-user limit uchun)."""
-    stmt = sa.select(sa.func.count()).select_from(TenantUser).where(
-        TenantUser.telegram_id == telegram_id, TenantUser.role == UserRole.OWNER
+    stmt = (
+        sa.select(sa.func.count())
+        .select_from(TenantUser)
+        .where(TenantUser.telegram_id == telegram_id, TenantUser.role == UserRole.OWNER)
     )
     return int((await session.execute(stmt)).scalar_one() or 0)
 
@@ -103,10 +105,14 @@ async def _recent_signup_count(
 ) -> int:
     """24 soat ichida applicant'ning umumiy signup urinishlar soni."""
     since = datetime.now(UTC) - timedelta(hours=hours)
-    stmt = sa.select(sa.func.count()).select_from(SignupRequest).where(
-        SignupRequest.tenant_id == platform_tenant_id,
-        SignupRequest.applicant_telegram_id == telegram_id,
-        SignupRequest.created_at >= since,
+    stmt = (
+        sa.select(sa.func.count())
+        .select_from(SignupRequest)
+        .where(
+            SignupRequest.tenant_id == platform_tenant_id,
+            SignupRequest.applicant_telegram_id == telegram_id,
+            SignupRequest.created_at >= since,
+        )
     )
     return int((await session.execute(stmt)).scalar_one() or 0)
 
@@ -194,9 +200,7 @@ async def approve_signup_now(
         created_by=req.applicant_telegram_id,
         source=DEFAULT_REF_SOURCE,
     )
-    await set_active_tenant(
-        session, telegram_id=req.applicant_telegram_id, tenant_id=new_tenant.id
-    )
+    await set_active_tenant(session, telegram_id=req.applicant_telegram_id, tenant_id=new_tenant.id)
     req.status = SignupStatus.APPROVED
     req.created_tenant_id = new_tenant.id
     session.add(

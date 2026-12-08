@@ -18,9 +18,7 @@ async def get_user_lang(session: AsyncSession, tenant_id: int, telegram_id: int)
     return rows[0].lang if rows else None
 
 
-async def set_user_lang(
-    session: AsyncSession, tenant_id: int, telegram_id: int, lang: str
-) -> None:
+async def set_user_lang(session: AsyncSession, tenant_id: int, telegram_id: int, lang: str) -> None:
     repo = UserLocaleRepo(session, tenant_id=tenant_id)
     await repo.upsert(
         {"telegram_id": telegram_id, "lang": lang},

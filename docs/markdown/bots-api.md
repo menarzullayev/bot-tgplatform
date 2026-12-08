@@ -12670,7 +12670,7 @@ all the text above was on the same line
 Paragraph text
 
 ```python
-  print('pre-formatted fixed-width code block written in the Python programming language')
+print("pre-formatted fixed-width code block written in the Python programming language")
 ```
 
 ---

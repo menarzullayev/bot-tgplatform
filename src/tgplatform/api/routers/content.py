@@ -89,17 +89,11 @@ async def list_channels(session: SessionDep, ctx: TenantDep) -> list[ChannelOut]
     return [_to_channel_out(ch) for ch in await repo.find()]
 
 
-@router.post(
-    "/channels", response_model=ChannelOut, status_code=status.HTTP_201_CREATED
-)
-async def create_channel(
-    payload: ChannelIn, session: SessionDep, ctx: OperatorCtx
-) -> ChannelOut:
+@router.post("/channels", response_model=ChannelOut, status_code=status.HTTP_201_CREATED)
+async def create_channel(payload: ChannelIn, session: SessionDep, ctx: OperatorCtx) -> ChannelOut:
     repo = ChannelRepo(session, ctx.tenant_id)
     if await repo.get_by_chat_id(payload.chat_id) is not None:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT, detail="Kanal allaqachon ulangan"
-        )
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Kanal allaqachon ulangan")
     channel = await repo.add(
         chat_id=payload.chat_id,
         title=payload.title,
@@ -120,13 +114,9 @@ async def list_posts(
 
 
 @router.post("/posts", response_model=PostOut, status_code=status.HTTP_201_CREATED)
-async def create_post(
-    payload: PostIn, session: SessionDep, ctx: OperatorCtx
-) -> PostOut:
+async def create_post(payload: PostIn, session: SessionDep, ctx: OperatorCtx) -> PostOut:
     if ctx.user_id is None:
-        raise HTTPException(
-            status_code=status.HTTP_400_BAD_REQUEST, detail="Token'da user_id yo'q"
-        )
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Token'da user_id yo'q")
     repo = PostRepo(session, ctx.tenant_id)
     post = await repo.add(
         title=payload.title,

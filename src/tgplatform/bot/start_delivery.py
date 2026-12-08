@@ -6,19 +6,18 @@ import logging
 from typing import Any
 
 from aiogram.fsm.context import FSMContext
-from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
+from aiogram.types import InlineKeyboardMarkup, Message
 
 from tgplatform.bot.handlers.linked_accounts import accounts_button_row
+from tgplatform.bot.routing import StartView
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.linked_accounts.repo import UserLinkedAccountRepo
-
 from tgplatform.core.start.resolver import (
     apply_button_layout,
     render_start_html,
     resolve_button_layout,
     resolve_start_template,
 )
-from tgplatform.core.start.types import StartViewKey
 from tgplatform.core.start.webapp import resolve_webapp_url
 from tgplatform.core.telegram.rich_message import (
     build_styled_inline_keyboard,
@@ -26,8 +25,6 @@ from tgplatform.core.telegram.rich_message import (
     merge_markups,
     send_rich_message,
 )
-
-from tgplatform.bot.routing import StartView
 
 _log = logging.getLogger(__name__)
 

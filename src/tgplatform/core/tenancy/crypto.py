@@ -19,9 +19,7 @@ def _cipher() -> Fernet:
         if s.env == "prod":
             raise RuntimeError("SECRET_ENCRYPTION_KEY prod'da majburiy")
         # dev fallback — DETERMINISTIK, faqat development uchun (prod'da ishlatilmaydi)
-        key = base64.urlsafe_b64encode(
-            hashlib.sha256(b"tgplatform-dev-fallback").digest()
-        ).decode()
+        key = base64.urlsafe_b64encode(hashlib.sha256(b"tgplatform-dev-fallback").digest()).decode()
     return Fernet(key.encode())
 
 

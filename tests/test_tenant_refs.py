@@ -37,9 +37,7 @@ async def _make_tenant(
     owner: int,
     discoverable: bool = False,
 ) -> Tenant:
-    tenant = await TenantRepo(session).create_tenant(
-        slug=slug, name=name, owner_telegram_id=owner
-    )
+    tenant = await TenantRepo(session).create_tenant(slug=slug, name=name, owner_telegram_id=owner)
     if discoverable:
         tenant.discoverable = True
         await session.flush()
@@ -108,10 +106,14 @@ async def test_record_ref_hit_increments_counter_and_logs(session: AsyncSession)
     assert ref.hits_count == 2
     assert ref.last_hit_at is not None
     hits = (
-        await session.execute(
-            sa.select(RefHit).where(RefHit.ref_id == ref.id).order_by(RefHit.id)
+        (
+            await session.execute(
+                sa.select(RefHit).where(RefHit.ref_id == ref.id).order_by(RefHit.id)
+            )
         )
-    ).scalars().all()
+        .scalars()
+        .all()
+    )
     assert [h.existing_contact for h in hits] == [False, True]  # to'liq attribution tarix
 
 
@@ -120,9 +122,7 @@ async def test_set_active_tenant_upsert_global(session: AsyncSession) -> None:
     t_b = await _make_tenant(session, slug="bob", name="Bob", owner=OWNER_B)
     await set_active_tenant(session, telegram_id=VISITOR, tenant_id=t_a.id)
     await set_active_tenant(session, telegram_id=VISITOR, tenant_id=t_b.id)
-    rows = await UserActiveTenantRepo(session).find(
-        UserActiveTenant.telegram_id == VISITOR
-    )
+    rows = await UserActiveTenantRepo(session).find(UserActiveTenant.telegram_id == VISITOR)
     assert len(rows) == 1
     assert rows[0].tenant_id == t_b.id
 
@@ -133,12 +133,8 @@ async def test_list_user_memberships_includes_staff_and_customer(
     t_a = await _make_tenant(session, slug="ali", name="Ali", owner=OWNER_A)
     t_b = await _make_tenant(session, slug="bob", name="Bob", owner=OWNER_B)
     # VISITOR — mijoz t_a'da, staff t_b'da.
-    await ContactRepo(session, tenant_id=t_a.id).add(
-        telegram_id=VISITOR, intent="customer"
-    )
-    session.add(
-        TenantUser(tenant_id=t_b.id, telegram_id=VISITOR, role=UserRole.OPERATOR)
-    )
+    await ContactRepo(session, tenant_id=t_a.id).add(telegram_id=VISITOR, intent="customer")
+    session.add(TenantUser(tenant_id=t_b.id, telegram_id=VISITOR, role=UserRole.OPERATOR))
     await session.flush()
 
     members = await list_user_memberships(session, VISITOR)
@@ -150,12 +146,8 @@ async def test_list_user_memberships_includes_staff_and_customer(
 async def test_marketplace_view_shows_discoverable(session: AsyncSession) -> None:
     """Mehmon (rol/niyat yo'q) ko'rsa marketplace chiqadi (discoverable tenant bor)."""
     primary = await _make_tenant(session, slug="hub", name="Hub", owner=OWNER_A)
-    await _make_tenant(
-        session, slug="ali", name="Ali Burger", owner=OWNER_B, discoverable=True
-    )
-    await _make_tenant(
-        session, slug="clinic", name="Clinic", owner=OWNER_B, discoverable=True
-    )
+    await _make_tenant(session, slug="ali", name="Ali Burger", owner=OWNER_B, discoverable=True)
+    await _make_tenant(session, slug="clinic", name="Clinic", owner=OWNER_B, discoverable=True)
     view = await resolve_start_view(session, primary.id, VISITOR, "en", "V")
     cbs = [b.callback_data for row in (view.kb.inline_keyboard if view.kb else []) for b in row]
     enter_cbs = [c for c in cbs if c and c.startswith("mkt:enter:")]
@@ -164,12 +156,8 @@ async def test_marketplace_view_shows_discoverable(session: AsyncSession) -> Non
 
 
 async def test_marketplace_excludes_current_tenant(session: AsyncSession) -> None:
-    primary = await _make_tenant(
-        session, slug="hub", name="Hub", owner=OWNER_A, discoverable=True
-    )
-    await _make_tenant(
-        session, slug="ali", name="Ali", owner=OWNER_B, discoverable=True
-    )
+    primary = await _make_tenant(session, slug="hub", name="Hub", owner=OWNER_A, discoverable=True)
+    await _make_tenant(session, slug="ali", name="Ali", owner=OWNER_B, discoverable=True)
     view = await resolve_start_view(session, primary.id, VISITOR, "en", "V")
     cbs = [b.callback_data for row in (view.kb.inline_keyboard if view.kb else []) for b in row]
     assert f"mkt:enter:{primary.id}" not in cbs  # joriy tenant chiqib ketgan

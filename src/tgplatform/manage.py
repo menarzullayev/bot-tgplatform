@@ -26,7 +26,6 @@ from __future__ import annotations
 import argparse
 import asyncio
 import importlib
-import json
 import shutil
 from pathlib import Path
 from typing import Any
@@ -43,18 +42,20 @@ from tgplatform.core.userbot.local_store import (
     list_accounts,
     phone_digits,
     read_login_state,
-    save_session as save_local_session,
     session_path,
     write_login_state,
+)
+from tgplatform.core.userbot.local_store import (
+    save_session as save_local_session,
 )
 
 
 def _alembic_reset() -> None:
     """Barcha jadvallarni o'chirib, migratsiyalarni qayta ishga tushiradi."""
-    from tgplatform.core.db.bootstrap import ensure_schema
-
     import subprocess
     import sys
+
+    from tgplatform.core.db.bootstrap import ensure_schema
 
     root = Path(__file__).resolve().parents[2]
     proc = subprocess.run(
@@ -629,9 +630,7 @@ async def cmd_approve_signup(args: argparse.Namespace) -> None:
         ref_token = default_ref.token
 
         # Active tenant switch
-        await set_active_tenant(
-            session, telegram_id=applicant_id, tenant_id=new_tenant.id
-        )
+        await set_active_tenant(session, telegram_id=applicant_id, tenant_id=new_tenant.id)
 
         # Yopish
         req.status = SignupStatus.APPROVED
@@ -718,6 +717,7 @@ async def cmd_set_commands(args: argparse.Namespace) -> None:
 async def cmd_sync_bot_profile(args: argparse.Namespace) -> None:
     """Bot tavsifi (setMyDescription) va inline placeholder yo'riqnomasi."""
     from aiogram import Bot
+
     from tgplatform.bot.bot_profile import sync_master_bot_profile
     from tgplatform.core.i18n import t
 

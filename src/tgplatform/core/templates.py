@@ -13,9 +13,9 @@ from enum import StrEnum
 __all__ = [
     "DEFAULT_INDUSTRY",
     "INDUSTRIES",
+    "PERSONA_TONES",
     "IndustryCode",
     "IndustryTemplate",
-    "PERSONA_TONES",
     "PersonaTone",
     "get_template",
 ]

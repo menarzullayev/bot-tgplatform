@@ -67,7 +67,9 @@ def parse_button_spec(raw: Any, *, fallback_label: str = "") -> StartButtonSpec 
     if not btn_id:
         return None
     action_raw = str(raw.get("action") or "callback")
-    action: ButtonAction = action_raw if action_raw in ("callback", "web_app", "url") else "callback"
+    action: ButtonAction = (
+        action_raw if action_raw in ("callback", "web_app", "url") else "callback"
+    )
     style_raw = raw.get("style")
     style: ButtonStyle = None
     if style_raw in ("primary", "success", "danger"):

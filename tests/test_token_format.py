@@ -88,18 +88,14 @@ async def test_create_ref_custom_token_used_as_is(session: AsyncSession) -> None
 
 async def test_is_token_taken_global(session: AsyncSession) -> None:
     t_a = await _make_tenant(session, slug="ali")
-    ref = await create_ref(
-        session, tenant_id=t_a, created_by=OWNER_A, custom_token="UNIQUE_SLUG_X"
-    )
+    ref = await create_ref(session, tenant_id=t_a, created_by=OWNER_A, custom_token="UNIQUE_SLUG_X")
     assert await is_token_taken(session, ref.token) is True
     assert await is_token_taken(session, "NEVER_EXISTS_YYY") is False
 
 
 async def test_create_vanity_success(session: AsyncSession) -> None:
     tid = await _make_tenant(session)
-    result = await create_vanity(
-        session, tenant_id=tid, created_by=OWNER_A, slug="aliburger"
-    )
+    result = await create_vanity(session, tenant_id=tid, created_by=OWNER_A, slug="aliburger")
     assert not isinstance(result, VanityError)
     assert result.token == "aliburger"
     assert result.source == VANITY_SOURCE
@@ -108,16 +104,17 @@ async def test_create_vanity_success(session: AsyncSession) -> None:
 async def test_create_vanity_invalid_format(session: AsyncSession) -> None:
     tid = await _make_tenant(session)
     result = await create_vanity(
-        session, tenant_id=tid, created_by=OWNER_A, slug="al"  # juda qisqa
+        session,
+        tenant_id=tid,
+        created_by=OWNER_A,
+        slug="al",  # juda qisqa
     )
     assert result == VanityError.INVALID
 
 
 async def test_create_vanity_reserved_blocked(session: AsyncSession) -> None:
     tid = await _make_tenant(session)
-    result = await create_vanity(
-        session, tenant_id=tid, created_by=OWNER_A, slug="google"
-    )
+    result = await create_vanity(session, tenant_id=tid, created_by=OWNER_A, slug="google")
     assert result == VanityError.RESERVED
 
 
@@ -125,14 +122,10 @@ async def test_create_vanity_first_come_first_served(session: AsyncSession) -> N
     """Ikkinchi tenant bir xil vanity'ni ola olmaydi (global uniqueness)."""
     t_a = await _make_tenant(session, slug="ali")
     t_b = await _make_tenant(session, slug="bob")
-    first = await create_vanity(
-        session, tenant_id=t_a, created_by=OWNER_A, slug="restaurant"
-    )
+    first = await create_vanity(session, tenant_id=t_a, created_by=OWNER_A, slug="restaurant")
     assert not isinstance(first, VanityError)
     # B tenant xuddi shu vanity'ni olishga urinadi.
-    second = await create_vanity(
-        session, tenant_id=t_b, created_by=OWNER_B, slug="restaurant"
-    )
+    second = await create_vanity(session, tenant_id=t_b, created_by=OWNER_B, slug="restaurant")
     assert second == VanityError.TAKEN
 
 

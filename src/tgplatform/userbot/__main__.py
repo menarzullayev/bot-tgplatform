@@ -109,7 +109,7 @@ async def run() -> None:
             monitor_task.cancel()
             try:
                 await monitor_task
-            except (asyncio.CancelledError, Exception):
+            except asyncio.CancelledError, Exception:
                 # Yopishda istalgan xato (cancel ham) yutiladi — best-effort.
                 pass
         await pool.aclose()

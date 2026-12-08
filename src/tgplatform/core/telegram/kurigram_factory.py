@@ -43,10 +43,13 @@ def make_userbot_client(
             "'pip install \"tgplatform[runtime]\"' (yoki 'Kurigram') o'rnating."
         ) from exc
 
-    return cast("Client", _Client(
-        name=name,
-        api_id=api_id,
-        api_hash=api_hash,
-        session_string=session_string,
-        in_memory=True,
-    ))
+    return cast(
+        "Client",
+        _Client(
+            name=name,
+            api_id=api_id,
+            api_hash=api_hash,
+            session_string=session_string,
+            in_memory=True,
+        ),
+    )

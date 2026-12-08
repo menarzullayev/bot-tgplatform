@@ -16,7 +16,6 @@ from tgplatform.core.start.meta import (
 )
 from tgplatform.core.start.resolver import (
     apply_button_layout,
-    parse_button_layout,
     render_start_html,
     resolve_button_layout,
     resolve_start_template,
@@ -24,7 +23,7 @@ from tgplatform.core.start.resolver import (
 from tgplatform.core.start.types import StartButtonSpec, StartViewKey, parse_button_spec
 from tgplatform.core.start.webapp import resolve_webapp_url
 from tgplatform.core.telegram.rich_message import build_styled_inline_keyboard, send_rich_message
-from tgplatform.core.templates import INDUSTRIES, IndustryCode, get_template
+from tgplatform.core.templates import INDUSTRIES, get_template
 
 
 def _button_to_dict(spec: StartButtonSpec) -> dict[str, Any]:
@@ -129,7 +128,11 @@ def save_view(
 ) -> dict[str, Any]:
     """Tenant settings patch qaytaradi (to'liq settings emas)."""
     patch: dict[str, Any] = {}
-    start_rich = copy.deepcopy(settings.get("start_rich")) if isinstance(settings.get("start_rich"), dict) else {}
+    start_rich = (
+        copy.deepcopy(settings.get("start_rich"))
+        if isinstance(settings.get("start_rich"), dict)
+        else {}
+    )
     lang_block = start_rich.setdefault(lang, {})
     view_block: dict[str, Any] = {"html": html.strip()}
     if buttons is not None:
@@ -153,14 +156,22 @@ def save_view(
 
 def reset_view(settings: dict[str, Any], *, lang: str, view_key: StartViewKey) -> dict[str, Any]:
     patch: dict[str, Any] = {}
-    start_rich = copy.deepcopy(settings.get("start_rich")) if isinstance(settings.get("start_rich"), dict) else {}
+    start_rich = (
+        copy.deepcopy(settings.get("start_rich"))
+        if isinstance(settings.get("start_rich"), dict)
+        else {}
+    )
     lang_block = start_rich.get(lang)
     if isinstance(lang_block, dict) and view_key in lang_block:
         del lang_block[view_key]
         if not lang_block:
             del start_rich[lang]
         patch["start_rich"] = start_rich
-    start_buttons = copy.deepcopy(settings.get("start_buttons")) if isinstance(settings.get("start_buttons"), dict) else {}
+    start_buttons = (
+        copy.deepcopy(settings.get("start_buttons"))
+        if isinstance(settings.get("start_buttons"), dict)
+        else {}
+    )
     if view_key in start_buttons:
         del start_buttons[view_key]
         patch["start_buttons"] = start_buttons
@@ -229,7 +240,9 @@ async def send_preview(
         buttons = tmpl.buttons
         if buttons_override is not None:
             buttons = [
-                parse_button_spec(b, fallback_label=DEFAULT_BUTTON_LABELS.get(str(b.get("id", "")), ""))
+                parse_button_spec(
+                    b, fallback_label=DEFAULT_BUTTON_LABELS.get(str(b.get("id", "")), "")
+                )
                 for b in buttons_override
             ]
             buttons = [b for b in buttons if b is not None]

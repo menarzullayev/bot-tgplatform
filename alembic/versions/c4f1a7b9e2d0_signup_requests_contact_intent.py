@@ -4,6 +4,7 @@ Revision ID: c4f1a7b9e2d0
 Revises: 1d8612aa2f8e
 Create Date: 2026-06-14 05:30:00.000000
 """
+
 from __future__ import annotations
 
 from collections.abc import Sequence

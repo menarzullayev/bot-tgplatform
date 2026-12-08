@@ -174,17 +174,14 @@ def _build_panel_keyboard(*, mode: str, tier: str) -> InlineKeyboardMarkup:
 def _build_cancel_keyboard() -> InlineKeyboardMarkup:
     """FSM kiritish jarayonida bekor qilish tugmasi."""
     return InlineKeyboardMarkup(
-        inline_keyboard=[
-            [InlineKeyboardButton(text="✖️ Bekor qilish", callback_data=_CB_CANCEL)]
-        ]
+        inline_keyboard=[[InlineKeyboardButton(text="✖️ Bekor qilish", callback_data=_CB_CANCEL)]]
     )
 
 
 def _render_panel_text(*, mode: str, tier: str, topics: list[str]) -> str:
     """Joriy AI sozlamalarini o'qiladigan matnga aylantiradi."""
     defaults = "\n".join(
-        f"  • {label} ({len(words)} kalit-so'z)"
-        for label, words in _DEFAULT_GUARDRAIL_CATEGORIES
+        f"  • {label} ({len(words)} kalit-so'z)" for label, words in _DEFAULT_GUARDRAIL_CATEGORIES
     )
     if topics:
         custom = "\n".join(f"  • {t}" for t in topics)
@@ -232,9 +229,7 @@ async def handle_ai(message: Message, tenant: TenantContext, state: FSMContext) 
 
 
 @router.callback_query(F.data == _CB_HOME)
-async def handle_home(
-    callback: CallbackQuery, tenant: TenantContext, state: FSMContext
-) -> None:
+async def handle_home(callback: CallbackQuery, tenant: TenantContext, state: FSMContext) -> None:
     """Panelga qaytish (FSM tozalanadi)."""
     await state.clear()
     await callback.answer()
@@ -243,9 +238,7 @@ async def handle_home(
 
 
 @router.callback_query(F.data == _CB_CANCEL)
-async def handle_cancel(
-    callback: CallbackQuery, tenant: TenantContext, state: FSMContext
-) -> None:
+async def handle_cancel(callback: CallbackQuery, tenant: TenantContext, state: FSMContext) -> None:
     """Interaktiv kiritishni bekor qiladi va panelga qaytaradi."""
     await state.clear()
     await callback.answer("Bekor qilindi.")

@@ -41,7 +41,5 @@ def build_main_menu() -> InlineKeyboardMarkup:
 def build_back_button() -> InlineKeyboardMarkup:
     """Asosiy menyuga qaytish tugmasi."""
     return InlineKeyboardMarkup(
-        inline_keyboard=[
-            [InlineKeyboardButton(text="⬅️ Orqaga", callback_data=f"{NAV_PREFIX}home")]
-        ]
+        inline_keyboard=[[InlineKeyboardButton(text="⬅️ Orqaga", callback_data=f"{NAV_PREFIX}home")]]
     )

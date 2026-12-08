@@ -61,17 +61,23 @@ class LanguageGateMiddleware(BaseMiddleware):
         if tenant.tenant_id == SETUP_PLACEHOLDER_TENANT_ID:
             cb = event.callback_query
             msg = event.message
-            if cb is not None and cb.data and (
-                cb.data.startswith("lang:set:") or cb.data.startswith("setup:")
+            if (
+                cb is not None
+                and cb.data
+                and (cb.data.startswith("lang:set:") or cb.data.startswith("setup:"))
             ):
                 return await handler(event, data)
             if event.inline_query is not None or event.chosen_inline_result is not None:
                 return await handler(event, data)
-            if msg is not None and msg.text and (
-                msg.text == "/start"
-                or msg.text.startswith("/start ")
-                or msg.text == "/setup"
-                or msg.text.startswith("/setup ")
+            if (
+                msg is not None
+                and msg.text
+                and (
+                    msg.text == "/start"
+                    or msg.text.startswith("/start ")
+                    or msg.text == "/setup"
+                    or msg.text.startswith("/setup ")
+                )
             ):
                 return await handler(event, data)
             if msg is not None and msg.text and not msg.text.startswith("/"):
@@ -92,13 +98,17 @@ class LanguageGateMiddleware(BaseMiddleware):
         if msg is not None and msg.via_bot:
             return await handler(event, data)
 
-        if msg is not None and msg.text and (
-            msg.text == "/language" or msg.text.startswith("/language ")
+        if (
+            msg is not None
+            and msg.text
+            and (msg.text == "/language" or msg.text.startswith("/language "))
         ):
             return await handler(event, data)
 
-        if msg is not None and msg.text and (
-            msg.text == "/start" or msg.text.startswith("/start ")
+        if (
+            msg is not None
+            and msg.text
+            and (msg.text == "/start" or msg.text.startswith("/start "))
         ):
             return await handler(event, data)
 

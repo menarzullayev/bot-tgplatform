@@ -18,7 +18,9 @@ def test_resolve_by_emoji() -> None:
 
 
 def test_resolve_empty_uses_default() -> None:
-    assert resolve_message_effect_id("", default=DEFAULT_PICKER_EFFECT_ID) == DEFAULT_PICKER_EFFECT_ID
+    assert (
+        resolve_message_effect_id("", default=DEFAULT_PICKER_EFFECT_ID) == DEFAULT_PICKER_EFFECT_ID
+    )
 
 
 def test_invalid_returns_none() -> None:

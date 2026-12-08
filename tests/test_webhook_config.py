@@ -9,9 +9,7 @@ def test_webhook_url_for_bot_id() -> None:
         webapp_base_url="https://app.bugvector.uz",
         webhook_path_prefix="/telegram/webhook",
     )
-    assert s.webhook_url_for(8989776383) == (
-        "https://app.bugvector.uz/telegram/webhook/8989776383"
-    )
+    assert s.webhook_url_for(8989776383) == ("https://app.bugvector.uz/telegram/webhook/8989776383")
 
 
 def test_webhook_base_override() -> None:

@@ -78,9 +78,7 @@ async def _ensure_group(repo: ModGroupRepo, *, chat_id: int, title: str) -> ModG
     return await repo.add(chat_id=chat_id, title=title or str(chat_id), enabled=True)
 
 
-async def _set_setting(
-    repo: GroupSettingRepo, *, group_id: int, key: str, value: str
-) -> None:
+async def _set_setting(repo: GroupSettingRepo, *, group_id: int, key: str, value: str) -> None:
     """Guruh sozlamasini upsert qiladi (tenant_id + group_id + key konflikt kaliti)."""
     await repo.upsert(
         {"group_id": group_id, "key": key, "value": value},
@@ -89,9 +87,7 @@ async def _set_setting(
     )
 
 
-async def _get_setting(
-    repo: GroupSettingRepo, *, group_id: int, key: str, default: str
-) -> str:
+async def _get_setting(repo: GroupSettingRepo, *, group_id: int, key: str, default: str) -> str:
     """Guruh sozlamasini o'qiydi; topilmasa ``default`` qaytadi."""
     row: GroupSetting | None = await repo.get_by_key(group_id, key)
     return row.value if row is not None else default

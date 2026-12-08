@@ -93,8 +93,7 @@ async def call_raw(
         payload: dict[str, Any] = json.loads(body)
     except ValueError as exc:
         raise TelegramRawAPIError(
-            f"RAW Bot API '{method}' javobini JSON sifatida o'qib bo'lmadi "
-            f"(HTTP {status}).",
+            f"RAW Bot API '{method}' javobini JSON sifatida o'qib bo'lmadi (HTTP {status}).",
             method=method,
             error_code=status,
         ) from exc

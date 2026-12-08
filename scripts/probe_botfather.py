@@ -155,12 +155,14 @@ def _gui_open_main_mini_app(wid: str, geom: dict[str, int]) -> dict[str, Any]:
         env=_env(),
         timeout=8,
     )
-    result["methods"].append({
-        "method": "deep_link_startapp",
-        "link": link,
-        "rc": dl.returncode,
-        "stderr": dl.stderr.strip() or None,
-    })
+    result["methods"].append(
+        {
+            "method": "deep_link_startapp",
+            "link": link,
+            "rc": dl.returncode,
+            "stderr": dl.stderr.strip() or None,
+        }
+    )
     time.sleep(3)
 
     w = geom.get("WIDTH", 1200)
@@ -241,8 +243,12 @@ async def _userbot_find_bug_vector(app: Client) -> dict[str, Any]:
             if m.reply_markup:
                 for row in m.reply_markup.inline_keyboard:
                     for b in row:
-                        if b.text in ("»", ">>", "Next") or (b.callback_data or "").startswith("bots?o="):
-                            await app.request_callback_answer(BOTFATHER, m.id, b.callback_data, timeout=15)
+                        if b.text in ("»", ">>", "Next") or (b.callback_data or "").startswith(
+                            "bots?o="
+                        ):
+                            await app.request_callback_answer(
+                                BOTFATHER, m.id, b.callback_data, timeout=15
+                            )
                             page += 1
                             await asyncio.sleep(2)
                             break
@@ -271,12 +277,16 @@ async def main() -> None:
     init_engine(s.database_url)
     async with session_scope() as session:
         row = (
-            await session.execute(
-                sa.select(TenantBot).where(
-                    TenantBot.kind == BotKind.USERBOT, TenantBot.is_active.is_(True)
+            (
+                await session.execute(
+                    sa.select(TenantBot).where(
+                        TenantBot.kind == BotKind.USERBOT, TenantBot.is_active.is_(True)
+                    )
                 )
             )
-        ).scalars().first()
+            .scalars()
+            .first()
+        )
         if not row or not row.session_string_enc:
             raise SystemExit("Userbot sessiyasi yo'q")
         session_string = decrypt_secret(row.session_string_enc)

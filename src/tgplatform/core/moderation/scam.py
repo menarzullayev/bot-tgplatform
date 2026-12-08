@@ -1,7 +1,6 @@
 # Detection patterns deliberately contain Cyrillic letters that resemble Latin
 # ones; they are required to match Russian-language scam text. Suppress the
 # "ambiguous unicode literal" lint (RUF001) file-wide.
-# ruff: noqa: RUF001
 """Weighted scam/spam scoring and message fingerprinting.
 
 Pure Python (stdlib only): no network, no Telegram, no AI, no global state.

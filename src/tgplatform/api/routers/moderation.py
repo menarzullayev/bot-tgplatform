@@ -76,9 +76,7 @@ async def list_groups(session: SessionDep, ctx: TenantDep) -> list[GroupOut]:
 
 
 @router.post("/groups", response_model=GroupOut, status_code=status.HTTP_201_CREATED)
-async def create_group(
-    payload: GroupIn, session: SessionDep, ctx: OperatorCtx
-) -> GroupOut:
+async def create_group(payload: GroupIn, session: SessionDep, ctx: OperatorCtx) -> GroupOut:
     repo = ModGroupRepo(session, ctx.tenant_id)
     if await repo.get_by_chat_id(payload.chat_id) is not None:
         raise HTTPException(
@@ -102,16 +100,12 @@ async def list_whitelist(session: SessionDep, ctx: TenantDep) -> list[WhitelistO
     return [_to_whitelist_out(w) for w in await repo.find()]
 
 
-@router.post(
-    "/whitelist", response_model=WhitelistOut, status_code=status.HTTP_201_CREATED
-)
+@router.post("/whitelist", response_model=WhitelistOut, status_code=status.HTTP_201_CREATED)
 async def add_whitelist(
     payload: WhitelistIn, session: SessionDep, ctx: OperatorCtx
 ) -> WhitelistOut:
     repo = WhitelistRepo(session, ctx.tenant_id)
     if await repo.get_by_uid(payload.uid) is not None:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT, detail="Allaqachon whitelist'da"
-        )
+        raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail="Allaqachon whitelist'da")
     entry = await repo.add(uid=payload.uid)
     return _to_whitelist_out(entry)

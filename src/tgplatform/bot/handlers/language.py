@@ -8,27 +8,27 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Chat, Message, User
 
 from tgplatform.bot.diagnostics.telegram_probe import capture_start_probe
+from tgplatform.bot.keyboards.language import LANG_SET_PREFIX
 from tgplatform.bot.language_picker import (
     deliver_language_picker,
     pop_picker_message_id,
     selected_message_effect_id,
 )
-from tgplatform.bot.keyboards.language import LANG_SET_PREFIX
-from tgplatform.core.config import get_settings
 from tgplatform.bot.routing import resolve_start_view
 from tgplatform.bot.start_dispatch import deliver_start_view
+from tgplatform.core.config import get_settings
 from tgplatform.core.db.session import session_scope
 from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, set_user_lang, t
 from tgplatform.core.linked_accounts.root import is_root_admin
+from tgplatform.core.models.invite import TOKEN_PREFIX, ConsumeOutcome, consume_token
 from tgplatform.core.platform.setup_mode import (
     SETUP_PLACEHOLDER_TENANT_ID,
     ensure_setup_placeholder_tenant,
     needs_platform_setup,
 )
-from tgplatform.core.models.invite import TOKEN_PREFIX, ConsumeOutcome, consume_token
 from tgplatform.core.tenancy import TenantContext
 
-__all__ = ["router", "_apply_language_choice_from_user"]
+__all__ = ["_apply_language_choice_from_user", "router"]
 
 router = Router(name="language")
 
@@ -146,9 +146,7 @@ async def _handle_invite_arg(
     uname: str | None = getattr(user, "username", None)
     raw = arg.removeprefix(TOKEN_PREFIX)
     async with session_scope() as session:
-        lang = (
-            await get_user_lang(session, tenant.tenant_id, uid)
-        ) or fallback_lang
+        lang = (await get_user_lang(session, tenant.tenant_id, uid)) or fallback_lang
         result = await consume_token(
             session,
             tenant_id=tenant.tenant_id,

@@ -32,7 +32,7 @@ MONEY: Final[frozenset[str]] = frozenset(
         "pul",
         "to'lov",
         "tolov",
-        "to‘lov",  # noqa: RUF001 — atayin: o'zbekcha tipografik apostrof
+        "to‘lov",
         "karta",
         "hisob raqam",
         "summa",

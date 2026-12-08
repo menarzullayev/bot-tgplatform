@@ -5,7 +5,6 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-import sqlalchemy as sa
 from aiogram import Bot, Dispatcher
 from aiogram.types import Update
 
@@ -45,9 +44,7 @@ class BotApplication:
         self.registry = BotRegistry()
         self.bots = await bot_main._load_bots(self.registry)
         if not self.bots:
-            raise RuntimeError(
-                "Faol bot topilmadi (.env MASTER_BOT_TOKEN yoki DB TenantBot)."
-            )
+            raise RuntimeError("Faol bot topilmadi (.env MASTER_BOT_TOKEN yoki DB TenantBot).")
         self._initialized = True
         _log.info("BotApplication tayyor: %d bot", len(self.bots))
         for bot in self.bots:
@@ -103,7 +100,9 @@ class BotApplication:
             try:
                 await bot.delete_webhook(drop_pending_updates=False)
             except Exception:
-                _log.warning("deleteWebhook xato bot_id=%s", _bot_id_from_token(bot.token), exc_info=True)
+                _log.warning(
+                    "deleteWebhook xato bot_id=%s", _bot_id_from_token(bot.token), exc_info=True
+                )
 
     async def webhook_info(self) -> list[dict[str, Any]]:
         await self.initialize()
