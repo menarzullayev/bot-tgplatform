@@ -49,6 +49,12 @@ __all__ = [
 ]
 
 CommandName = Literal["add", "remove", "list", "status"]
+_COMMAND_NAMES: dict[str, CommandName] = {
+    "add": "add",
+    "remove": "remove",
+    "list": "list",
+    "status": "status",
+}
 
 #: ``.<cmd> [arg]`` — case-insensitive, faqat to'rt buyruq.
 COMMAND_RE = re.compile(r"^\.(add|remove|list|status)(?:\s+(.+))?$", re.IGNORECASE)
@@ -76,12 +82,13 @@ def parse_command(text: str) -> ParsedCommand | None:
     match = COMMAND_RE.match((text or "").strip())
     if not match:
         return None
-    command = match.group(1).lower()
+    command = _COMMAND_NAMES.get(match.group(1).lower())
+    if command is None:
+        return None
     raw_arg = match.group(2)
     if raw_arg is not None:
         raw_arg = raw_arg.strip() or None
-    # `command` regex tufayli to'rt qiymatdan biri — Literal'ga aniq.
-    return ParsedCommand(command=command, raw_arg=raw_arg)  # type: ignore[arg-type]
+    return ParsedCommand(command=command, raw_arg=raw_arg)
 
 
 def parse_target_arg(arg: str) -> TargetRef:
