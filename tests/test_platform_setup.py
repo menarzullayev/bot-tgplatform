@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.platform.setup_mode import (
+from tgplatform.modules.platform_setup.application.setup_mode import (
     SETUP_PLACEHOLDER_TENANT_ID,
     bootstrap_platform,
     needs_platform_setup,
@@ -34,7 +34,7 @@ async def test_bootstrap_creates_tenant(
         return Me()
 
     monkeypatch.setattr(
-        "tgplatform.core.platform.setup_mode.Bot.get_me",
+        "tgplatform.modules.platform_setup.application.setup_mode.Bot.get_me",
         fake_get_me,
     )
 
@@ -66,7 +66,7 @@ async def test_bootstrap_resumes_same_owner(
         return Me()
 
     monkeypatch.setattr(
-        "tgplatform.core.platform.setup_mode.Bot.get_me",
+        "tgplatform.modules.platform_setup.application.setup_mode.Bot.get_me",
         fake_get_me,
     )
 
@@ -101,7 +101,7 @@ def test_step_onboarding_html_safe_for_telegram() -> None:
 @pytest.mark.asyncio
 async def test_setup_lang_persisted_for_placeholder_tenant(session: AsyncSession) -> None:
     from tgplatform.core.i18n import get_user_lang, set_user_lang
-    from tgplatform.core.platform.setup_mode import (
+    from tgplatform.modules.platform_setup.application.setup_mode import (
         SETUP_PLACEHOLDER_TENANT_ID,
         ensure_setup_placeholder_tenant,
     )

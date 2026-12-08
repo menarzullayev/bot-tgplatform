@@ -96,7 +96,7 @@ def build_dispatcher() -> Dispatcher:
 
 
 async def _load_bots(registry: BotRegistry) -> list[Bot]:
-    from tgplatform.core.platform.setup_mode import needs_platform_setup
+    from tgplatform.modules.platform_setup.application.setup_mode import needs_platform_setup
 
     stmt = sa.select(TenantBot).where(
         TenantBot.kind == BotKind.BOT,

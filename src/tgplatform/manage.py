@@ -109,7 +109,10 @@ async def cmd_reset_db(args: argparse.Namespace) -> None:
     finally:
         await bot.session.close()
 
-    from tgplatform.core.platform.setup_mode import DEFAULT_PLATFORM_NAME, DEFAULT_PLATFORM_SLUG
+    from tgplatform.modules.platform_setup.application.setup_mode import (
+        DEFAULT_PLATFORM_NAME,
+        DEFAULT_PLATFORM_SLUG,
+    )
 
     async with session_scope() as session:
         repo = TenantRepo(session)

@@ -30,9 +30,9 @@ from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject
 
 from tgplatform.core.db.session import session_scope
-from tgplatform.core.platform.setup_mode import resolve_setup_tenant
 from tgplatform.core.tenancy import TenantContext
 from tgplatform.core.tenancy.models import TenantBot
+from tgplatform.modules.platform_setup.application.setup_mode import resolve_setup_tenant
 
 __all__ = ["TenantMiddleware"]
 
