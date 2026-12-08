@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from tgplatform.core.userbot import local_store
+from tgplatform.modules.userbot.infrastructure import local_store
 
 
 @pytest.fixture

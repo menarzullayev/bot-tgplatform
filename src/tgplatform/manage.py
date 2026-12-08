@@ -37,7 +37,7 @@ from tgplatform.core.db.session import init_engine, session_scope
 from tgplatform.core.models.content import ChannelRepo
 from tgplatform.core.tenancy import BotKind, TenantBotRepo, TenantRepo
 from tgplatform.core.tenancy.models import Tenant, TenantBot
-from tgplatform.core.userbot.local_store import (
+from tgplatform.modules.userbot.infrastructure.local_store import (
     clear_login_state,
     list_accounts,
     phone_digits,
@@ -45,7 +45,7 @@ from tgplatform.core.userbot.local_store import (
     session_path,
     write_login_state,
 )
-from tgplatform.core.userbot.local_store import (
+from tgplatform.modules.userbot.infrastructure.local_store import (
     save_session as save_local_session,
 )
 
@@ -334,7 +334,7 @@ async def cmd_userbot_send_code(args: argparse.Namespace) -> None:
         print("❌ API_ID/API_HASH .env'da yo'q.")
         return
     pyrogram: Any = importlib.import_module("pyrogram")
-    from tgplatform.core.userbot.local_store import ensure_dir
+    from tgplatform.modules.userbot.infrastructure.local_store import ensure_dir
 
     ensure_dir()
     session_name = f"login_{phone_digits(args.phone)}"
@@ -357,7 +357,7 @@ async def cmd_userbot_sign_in(args: argparse.Namespace) -> None:
     settings = get_settings()
     pyrogram: Any = importlib.import_module("pyrogram")
     errors: Any = importlib.import_module("pyrogram.errors")
-    from tgplatform.core.userbot.local_store import ensure_dir
+    from tgplatform.modules.userbot.infrastructure.local_store import ensure_dir
 
     ensure_dir()
     state = read_login_state(args.phone)
@@ -476,10 +476,10 @@ async def cmd_userbot_list_local(args: argparse.Namespace) -> None:
 
 async def cmd_sync_linked_accounts(args: argparse.Namespace) -> None:
     """data/linked_accounts/{owner}/ (+ ixtiyoriy data/userbots/) → DB."""
-    from tgplatform.core.userbot import local_store as legacy_local
     from tgplatform.modules.linked_accounts.infrastructure import local_store as la_local
     from tgplatform.modules.linked_accounts.infrastructure.models import LinkMethod
     from tgplatform.modules.linked_accounts.infrastructure.repo import UserLinkedAccountRepo
+    from tgplatform.modules.userbot.infrastructure import local_store as legacy_local
 
     owner_id = args.owner_id
     synced = 0
