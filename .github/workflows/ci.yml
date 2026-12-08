@@ -15,10 +15,10 @@ jobs:
       # Flat docs until PR4; tier-A files are checked from PR4 on.
       required-files: false
       coverage-source: "src"
-      # legacy lines without tests; restored to 80 in PR3 (decision 0008.16)
-      diff-cover-min: 0
+      diff-cover-min: 80
       # Layer contracts in [tool.importlinter] (modules/<feature>/{domain,application,infrastructure}).
       import-linter: true
       deptry: true
+      fluent-check: true
       # PostgreSQL 18, MySQL 8.4 and SQLite portability (0008.43)
       db-matrix: true

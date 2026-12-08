@@ -275,7 +275,6 @@
   "wizard.persona_ready_text": "<b>{name}</b> (<code>{slug}</code>) создана.",
   "wizard.persona_recommend_text": "{tone_line} — рекомендуется для этой сферы.",
   "wizard.persona_body": "{ready_block}{step_note}{industry_line}<p>{title}</p>{recommend_hint}{samples_html}",
-  "wizard.persona_recommend_hint": "<p><i>💡 {tone} — рекомендуется для этой сферы.</i></p>",
   "wizard.persona_recommended_btn": "{label} · рекомендуем",
   "wizard.persona.sample_question": "Вопрос: сколько стоит?",
   "wizard.persona.sample.formal": "Здравствуйте. Стоимость услуги — 150 000 сум. Если нужны подробности, напишите.",

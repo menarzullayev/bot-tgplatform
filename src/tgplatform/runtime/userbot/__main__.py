@@ -29,12 +29,21 @@ import contextlib
 import importlib
 import logging
 import os
+from collections.abc import Awaitable, Callable
 from typing import Any
 
 from tgplatform.runtime.userbot.handlers.consent import register_consent_handlers
 from tgplatform.runtime.userbot.handlers.story_monitor import StoryMonitor
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.session import init_engine
+from tgplatform.shared.observability.logs import configure_logging
+from tgplatform.shared.observability.probes import (
+    ReadyState,
+    db_ok,
+    run_checks,
+    start_probe_server,
+)
+from tgplatform.shared.observability.sentry import init_sentry
 from tgplatform.shared.telegram.session_pool import SessionPool
 from tgplatform.shared.tenancy.context import TenantContext, UserRole
 
@@ -56,6 +65,19 @@ def _env_bool(name: str, *, default: bool) -> bool:
     if raw is None or not raw.strip():
         return default
     return raw.strip().lower() not in ("0", "false", "no", "off")
+
+
+def _userbot_check(app: Any) -> Callable[[], Awaitable[bool]]:
+    """get_me through the userbot session: the only Telegram call of the readiness loop."""
+
+    async def check() -> bool:
+        try:
+            await app.get_me()
+        except Exception:  # any RPC or network error means "not ready" for this round
+            return False
+        return True
+
+    return check
 
 
 async def run() -> None:
@@ -93,6 +115,11 @@ async def run() -> None:
     )
 
     monitor_task: asyncio.Task[None] | None = None
+    state = ReadyState()
+    runner = await start_probe_server(state, settings.probe_port) if settings.probe_port else None
+    checks = asyncio.create_task(
+        run_checks(state, db_check=db_ok, telegram_check=_userbot_check(app))
+    )
     try:
         await app.start()
         logger.info("Userbot ulandi (tenant=%s, bot_id=%s).", tenant_id, bot_id)
@@ -105,6 +132,9 @@ async def run() -> None:
         idle: Any = importlib.import_module("pyrogram").idle
         await idle()
     finally:
+        checks.cancel()
+        if runner is not None:
+            await runner.cleanup()
         monitor.stop()
         if monitor_task is not None:
             monitor_task.cancel()
@@ -118,7 +148,8 @@ async def run() -> None:
 def main() -> None:
     """Sinxron kirish nuqtasi — log sozlaydi va event loop'ni boshqaradi."""
     settings = get_settings()
-    logging.basicConfig(level=settings.log_level.upper())
+    configure_logging(settings.log_level)
+    init_sentry(settings.sentry_dsn, settings.sentry_environment)
     # pyrogram INFO toshqinini bo'g'amiz — journal toza qoladi.
     logging.getLogger("pyrogram").setLevel(logging.WARNING)
     asyncio.run(run())

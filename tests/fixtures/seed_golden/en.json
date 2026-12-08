@@ -275,7 +275,6 @@
   "wizard.persona_ready_text": "<b>{name}</b> (<code>{slug}</code>) created.",
   "wizard.persona_recommend_text": "{tone_line} — recommended for this industry.",
   "wizard.persona_body": "{ready_block}{step_note}{industry_line}<p>{title}</p>{recommend_hint}{samples_html}",
-  "wizard.persona_recommend_hint": "<p><i>💡 {tone} — recommended for this industry.</i></p>",
   "wizard.persona_recommended_btn": "{label} · recommended",
   "wizard.persona.sample_question": "Question: how much does it cost?",
   "wizard.persona.sample.formal": "Hello. This service costs 150,000 UZS. Please let me know if you need more details.",

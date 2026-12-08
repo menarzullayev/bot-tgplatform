@@ -24,7 +24,7 @@ import importlib
 import re
 from dataclasses import dataclass
 from datetime import UTC, datetime
-from typing import TYPE_CHECKING, Any, Literal
+from typing import TYPE_CHECKING, Any, Literal, get_args
 
 from tgplatform.shared.db.session import session_scope
 from tgplatform.shared.models.sessions import (
@@ -49,6 +49,7 @@ __all__ = [
 ]
 
 CommandName = Literal["add", "remove", "list", "status"]
+_COMMAND_NAMES: dict[str, CommandName] = {name: name for name in get_args(CommandName)}
 
 #: ``.<cmd> [arg]`` — case-insensitive, faqat to'rt buyruq.
 COMMAND_RE = re.compile(r"^\.(add|remove|list|status)(?:\s+(.+))?$", re.IGNORECASE)
@@ -76,12 +77,11 @@ def parse_command(text: str) -> ParsedCommand | None:
     match = COMMAND_RE.match((text or "").strip())
     if not match:
         return None
-    command = match.group(1).lower()
+    command = _COMMAND_NAMES[match.group(1).lower()]  # COMMAND_RE admits only these four
     raw_arg = match.group(2)
     if raw_arg is not None:
         raw_arg = raw_arg.strip() or None
-    # `command` regex tufayli to'rt qiymatdan biri — Literal'ga aniq.
-    return ParsedCommand(command=command, raw_arg=raw_arg)  # type: ignore[arg-type]
+    return ParsedCommand(command=command, raw_arg=raw_arg)
 
 
 def parse_target_arg(arg: str) -> TargetRef:

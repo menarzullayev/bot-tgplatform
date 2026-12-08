@@ -47,6 +47,14 @@ class Settings(BaseSettings):
     # ─── Runtime ───
     env: Literal["dev", "prod"] = "dev"
     log_level: str = "INFO"
+    #: Sentry DSN (.env: SENTRY_DSN). Bo'sh bo'lsa Sentry o'chiq.
+    sentry_dsn: str = ""
+    sentry_environment: str = "dev"
+    #: Healthchecks ping kaliti va slug (.env: HC_PING_KEY, HC_SLUG). Bo'sh bo'lsa heartbeat o'chiq.
+    hc_ping_key: str = ""
+    hc_slug: str = ""
+    #: /health /ready /metrics porti — faqat 127.0.0.1 da (0008.22). 0 — o'chiq.
+    probe_port: int = 8081
     #: Diagnostika: har Telegram update'ining xom JSON'ini data/last_update.json ga yozadi.
     debug_capture: bool = False
     #: Dev: ``src/tgplatform`` o'zgarganda bot/API process avtomatik restart (prod'da e'tiborsiz).

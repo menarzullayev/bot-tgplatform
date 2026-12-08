@@ -39,8 +39,10 @@ class BaseRepository[T: Base]:
 
     # ─── scoping ───
     def _scope[*Ts](self, stmt: sa.Select[*Ts]) -> sa.Select[*Ts]:
-        if self.tenant_scoped and hasattr(self.model, "tenant_id"):
-            stmt = stmt.where(self.model.tenant_id == self.tenant_id)  # type: ignore[attr-defined]
+        # getattr: generic model type has no tenant_id; models without it are not scoped.
+        tenant_col = getattr(self.model, "tenant_id", None)
+        if self.tenant_scoped and tenant_col is not None:
+            stmt = stmt.where(tenant_col == self.tenant_id)
         return stmt
 
     def _stamp(self, values: dict[str, Any]) -> dict[str, Any]:

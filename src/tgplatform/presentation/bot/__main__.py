@@ -45,6 +45,16 @@ from tgplatform.presentation.bot.middlewares.profile import ProfileCaptureMiddle
 from tgplatform.presentation.bot.middlewares.tenant import TenantMiddleware
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.observability.heartbeat import heartbeat_loop, ping
+from tgplatform.shared.observability.logs import configure_logging
+from tgplatform.shared.observability.probes import (
+    ReadyState,
+    db_ok,
+    run_checks,
+    start_probe_server,
+    telegram_check,
+)
+from tgplatform.shared.observability.sentry import init_sentry
 from tgplatform.shared.telegram.aiogram_factory import BotRegistry, make_dispatcher
 from tgplatform.shared.tenancy import BotKind, TenantBotRepo
 from tgplatform.shared.tenancy.models import TenantBot
@@ -119,7 +129,33 @@ async def _load_bots(registry: BotRegistry) -> list[Bot]:
 async def _run_polling() -> None:
     from tgplatform.presentation.bot.application import BotApplication
 
-    await BotApplication().start_polling()
+    settings = get_settings()
+    state = ReadyState()
+    runner = await start_probe_server(state, settings.probe_port) if settings.probe_port else None
+    background = [
+        asyncio.create_task(
+            run_checks(
+                state,
+                db_check=db_ok,
+                telegram_check=telegram_check(settings.master_bot_token),
+            )
+        )
+    ]
+    hc_key, hc_slug = settings.hc_ping_key, settings.hc_slug
+    if hc_key and hc_slug:
+        background.append(asyncio.create_task(heartbeat_loop(hc_key, hc_slug)))
+        await ping(hc_key, hc_slug, "/start")
+    try:
+        await BotApplication().start_polling()
+    except Exception:
+        if hc_key and hc_slug:
+            await ping(hc_key, hc_slug, "/fail")
+        raise
+    finally:
+        for task in background:
+            task.cancel()
+        if runner is not None:
+            await runner.cleanup()
 
 
 def _run_webhook_server() -> None:
@@ -152,6 +188,8 @@ def _run_polling_sync() -> None:
 
 def main() -> None:
     settings = get_settings()
+    configure_logging(settings.log_level)
+    init_sentry(settings.sentry_dsn, settings.sentry_environment)
     if settings.is_webhook_mode:
         _run_webhook_server()
         return
