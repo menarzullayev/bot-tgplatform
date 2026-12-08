@@ -173,3 +173,8 @@ known_first_party = ["tgplatform"]
 # - onnxruntime: NSFW runtime loaded lazily (ml extra), see moderation/infrastructure/nsfw.py.
 [tool.deptry.per_rule_ignores]
 DEP002 = ["aiosqlite", "asyncpg", "asyncmy", "structlog", "pillow", "onnxruntime"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_untyped_calls = false
