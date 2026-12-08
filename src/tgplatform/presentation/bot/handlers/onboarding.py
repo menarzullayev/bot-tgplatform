@@ -9,8 +9,6 @@ from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 
-from tgplatform.core.i18n import DEFAULT_LANG, t
-from tgplatform.core.i18n.module_labels import format_module_labels_plain
 from tgplatform.presentation.bot.keyboards.menu import build_main_menu
 from tgplatform.presentation.bot.keyboards.wizard import (
     ONB_CHANGE_SETUP,
@@ -32,6 +30,8 @@ from tgplatform.presentation.bot.onboarding_rich import (
 from tgplatform.presentation.bot.routing import get_user_role, resolve_lang
 from tgplatform.presentation.bot.states.onboarding import Onboarding
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.i18n import DEFAULT_LANG, t
+from tgplatform.shared.i18n.module_labels import format_module_labels_plain
 from tgplatform.shared.models.content import ChannelRepo
 from tgplatform.shared.templates import IndustryCode, PersonaTone, get_template
 from tgplatform.shared.tenancy import TenantContext, TenantRepo

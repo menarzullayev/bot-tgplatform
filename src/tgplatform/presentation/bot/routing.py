@@ -21,13 +21,13 @@ from aiogram.fsm.state import State
 from aiogram.types import InlineKeyboardMarkup
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, t
 from tgplatform.modules.linked_accounts.infrastructure.stats import fetch_platform_stats
 from tgplatform.modules.start.domain.types import StartViewKey
 from tgplatform.presentation.bot.keyboards.intent import build_intent_kb
 from tgplatform.presentation.bot.keyboards.marketplace import build_marketplace_kb
 from tgplatform.presentation.bot.keyboards.menu import build_main_menu
 from tgplatform.presentation.bot.states.customer import CustomerChat
+from tgplatform.shared.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, t
 from tgplatform.shared.models.content import Channel
 from tgplatform.shared.models.crm import ContactRepo
 from tgplatform.shared.models.signup import SignupRequestRepo, SignupStatus

@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-from tgplatform.core.i18n import t
+from tgplatform.shared.i18n import t
 
 INTENT_OWNER = "intent:owner"
 INTENT_CUSTOMER = "intent:customer"

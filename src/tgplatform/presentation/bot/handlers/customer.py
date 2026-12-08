@@ -11,7 +11,6 @@ from aiogram import F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 
-from tgplatform.core.i18n import t
 from tgplatform.modules.ai.domain.guardrails import needs_escalation, strip_escalate
 from tgplatform.modules.ai.domain.persona import build_tenant_system_prompt
 from tgplatform.modules.ai.infrastructure.client import AIClient
@@ -19,6 +18,7 @@ from tgplatform.presentation.bot.routing import resolve_lang
 from tgplatform.presentation.bot.states.customer import CustomerChat
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.i18n import t
 from tgplatform.shared.tenancy import TenantContext, TenantRepo
 
 __all__ = ["router"]

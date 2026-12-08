@@ -9,7 +9,6 @@ from aiogram.filters import Command, CommandStart, Filter
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, InlineKeyboardMarkup, Message
 
-from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, set_user_lang, t
 from tgplatform.modules.linked_accounts.domain.root import is_root_admin
 from tgplatform.modules.platform_setup.application.setup_mode import (
     DEFAULT_PLATFORM_NAME,
@@ -44,6 +43,7 @@ from tgplatform.presentation.bot.platform_setup_rich import (
 from tgplatform.presentation.bot.routing import get_user_role, resolve_lang
 from tgplatform.presentation.bot.states.platform_setup import PlatformSetup
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.i18n import CORE_LANGS, DEFAULT_LANG, get_user_lang, set_user_lang, t
 from tgplatform.shared.templates import IndustryCode
 from tgplatform.shared.tenancy import TenantContext
 

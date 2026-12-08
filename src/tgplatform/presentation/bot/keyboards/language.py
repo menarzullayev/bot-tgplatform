@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG, LANG_INFO, available_langs, t
-from tgplatform.core.i18n.emoji_flags import (
+from tgplatform.shared.i18n import CORE_LANGS, DEFAULT_LANG, LANG_INFO, available_langs, t
+from tgplatform.shared.i18n.emoji_flags import (
     SEARCH_ICON_ALT,
     lang_flag_icon_id,
     pick_flag_pack,

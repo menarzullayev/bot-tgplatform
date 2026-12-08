@@ -23,12 +23,12 @@ from pyrogram import Client
 from pyrogram.raw.functions.messages import GetBotCallbackAnswer
 from tgplatform.bot.routing import resolve_start_view
 
-from tgplatform.core.i18n import load_catalog, seed_translations
-from tgplatform.core.i18n.models import UserLocale
 from tgplatform.modules.platform_setup.application.setup_mode import SETUP_PLACEHOLDER_TENANT_ID
 from tgplatform.modules.userbot.infrastructure.local_store import load_session_string
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.session import init_engine, session_scope
+from tgplatform.shared.i18n import load_catalog, seed_translations
+from tgplatform.shared.i18n.models import UserLocale
 from tgplatform.shared.tenancy import TenantBotRepo, TenantRepo
 from tgplatform.shared.tenancy.models import BotKind, TenantBot
 

@@ -16,7 +16,6 @@ from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.i18n import DEFAULT_LANG, get_user_lang, t
 from tgplatform.modules.signup.application.auto import (
     ApprovalOutcome,
     process_signup_request,
@@ -31,6 +30,7 @@ from tgplatform.presentation.bot.keyboards.intent import (
 from tgplatform.presentation.bot.routing import resolve_lang
 from tgplatform.presentation.bot.states.signup import Signup
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.i18n import DEFAULT_LANG, get_user_lang, t
 from tgplatform.shared.models.refs import (
     DEFAULT_REF_SOURCE,
     REF_PREFIX,

@@ -1,4 +1,4 @@
-from tgplatform.core.i18n.catalog import (
+from tgplatform.shared.i18n.catalog import (
     CORE_LANGS,
     DEFAULT_LANG,
     LANG_INFO,
@@ -7,9 +7,9 @@ from tgplatform.core.i18n.catalog import (
     load_catalog,
     t,
 )
-from tgplatform.core.i18n.locale import get_user_lang, set_user_lang
-from tgplatform.core.i18n.models import GLOBAL_TENANT_ID, Translation, UserLocale
-from tgplatform.core.i18n.seed import seed_translations
+from tgplatform.shared.i18n.locale import get_user_lang, set_user_lang
+from tgplatform.shared.i18n.models import GLOBAL_TENANT_ID, Translation, UserLocale
+from tgplatform.shared.i18n.seed import seed_translations
 
 __all__ = [
     "CORE_LANGS",

@@ -14,7 +14,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG
+from tgplatform.shared.i18n import CORE_LANGS, DEFAULT_LANG
 
 __all__ = [
     "BOT_COMMAND_KEYS",
@@ -76,7 +76,7 @@ BOT_COMMAND_KEYS: list[tuple[str, str]] = [
     ("version", "cmd.version"),
 ]
 
-_SEED_DIR = Path(__file__).resolve().parents[2] / "core" / "i18n" / "seed"
+_SEED_DIR = Path(__file__).resolve().parents[2] / "shared" / "i18n" / "seed"
 
 
 @lru_cache

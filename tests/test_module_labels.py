@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
-from tgplatform.core.i18n.module_labels import format_module_labels_html, format_module_labels_plain
+from tgplatform.shared.i18n.module_labels import (
+    format_module_labels_html,
+    format_module_labels_plain,
+)
 
 
 def test_module_labels_plain() -> None:

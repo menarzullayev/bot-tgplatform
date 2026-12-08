@@ -11,7 +11,7 @@ from dataclasses import dataclass
 import sqlalchemy as sa
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.i18n.models import GLOBAL_TENANT_ID, Translation
+from tgplatform.shared.i18n.models import GLOBAL_TENANT_ID, Translation
 
 DEFAULT_LANG = "en"
 

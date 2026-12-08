@@ -8,14 +8,14 @@ from aiogram import Bot
 from aiogram.fsm.context import FSMContext
 from aiogram.types import InlineKeyboardMarkup
 
-from tgplatform.core.i18n import t
-from tgplatform.core.i18n.industry_emojis import (
+from tgplatform.modules.ai.domain.persona import recommended_persona_tone
+from tgplatform.shared.i18n import t
+from tgplatform.shared.i18n.industry_emojis import (
     industry_emoji_alt,
     industry_icon_id,
     tg_emoji_html,
     ui_emoji_alt,
 )
-from tgplatform.modules.ai.domain.persona import recommended_persona_tone
 from tgplatform.shared.telegram.rich_message import (
     edit_rich_message,
     markup_to_api_dict,

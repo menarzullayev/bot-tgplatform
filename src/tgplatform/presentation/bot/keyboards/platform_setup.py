@@ -4,12 +4,12 @@ from __future__ import annotations
 
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-from tgplatform.core.i18n import t
-from tgplatform.core.i18n.emoji_flags import UI_ICON_CUSTOM_EMOJI
 from tgplatform.modules.platform_setup.application.setup_mode import (
     DEFAULT_PLATFORM_NAME,
     DEFAULT_PLATFORM_SLUG,
 )
+from tgplatform.shared.i18n import t
+from tgplatform.shared.i18n.emoji_flags import UI_ICON_CUSTOM_EMOJI
 
 SETUP_PREFIX = "setup:"
 SETUP_OWNER_ME = f"{SETUP_PREFIX}owner:me"

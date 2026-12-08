@@ -4,8 +4,8 @@ Alembic env.py shuni import qiladi. Yangi modul qo'shilsa, uning
 models'ini shu yerga import qiling.
 """
 
-from tgplatform.core.i18n import models as _i18n_models  # noqa: F401
 from tgplatform.modules.linked_accounts.infrastructure import models as _linked_accounts_models  # noqa: F401
+from tgplatform.shared.i18n import models as _i18n_models  # noqa: F401
 from tgplatform.shared.models import (  # noqa: F401
     analytics,
     billing,

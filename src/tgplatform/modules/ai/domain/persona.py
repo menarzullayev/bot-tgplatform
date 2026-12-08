@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from tgplatform.core.i18n import t
+from tgplatform.shared.i18n import t
 from tgplatform.shared.templates import IndustryCode, PersonaTone, get_template
 
 __all__ = [

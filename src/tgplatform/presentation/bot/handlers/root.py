@@ -7,13 +7,13 @@ from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
-from tgplatform.core.i18n import get_user_lang
 from tgplatform.modules.linked_accounts.application.audit import log_root_action
 from tgplatform.modules.linked_accounts.domain.root import is_root_admin
 from tgplatform.modules.linked_accounts.infrastructure.repo import UserLinkedAccountRepo
 from tgplatform.presentation.bot.routing import build_root_home_view
 from tgplatform.presentation.bot.start_dispatch import deliver_start_view
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.i18n import get_user_lang
 from tgplatform.shared.tenancy import TenantContext
 
 __all__ = ["router"]

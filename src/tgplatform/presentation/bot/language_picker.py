@@ -6,14 +6,14 @@ from typing import Any
 
 from aiogram.types import Message
 
-from tgplatform.core.i18n import LANG_INFO, t
-from tgplatform.core.i18n.emoji_flags import lang_flag_icon_id, pick_flag_pack
 from tgplatform.presentation.bot.keyboards.language import (
     build_language_keyboard,
     order_langs_with_detected_first,
     resolve_auto_lang,
 )
 from tgplatform.shared.config import get_settings
+from tgplatform.shared.i18n import LANG_INFO, t
+from tgplatform.shared.i18n.emoji_flags import lang_flag_icon_id, pick_flag_pack
 from tgplatform.shared.telegram.message_effects import (
     DEFAULT_PICKER_EFFECT_ID,
     DEFAULT_SELECTED_EFFECT_ID,

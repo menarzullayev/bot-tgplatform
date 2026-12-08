@@ -6,7 +6,7 @@ import logging
 
 from aiogram import Bot
 
-from tgplatform.core.i18n import CORE_LANGS, t
+from tgplatform.shared.i18n import CORE_LANGS, t
 
 _log = logging.getLogger(__name__)
 

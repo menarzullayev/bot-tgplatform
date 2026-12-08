@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from tgplatform.core.i18n.emoji_flags import (
+from tgplatform.shared.i18n.emoji_flags import (
     AB_VARIANTS,
     lang_flag_icon_id,
     load_manifest,
@@ -35,7 +35,7 @@ def test_flags_emoji_uz_id_known() -> None:
 
 
 def test_search_icon_fallback() -> None:
-    from tgplatform.core.i18n.emoji_flags import search_flag_icon_id
+    from tgplatform.shared.i18n.emoji_flags import search_flag_icon_id
 
     assert search_flag_icon_id(pack_key="FlagsEmoji") == "5188311512791393083"
     assert search_flag_icon_id(pack_key="FlagsEmoji2024") == "5188311512791393083"

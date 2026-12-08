@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from tgplatform.core.i18n import t
+from tgplatform.shared.i18n import t
 
 __all__ = ["CORE_MODULE_CODES", "format_module_labels_html", "format_module_labels_plain"]
 

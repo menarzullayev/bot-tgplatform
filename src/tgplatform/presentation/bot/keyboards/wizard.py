@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup
 
-from tgplatform.core.i18n import t
-from tgplatform.core.i18n.industry_emojis import industry_ui_icon_id
 from tgplatform.modules.ai.domain.persona import recommended_persona_tone
+from tgplatform.shared.i18n import t
+from tgplatform.shared.i18n.industry_emojis import industry_ui_icon_id
 from tgplatform.shared.templates import PERSONA_TONES, IndustryCode, PersonaTone
 
 ONB_NEXT = "onb:next"

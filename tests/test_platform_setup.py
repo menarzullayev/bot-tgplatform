@@ -92,7 +92,7 @@ def test_step_onboarding_html_safe_for_telegram() -> None:
     import json
     from pathlib import Path
 
-    for path in Path("src/tgplatform/core/i18n/seed").glob("*.json"):
+    for path in Path("src/tgplatform/shared/i18n/seed").glob("*.json"):
         data = json.loads(path.read_text(encoding="utf-8"))
         text = data.get("platform_setup.step_onboarding", "")
         assert "<p>" not in text and "</p>" not in text, path.name
@@ -100,11 +100,11 @@ def test_step_onboarding_html_safe_for_telegram() -> None:
 
 @pytest.mark.asyncio
 async def test_setup_lang_persisted_for_placeholder_tenant(session: AsyncSession) -> None:
-    from tgplatform.core.i18n import get_user_lang, set_user_lang
     from tgplatform.modules.platform_setup.application.setup_mode import (
         SETUP_PLACEHOLDER_TENANT_ID,
         ensure_setup_placeholder_tenant,
     )
+    from tgplatform.shared.i18n import get_user_lang, set_user_lang
 
     await ensure_setup_placeholder_tenant(session)
     await set_user_lang(session, SETUP_PLACEHOLDER_TENANT_ID, 1808327630, "uz")

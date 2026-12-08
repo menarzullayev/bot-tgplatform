@@ -687,8 +687,8 @@ async def cmd_approve_signup(args: argparse.Namespace) -> None:
 
 async def cmd_set_commands(args: argparse.Namespace) -> None:
     """Bot buyruqlar menyusini o'rnatadi — har core til + default fallback."""
-    from tgplatform.core.i18n import CORE_LANGS, DEFAULT_LANG
     from tgplatform.presentation.bot.commands import build_commands_for_lang
+    from tgplatform.shared.i18n import CORE_LANGS, DEFAULT_LANG
     from tgplatform.shared.raw_api.telegram import call_raw
 
     async with session_scope() as session:
@@ -721,8 +721,8 @@ async def cmd_sync_bot_profile(args: argparse.Namespace) -> None:
     """Bot tavsifi (setMyDescription) va inline placeholder yo'riqnomasi."""
     from aiogram import Bot
 
-    from tgplatform.core.i18n import t
     from tgplatform.presentation.bot.bot_profile import sync_master_bot_profile
+    from tgplatform.shared.i18n import t
 
     async with session_scope() as session:
         tenant_id = await _resolve_tenant_id(session, args.tenant)

@@ -5,18 +5,18 @@ from __future__ import annotations
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from tgplatform.core.i18n import load_catalog, seed_translations
-from tgplatform.core.i18n.industry_emojis import (
+from tgplatform.presentation.bot.keyboards.industry import (
+    POPULAR_INDUSTRIES,
+    build_industry_confirm_kb,
+    build_setup_industry_kb,
+)
+from tgplatform.shared.i18n import load_catalog, seed_translations
+from tgplatform.shared.i18n.industry_emojis import (
     emoji_icon_id,
     industry_icon_id,
     load_emoji_catalog,
     load_industry_emoji_manifest,
     load_manifest,
-)
-from tgplatform.presentation.bot.keyboards.industry import (
-    POPULAR_INDUSTRIES,
-    build_industry_confirm_kb,
-    build_setup_industry_kb,
 )
 from tgplatform.shared.templates import INDUSTRIES, IndustryCode
 
