@@ -19,7 +19,6 @@ jobs:
       # Layer contracts in [tool.importlinter] (modules/<feature>/{domain,application,infrastructure}).
       import-linter: true
       deptry: true
-      # Fluent (.ftl) is not used here: i18n is the in-repo catalog (shared/i18n).
-      fluent-check: false
+      fluent-check: true
       # PostgreSQL 18, MySQL 8.4 and SQLite portability (0008.43)
       db-matrix: true

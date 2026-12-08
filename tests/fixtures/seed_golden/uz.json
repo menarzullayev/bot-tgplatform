@@ -169,7 +169,6 @@
   "wizard.persona_ready_text": "<b>{name}</b> (<code>{slug}</code>) yaratildi.",
   "wizard.persona_recommend_text": "{tone_line} — bu soha uchun tavsiya etiladi.",
   "wizard.persona_body": "{ready_block}{step_note}{industry_line}<p>{title}</p>{recommend_hint}{samples_html}",
-  "wizard.persona_recommend_hint": "<p><i>{bulb} {tone_line} — bu soha uchun tavsiya etiladi.</i></p>",
   "wizard.persona_recommended_btn": "{label} · tavsiya",
   "wizard.persona.sample_question": "Savol: narx qancha?",
   "wizard.persona.sample.formal": "Assalomu alaykum. Ushbu xizmat narxi 150 000 so'm. Batafsil ma'lumot kerak bo'lsa, yozing.",

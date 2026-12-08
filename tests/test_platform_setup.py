@@ -89,13 +89,16 @@ async def test_bootstrap_resumes_same_owner(
 
 
 def test_step_onboarding_html_safe_for_telegram() -> None:
-    import json
-    from pathlib import Path
+    from tgplatform.shared.i18n.seed import _read_seed_files
 
-    for path in Path("src/tgplatform/shared/i18n/seed").glob("*.json"):
-        data = json.loads(path.read_text(encoding="utf-8"))
-        text = data.get("platform_setup.step_onboarding", "")
-        assert "<p>" not in text and "</p>" not in text, path.name
+    rows = [
+        (lang, text)
+        for lang, key, text in _read_seed_files()
+        if key == "platform_setup.step_onboarding"
+    ]
+    assert rows
+    for lang, text in rows:
+        assert "<p>" not in text and "</p>" not in text, lang
 
 
 @pytest.mark.asyncio
