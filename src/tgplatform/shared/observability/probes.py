@@ -3,24 +3,27 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import time
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass, field
 
 from aiogram import Bot
-from aiogram.exceptions import TelegramAPIError
 from aiohttp import web
 from prometheus_client import CollectorRegistry, Gauge, generate_latest
 from sqlalchemy import text
-from sqlalchemy.exc import SQLAlchemyError
 
 from tgplatform.shared.db.session import get_engine
 from tgplatform.shared.observability.context_aiohttp import aiohttp_log_context
+
+_log = logging.getLogger(__name__)
 
 #: Readiness needs a good Telegram call this recently (seconds).
 READY_MAX_AGE_S = 300.0
 
 REGISTRY = CollectorRegistry()
+DB_TIMEOUT_S = 2.0  # a hung query makes the process not ready, the loop goes on
+TELEGRAM_TIMEOUT_S = 10.0  # a hung getMe is abandoned
 READY_GAUGE = Gauge("tgplatform_ready", "1 when the readiness checks pass", registry=REGISTRY)
 
 
@@ -75,27 +78,28 @@ async def start_probe_server(state: ReadyState, port: int) -> web.AppRunner:
     return runner
 
 
-async def run_checks(
+async def minute_checks(
     state: ReadyState,
     *,
     db_check: Callable[[], Awaitable[bool]],
     telegram_check: Callable[[], Awaitable[bool]],
-    interval_s: float = 60.0,
-) -> None:
-    """Periodic checks written into the state; /ready only reads the stored values."""
-    while True:
-        state.db_ok = await db_check()
-        if await telegram_check():
-            state.mark_telegram_ok()
-        await asyncio.sleep(interval_s)
+) -> bool:
+    """One minute's checks, written into the state first; returns whether the process is ready."""
+    state.db_ok = await db_check()
+    if await telegram_check():
+        state.mark_telegram_ok()
+    return state.check()[0]
 
 
 async def db_ok() -> bool:
     """Cheap DB round trip used by the readiness loop (not per request)."""
     try:
-        async with get_engine().connect() as conn:
+        async with asyncio.timeout(DB_TIMEOUT_S), get_engine().connect() as conn:
             await conn.execute(text("SELECT 1"))
-    except SQLAlchemyError:
+    except (
+        Exception
+    ) as error:  # asyncpg raises OSError, asyncmy SQLAlchemy's errors: all "not ready"
+        _log.warning("database check failed: %s", type(error).__name__)
         return False
     return True
 
@@ -108,8 +112,9 @@ def telegram_check(token: str) -> Callable[[], Awaitable[bool]]:
             return False
         bot = Bot(token)
         try:
-            await bot.get_me()
-        except TelegramAPIError:
+            await asyncio.wait_for(bot.get_me(), timeout=TELEGRAM_TIMEOUT_S)
+        except Exception as error:  # any failure of the Bot API call means "not ready" this round
+            _log.warning("telegram check failed: %s", type(error).__name__)
             return False
         finally:
             await bot.session.close()

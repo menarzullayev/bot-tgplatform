@@ -59,6 +59,8 @@ MySQL 8.4, SQLite) testlarni yuritadi (0008.43).
 - `/health` (liveness), `/ready` (DB + oxirgi muvaffaqiyatli Telegram chaqiruvi < 5 daqiqa),
   `/metrics` (Prometheus) — faqat `127.0.0.1:PROBE_PORT`.
 - Healthchecks heartbeat: `HC_PING_KEY` + `HC_SLUG` bo'lsa, `?create=1` bilan.
+  Har jarayon o'z check'i: bot — `<HC_SLUG>`, API — `<HC_SLUG>-api`, userbot — `<HC_SLUG>-userbot`.
+  Kalit bo'lmasa tekshiruv ishlaydi, lekin ping yuborilmaydi.
 
 ## Sifat
 - `tenant_id` izolyatsiya: scoped repo (cross-tenant so'rov imkonsiz) + test.

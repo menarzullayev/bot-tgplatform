@@ -8,6 +8,7 @@ hech qanday DB/tarmoq chaqiruvini ishga tushirmaydi.
 from __future__ import annotations
 
 import asyncio
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -33,11 +34,12 @@ from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.bootstrap import ensure_schema
 from tgplatform.shared.db.session import init_engine
 from tgplatform.shared.observability.context_asgi import RequestLogContext
+from tgplatform.shared.observability.heartbeat import heartbeat_loop, ping
 from tgplatform.shared.observability.logging import configure_logging
 from tgplatform.shared.observability.probes import (
     ReadyState,
     db_ok,
-    run_checks,
+    minute_checks,
     start_probe_server,
     telegram_check,
 )
@@ -50,20 +52,34 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     async with _app_lifespan(app):
         settings = get_settings()
         state = ReadyState()
-        runner = (
-            await start_probe_server(state, settings.probe_port) if settings.probe_port else None
-        )
-        checks = asyncio.create_task(
-            run_checks(
-                state,
-                db_check=db_ok,
-                telegram_check=telegram_check(settings.master_bot_token),
+        runner = None
+        if settings.probe_port:
+            try:
+                runner = await start_probe_server(state, settings.probe_port)
+            except OSError as error:
+                # A busy probe port is an error to log; the API goes on without the probes.
+                logging.getLogger(__name__).error(
+                    "probe server not started: port %s busy (%s)",
+                    settings.probe_port,
+                    type(error).__name__,
+                )
+        # The API's own heartbeat check, from the same checks as /ready (no key: no pings).
+        api_slug = f"{settings.hc_slug}-api" if settings.hc_slug else ""
+        api_key = settings.hc_ping_key or None
+        api_telegram = telegram_check(settings.master_bot_token)
+        if api_key and api_slug:
+            await ping(api_key, api_slug, "/start")
+        beat = asyncio.create_task(
+            heartbeat_loop(
+                api_key,
+                api_slug,
+                on_tick=lambda: minute_checks(state, db_check=db_ok, telegram_check=api_telegram),
             )
         )
         try:
             yield
         finally:
-            checks.cancel()
+            beat.cancel()
             if runner is not None:
                 await runner.cleanup()
 

@@ -42,27 +42,6 @@ def _recorder() -> tuple[list[tuple[Any, ...]], Callable[..., Awaitable[bool]]]:
     return calls, ping
 
 
-async def test_run_checks_writes_state_and_stops_on_cancel() -> None:
-    state = probes.ReadyState()
-
-    async def db() -> bool:
-        return True
-
-    async def tg() -> bool:
-        return True
-
-    task = asyncio.create_task(
-        probes.run_checks(state, db_check=db, telegram_check=tg, interval_s=0)
-    )
-    for _ in range(50):
-        if state.db_ok and state.last_telegram_ok is not None:
-            break
-        await asyncio.sleep(0)
-    task.cancel()
-    assert state.db_ok is True
-    assert state.last_telegram_ok is not None
-
-
 async def test_db_ok_and_telegram_check_without_token() -> None:
     init_engine("sqlite+aiosqlite:///:memory:")
     assert await probes.db_ok() is True
@@ -83,7 +62,7 @@ async def test_bot_polling_pings_start_and_fail(
     calls, ping = _recorder()
     monkeypatch.setattr(bot_main, "ping", ping)
     monkeypatch.setattr(bot_main, "heartbeat_loop", _forever)
-    monkeypatch.setattr(bot_main, "run_checks", _forever)
+    monkeypatch.setattr(bot_main, "minute_checks", _forever)
 
     class Boom:
         async def start_polling(self) -> None:
@@ -105,7 +84,7 @@ async def test_bot_polling_without_heartbeat_has_no_pings(
     settings_env(probe_port="0", hc_ping_key="", hc_slug="")
     calls, ping = _recorder()
     monkeypatch.setattr(bot_main, "ping", ping)
-    monkeypatch.setattr(bot_main, "run_checks", _forever)
+    monkeypatch.setattr(bot_main, "minute_checks", _forever)
 
     class Done:
         async def start_polling(self) -> None:
@@ -174,7 +153,7 @@ async def test_api_lifespan_starts_probes_and_stops_them(
         events.append("app-down")
 
     monkeypatch.setattr(api_main, "_app_lifespan", inner)
-    monkeypatch.setattr(api_main, "run_checks", _forever)
+    monkeypatch.setattr(api_main, "minute_checks", _forever)
     async with api_main.lifespan(FastAPI()):
         events.append("serving")
     assert events == ["app-up", "serving", "app-down"]

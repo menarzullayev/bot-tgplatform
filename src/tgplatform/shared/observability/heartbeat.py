@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Awaitable, Callable
 
 import aiohttp
 import structlog
@@ -31,8 +32,24 @@ async def ping(key: str, slug: str, suffix: str = "", *, base: str = HC_BASE) ->
         return False
 
 
-async def heartbeat_loop(key: str, slug: str, interval_s: float = 60.0) -> None:
-    """Pings every interval until cancelled; the check period is set in Healthchecks (2 min)."""
+async def heartbeat_loop(
+    key: str | None,
+    slug: str,
+    *,
+    on_tick: Callable[[], Awaitable[bool]],
+    interval_s: float = 60.0,
+) -> None:
+    """One loop per process: each minute the checks (`on_tick`), then `ok` while ready or `/fail`.
+
+    The checks run inside the loop, before the ping reads them, so the first ping is never
+    decided by a check that has not run yet. No key: the checks still run; nothing is sent.
+    """
     while True:
-        await ping(key, slug)
+        try:
+            ready = await on_tick()
+        except Exception as error:  # a broken check means not ready; the loop goes on
+            _log.warning("heartbeat_check_failed", error_type=type(error).__name__)
+            ready = False
+        if key:
+            await ping(key, slug, "" if ready else "/fail")
         await asyncio.sleep(interval_s)
