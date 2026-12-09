@@ -83,7 +83,7 @@ async def test_bot_polling_pings_start_and_fail(
     calls, ping = _recorder()
     monkeypatch.setattr(bot_main, "ping", ping)
     monkeypatch.setattr(bot_main, "heartbeat_loop", _forever)
-    monkeypatch.setattr(bot_main, "run_checks", _forever)
+    monkeypatch.setattr(bot_main, "minute_checks", _forever)
 
     class Boom:
         async def start_polling(self) -> None:
@@ -105,7 +105,7 @@ async def test_bot_polling_without_heartbeat_has_no_pings(
     settings_env(probe_port="0", hc_ping_key="", hc_slug="")
     calls, ping = _recorder()
     monkeypatch.setattr(bot_main, "ping", ping)
-    monkeypatch.setattr(bot_main, "run_checks", _forever)
+    monkeypatch.setattr(bot_main, "minute_checks", _forever)
 
     class Done:
         async def start_polling(self) -> None:
@@ -174,7 +174,7 @@ async def test_api_lifespan_starts_probes_and_stops_them(
         events.append("app-down")
 
     monkeypatch.setattr(api_main, "_app_lifespan", inner)
-    monkeypatch.setattr(api_main, "run_checks", _forever)
+    monkeypatch.setattr(api_main, "minute_checks", _forever)
     async with api_main.lifespan(FastAPI()):
         events.append("serving")
     assert events == ["app-up", "serving", "app-down"]

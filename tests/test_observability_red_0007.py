@@ -176,8 +176,12 @@ async def test_heartbeat_reports_fail_when_not_ready_and_ok_when_ready(
 
     monkeypatch.setattr(heartbeat, "ping", fake_ping)
     answers = iter([True, False, True])
+
+    async def on_tick() -> bool:
+        return next(answers)
+
     task = asyncio.create_task(
-        heartbeat.heartbeat_loop("KEY", "bot", lambda: next(answers), interval_s=0.001)
+        heartbeat.heartbeat_loop("KEY", "bot", on_tick=on_tick, interval_s=0.001)
     )
     await asyncio.sleep(0.05)
     task.cancel()
@@ -199,7 +203,9 @@ async def test_keyless_heartbeat_still_checks_readiness_and_sends_nothing(
         return True
 
     monkeypatch.setattr(heartbeat, "ping", fake_ping)
-    task = asyncio.create_task(heartbeat.heartbeat_loop(None, "bot", is_ready, interval_s=0.001))
+    task = asyncio.create_task(
+        heartbeat.heartbeat_loop(None, "bot", on_tick=is_ready, interval_s=0.001)
+    )
     await asyncio.sleep(0.05)
     task.cancel()
     assert len(checks) >= 2
@@ -239,9 +245,10 @@ async def test_a_hung_telegram_check_times_out(monkeypatch: pytest.MonkeyPatch) 
 async def test_first_ping_after_start_is_not_fail_when_the_checks_pass(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """The bot's wiring on master: the checks task and the heartbeat start at the same moment.
+    """The first tick runs the checks before it pings, so the first ping is never /fail.
 
-    The first tick reads the state before any check has finished, so the first ping says /fail.
+    On master the checks task and the heartbeat started together: the first tick read the state
+    before any check had finished, and said /fail (red on 7c3b3b4).
     """
     sent: list[str] = []
 
@@ -250,19 +257,17 @@ async def test_first_ping_after_start_is_not_fail_when_the_checks_pass(
         return True
 
     async def ok() -> bool:
-        await asyncio.sleep(0.01)  # a real round trip: the first tick runs before it finishes
+        await asyncio.sleep(0.01)  # a real round trip
         return True
 
     monkeypatch.setattr(heartbeat, "ping", fake_ping)
     state = probes.ReadyState()
-    checks = asyncio.create_task(
-        probes.run_checks(state, db_check=ok, telegram_check=ok, interval_s=60)
-    )
-    beat = asyncio.create_task(
-        heartbeat.heartbeat_loop("KEY", "bot", lambda: state.check()[0], interval_s=60)
-    )
+
+    async def tick() -> bool:
+        return await probes.minute_checks(state, db_check=ok, telegram_check=ok)
+
+    beat = asyncio.create_task(heartbeat.heartbeat_loop("KEY", "bot", on_tick=tick, interval_s=60))
     await asyncio.sleep(0.05)
-    checks.cancel()
     beat.cancel()
     assert sent, "no ping was sent"
     assert sent[0] == "", f"the first ping was {sent[0]!r}"

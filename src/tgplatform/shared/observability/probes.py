@@ -77,6 +77,19 @@ async def start_probe_server(state: ReadyState, port: int) -> web.AppRunner:
     return runner
 
 
+async def minute_checks(
+    state: ReadyState,
+    *,
+    db_check: Callable[[], Awaitable[bool]],
+    telegram_check: Callable[[], Awaitable[bool]],
+) -> bool:
+    """One minute's checks, written into the state first; returns whether the process is ready."""
+    state.db_ok = await db_check()
+    if await telegram_check():
+        state.mark_telegram_ok()
+    return state.check()[0]
+
+
 async def run_checks(
     state: ReadyState,
     *,

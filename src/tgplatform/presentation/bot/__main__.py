@@ -51,7 +51,7 @@ from tgplatform.shared.observability.logging import configure_logging
 from tgplatform.shared.observability.probes import (
     ReadyState,
     db_ok,
-    run_checks,
+    minute_checks,
     start_probe_server,
     telegram_check,
 )
@@ -143,23 +143,31 @@ async def _run_polling() -> None:
 
     settings = get_settings()
     state = ReadyState()
-    runner = await start_probe_server(state, settings.probe_port) if settings.probe_port else None
+    runner = None
+    if settings.probe_port:
+        try:
+            runner = await start_probe_server(state, settings.probe_port)
+        except OSError as error:
+            # A busy probe port is an error to log; the bot goes on without the probes.
+            logging.getLogger(__name__).error(
+                "probe server not started: port %s busy (%s)",
+                settings.probe_port,
+                type(error).__name__,
+            )
+    hc_key, hc_slug = settings.hc_ping_key or None, settings.hc_slug
+    tg_check = telegram_check(settings.master_bot_token)
+    if hc_key and hc_slug:
+        await ping(hc_key, hc_slug, "/start")
+    # One loop: the checks, then the ping; it runs with or without a key (0008.11c).
     background = [
         asyncio.create_task(
-            run_checks(
-                state,
-                db_check=db_ok,
-                telegram_check=telegram_check(settings.master_bot_token),
+            heartbeat_loop(
+                hc_key,
+                hc_slug,
+                on_tick=lambda: minute_checks(state, db_check=db_ok, telegram_check=tg_check),
             )
         )
     ]
-    hc_key, hc_slug = settings.hc_ping_key or None, settings.hc_slug
-    # The loop always runs; it follows the same readiness as /ready, and the key only decides pings.
-    background.append(
-        asyncio.create_task(heartbeat_loop(hc_key, hc_slug, lambda: state.check()[0]))
-    )
-    if hc_key and hc_slug:
-        await ping(hc_key, hc_slug, "/start")
     try:
         await BotApplication().start_polling()
     except Exception:
