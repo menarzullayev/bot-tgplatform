@@ -247,8 +247,8 @@ async def test_first_ping_after_start_is_not_fail_when_the_checks_pass(
 ) -> None:
     """The first tick runs the checks before it pings, so the first ping is never /fail.
 
-    On master the checks task and the heartbeat started together: the first tick read the state
-    before any check had finished, and said /fail (red on 7c3b3b4).
+    On 7c3b3b4 the checks task and the heartbeat started together: the first tick read the state
+    before any check had finished, and said /fail.
     """
     sent: list[str] = []
 
