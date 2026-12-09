@@ -44,21 +44,32 @@ def _fresh_translations() -> Iterator[None]:
     reset_catalog()
 
 
+#: Databases whose schema exists in this run (0008.111 B variant: created once, cleared per test).
+_SCHEMA_READY: set[str] = set()
+
+
 @pytest_asyncio.fixture
 async def session() -> AsyncIterator[AsyncSession]:
+    """Schema once per database per run; every test starts from empty tables (DELETE in reverse dependency order).
+
+    In-memory SQLite is a separate database per connection, so it keeps the schema build per test.
+    """
     url = os.environ.get("DATABASE_URL") or DEFAULT_TEST_DATABASE_URL
     engine = init_engine(url)
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.drop_all)
-        await conn.run_sync(Base.metadata.create_all)
-    sm = get_sessionmaker()
-    try:
-        async with sm() as s:
-            yield s
-    finally:
+    persistent = ":memory:" not in url
+    if persistent and url in _SCHEMA_READY:
+        async with engine.begin() as conn:
+            for table in reversed(Base.metadata.sorted_tables):
+                await conn.execute(table.delete())
+    else:
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.drop_all)
-        await engine.dispose()
+            await conn.run_sync(Base.metadata.create_all)
+        if persistent:
+            _SCHEMA_READY.add(url)
+    sm = get_sessionmaker()
+    async with sm() as s:
+        yield s
 
 
 hypothesis_settings.register_profile(
