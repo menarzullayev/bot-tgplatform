@@ -15,6 +15,7 @@ from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
 from tgplatform.shared.db.session import get_engine
+from tgplatform.shared.observability.context_aiohttp import aiohttp_log_context
 
 #: Readiness needs a good Telegram call this recently (seconds).
 READY_MAX_AGE_S = 300.0
@@ -58,7 +59,7 @@ def make_app(state: ReadyState) -> web.Application:
     async def metrics(_request: web.Request) -> web.Response:
         return web.Response(body=generate_latest(REGISTRY), content_type="text/plain")
 
-    app = web.Application()
+    app = web.Application(middlewares=[aiohttp_log_context])
     app.router.add_get("/health", health)
     app.router.add_get("/ready", ready)
     app.router.add_get("/metrics", metrics)

@@ -11,7 +11,7 @@ from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
 
 from tgplatform.shared.observability import heartbeat, probes, sentry
-from tgplatform.shared.observability.logs import configure_logging
+from tgplatform.shared.observability.logging import configure_logging
 
 FAKE_TOKEN = "123456789:" + "A" * 35
 

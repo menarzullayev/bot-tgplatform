@@ -111,6 +111,9 @@ asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["src"]
 
+[tool.tg-standard]
+logging = "tgplatform.shared.observability.logging:configure_logging"
+
 [tool.importlinter]
 root_packages = ["tgplatform"]
 

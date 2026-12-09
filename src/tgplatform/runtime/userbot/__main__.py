@@ -36,7 +36,7 @@ from tgplatform.runtime.userbot.handlers.consent import register_consent_handler
 from tgplatform.runtime.userbot.handlers.story_monitor import StoryMonitor
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.session import init_engine
-from tgplatform.shared.observability.logs import configure_logging
+from tgplatform.shared.observability.logging import configure_logging
 from tgplatform.shared.observability.probes import (
     ReadyState,
     db_ok,
@@ -148,7 +148,7 @@ async def run() -> None:
 def main() -> None:
     """Sinxron kirish nuqtasi — log sozlaydi va event loop'ni boshqaradi."""
     settings = get_settings()
-    configure_logging(settings.log_level)
+    configure_logging(settings.log_level, log_format=settings.log_format)
     init_sentry(settings.sentry_dsn, settings.sentry_environment)
     # pyrogram INFO toshqinini bo'g'amiz — journal toza qoladi.
     logging.getLogger("pyrogram").setLevel(logging.WARNING)
