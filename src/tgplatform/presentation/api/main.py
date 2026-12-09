@@ -33,6 +33,7 @@ from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.bootstrap import ensure_schema
 from tgplatform.shared.db.session import init_engine
 from tgplatform.shared.observability.context_asgi import RequestLogContext
+from tgplatform.shared.observability.heartbeat import heartbeat_loop, ping
 from tgplatform.shared.observability.logging import configure_logging
 from tgplatform.shared.observability.probes import (
     ReadyState,
@@ -60,9 +61,16 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
                 telegram_check=telegram_check(settings.master_bot_token),
             )
         )
+        # The API's own heartbeat check, from the same readiness as /ready (no key: no pings).
+        api_slug = f"{settings.hc_slug}-api" if settings.hc_slug else ""
+        api_key = settings.hc_ping_key or None
+        if api_key and api_slug:
+            await ping(api_key, api_slug, "/start")
+        beat = asyncio.create_task(heartbeat_loop(api_key, api_slug, lambda: state.check()[0]))
         try:
             yield
         finally:
+            beat.cancel()
             checks.cancel()
             if runner is not None:
                 await runner.cleanup()

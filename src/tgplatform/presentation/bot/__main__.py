@@ -153,9 +153,12 @@ async def _run_polling() -> None:
             )
         )
     ]
-    hc_key, hc_slug = settings.hc_ping_key, settings.hc_slug
+    hc_key, hc_slug = settings.hc_ping_key or None, settings.hc_slug
+    # The loop always runs; it follows the same readiness as /ready, and the key only decides pings.
+    background.append(
+        asyncio.create_task(heartbeat_loop(hc_key, hc_slug, lambda: state.check()[0]))
+    )
     if hc_key and hc_slug:
-        background.append(asyncio.create_task(heartbeat_loop(hc_key, hc_slug)))
         await ping(hc_key, hc_slug, "/start")
     try:
         await BotApplication().start_polling()

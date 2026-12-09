@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Callable
 
 import aiohttp
 import structlog
@@ -31,8 +32,15 @@ async def ping(key: str, slug: str, suffix: str = "", *, base: str = HC_BASE) ->
         return False
 
 
-async def heartbeat_loop(key: str, slug: str, interval_s: float = 60.0) -> None:
-    """Pings every interval until cancelled; the check period is set in Healthchecks (2 min)."""
+async def heartbeat_loop(
+    key: str | None,
+    slug: str,
+    is_ready: Callable[[], bool],
+    interval_s: float = 60.0,
+) -> None:
+    """Once per interval: `ok` while ready, `/fail` when not. No key: checks, sends nothing."""
     while True:
-        await ping(key, slug)
+        ready = is_ready()
+        if key:
+            await ping(key, slug, "" if ready else "/fail")
         await asyncio.sleep(interval_s)

@@ -21,6 +21,8 @@ from tgplatform.shared.observability.context_aiohttp import aiohttp_log_context
 READY_MAX_AGE_S = 300.0
 
 REGISTRY = CollectorRegistry()
+DB_TIMEOUT_S = 2.0  # a hung query makes the process not ready, the loop goes on
+TELEGRAM_TIMEOUT_S = 10.0  # a hung getMe is abandoned
 READY_GAUGE = Gauge("tgplatform_ready", "1 when the readiness checks pass", registry=REGISTRY)
 
 
@@ -93,9 +95,9 @@ async def run_checks(
 async def db_ok() -> bool:
     """Cheap DB round trip used by the readiness loop (not per request)."""
     try:
-        async with get_engine().connect() as conn:
+        async with asyncio.timeout(DB_TIMEOUT_S), get_engine().connect() as conn:
             await conn.execute(text("SELECT 1"))
-    except SQLAlchemyError:
+    except SQLAlchemyError, TimeoutError:
         return False
     return True
 
@@ -108,8 +110,8 @@ def telegram_check(token: str) -> Callable[[], Awaitable[bool]]:
             return False
         bot = Bot(token)
         try:
-            await bot.get_me()
-        except TelegramAPIError:
+            await asyncio.wait_for(bot.get_me(), timeout=TELEGRAM_TIMEOUT_S)
+        except TelegramAPIError, TimeoutError:
             return False
         finally:
             await bot.session.close()

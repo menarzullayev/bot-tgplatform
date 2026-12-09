@@ -72,7 +72,9 @@ def test_sentry_logged_error_sends_one_clean_event(sentry_capture: _Capture) -> 
     except ValueError:
         stdlib_log.exception("handler_failed")
     sentry_sdk.flush(timeout=5)
-    events = [item for env in sentry_capture.envelopes for item in env.items if item.type == "event"]
+    events = [
+        item for env in sentry_capture.envelopes for item in env.items if item.type == "event"
+    ]
     assert len(events) == 1, f"expected exactly one event, got {len(events)}"
     data = b"".join(env.serialize() for env in sentry_capture.envelopes).decode("utf-8", "replace")
     assert "ValueError" in data
@@ -231,4 +233,3 @@ async def test_a_hung_telegram_check_times_out(monkeypatch: pytest.MonkeyPatch) 
 
     monkeypatch.setattr(probes, "Bot", HungBot)
     assert await asyncio.wait_for(probes.telegram_check("123456:TOKEN")(), timeout=5) is False
-
