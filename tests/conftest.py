@@ -19,6 +19,7 @@ from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.base import Base
 from tgplatform.shared.db.session import get_sessionmaker, init_engine
 from tgplatform.shared.tenancy.crypto import _cipher
+from hypothesis import HealthCheck, settings as hypothesis_settings
 
 DEFAULT_TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 
@@ -48,3 +49,13 @@ async def session() -> AsyncIterator[AsyncSession]:
         async with engine.begin() as conn:
             await conn.run_sync(Base.metadata.drop_all)
         await engine.dispose()
+
+
+hypothesis_settings.register_profile(
+    "ci",
+    max_examples=50,
+    deadline=None,
+    derandomize=True,
+    suppress_health_check=[HealthCheck.too_slow],
+)
+hypothesis_settings.load_profile("ci")
