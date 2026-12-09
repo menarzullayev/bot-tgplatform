@@ -8,16 +8,29 @@ start and drops it at the end, so legs and tests never share state.
 from __future__ import annotations
 
 import os
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Iterator
 
+import pytest
 import pytest_asyncio
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import tgplatform.shared.db.registry  # noqa: F401  (Base.metadata'ni to'ldiradi)
+from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.base import Base
 from tgplatform.shared.db.session import get_sessionmaker, init_engine
+from tgplatform.shared.tenancy.crypto import _cipher
 
 DEFAULT_TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
+
+
+@pytest.fixture(autouse=True)
+def _isolated_settings() -> Iterator[None]:
+    """Settings built under one test's ENV must not reach the next test (cached settings and cipher)."""
+    get_settings.cache_clear()
+    _cipher.cache_clear()
+    yield
+    get_settings.cache_clear()
+    _cipher.cache_clear()
 
 
 @pytest_asyncio.fixture

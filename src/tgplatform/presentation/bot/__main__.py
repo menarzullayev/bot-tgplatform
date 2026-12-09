@@ -45,8 +45,9 @@ from tgplatform.presentation.bot.middlewares.profile import ProfileCaptureMiddle
 from tgplatform.presentation.bot.middlewares.tenant import TenantMiddleware
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.session import session_scope
+from tgplatform.shared.observability.context_aiogram import HandlerLogContext, UpdateLogContext
 from tgplatform.shared.observability.heartbeat import heartbeat_loop, ping
-from tgplatform.shared.observability.logs import configure_logging
+from tgplatform.shared.observability.logging import configure_logging
 from tgplatform.shared.observability.probes import (
     ReadyState,
     db_ok,
@@ -69,6 +70,17 @@ def build_dispatcher() -> Dispatcher:
     from tgplatform.shared.config import get_settings
 
     dp = make_dispatcher()
+    dp.update.outer_middleware(UpdateLogContext())
+    for observer in (
+        dp.message,
+        dp.callback_query,
+        dp.business_message,
+        dp.business_connection,
+        dp.inline_query,
+        dp.chosen_inline_result,
+        dp.pre_checkout_query,
+    ):
+        observer.middleware(HandlerLogContext())
     if get_settings().debug_capture:
         from tgplatform.presentation.bot.middlewares.raw_capture import RawCaptureMiddleware
 
@@ -188,7 +200,7 @@ def _run_polling_sync() -> None:
 
 def main() -> None:
     settings = get_settings()
-    configure_logging(settings.log_level)
+    configure_logging(settings.log_level, log_format=settings.log_format)
     init_sentry(settings.sentry_dsn, settings.sentry_environment)
     if settings.is_webhook_mode:
         _run_webhook_server()

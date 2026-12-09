@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   ci:
-    uses: menarzullayev/.github/.github/workflows/ci-python.yml@v1.8
+    uses: menarzullayev/.github/.github/workflows/ci-python.yml@v1.9
     with:
       required-files: true
       coverage-source: "src"
@@ -18,6 +18,7 @@ jobs:
       # Layer contracts in [tool.importlinter] (modules/<feature>/{domain,application,infrastructure}).
       import-linter: true
       deptry: true
+      logging-smoke-required: true
       fluent-check: true
       # PostgreSQL 18, MySQL 8.4 and SQLite portability (0008.43)
       db-matrix: true

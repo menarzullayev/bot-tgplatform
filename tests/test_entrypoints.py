@@ -126,7 +126,7 @@ def test_bot_main_configures_logging_and_sentry(
 
     settings_env(log_level="WARNING", sentry_dsn="", sentry_environment="test")
     seen: dict[str, Any] = {}
-    monkeypatch.setattr(bot_main, "configure_logging", lambda level: seen.update(level=level))
+    monkeypatch.setattr(bot_main, "configure_logging", lambda level, **_: seen.update(level=level))
     monkeypatch.setattr(
         bot_main, "init_sentry", lambda dsn, env: seen.update(sentry=(dsn, env)) or False
     )
@@ -145,7 +145,9 @@ def test_userbot_main_configures_logging_and_sentry(
 
     settings_env(log_level="INFO")
     seen: dict[str, Any] = {}
-    monkeypatch.setattr(userbot_main, "configure_logging", lambda level: seen.update(level=level))
+    monkeypatch.setattr(
+        userbot_main, "configure_logging", lambda level, **_: seen.update(level=level)
+    )
     monkeypatch.setattr(userbot_main, "init_sentry", lambda dsn, env: seen.update(sentry=dsn))
 
     def fake_run(coro: Any) -> None:
@@ -185,7 +187,7 @@ def test_api_factory_configures_logging(
 
     settings_env(log_level="DEBUG", sentry_dsn="")
     seen: dict[str, Any] = {}
-    monkeypatch.setattr(api_main, "configure_logging", lambda level: seen.update(level=level))
+    monkeypatch.setattr(api_main, "configure_logging", lambda level, **_: seen.update(level=level))
     monkeypatch.setattr(api_main, "init_sentry", lambda dsn, env: seen.update(dsn=dsn) or False)
     app = api_main.create_app()
     assert isinstance(app, FastAPI)

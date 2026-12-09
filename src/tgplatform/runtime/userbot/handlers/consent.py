@@ -31,6 +31,7 @@ from tgplatform.shared.models.sessions import (
     MonitorStatus,
     MonitorTargetRepo,
 )
+from tgplatform.shared.observability.context_kurigram import log_context
 from tgplatform.shared.tenancy.context import TenantContext
 from tgplatform.shared.tenancy.models import AuditLog
 
@@ -315,6 +316,7 @@ def register_consent_handlers(app: Any, ctx: TenantContext) -> ConsentCommandHan
 
     handler = ConsentCommandHandler(ctx)
 
+    @log_context
     async def _handle(client: Any, message: Any) -> None:
         await handler.on_saved_message(client, message)
 

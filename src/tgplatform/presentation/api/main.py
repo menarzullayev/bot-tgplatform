@@ -32,7 +32,8 @@ from tgplatform.presentation.api.routers import (
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.bootstrap import ensure_schema
 from tgplatform.shared.db.session import init_engine
-from tgplatform.shared.observability.logs import configure_logging
+from tgplatform.shared.observability.context_asgi import RequestLogContext
+from tgplatform.shared.observability.logging import configure_logging
 from tgplatform.shared.observability.probes import (
     ReadyState,
     db_ok,
@@ -95,9 +96,10 @@ async def _app_lifespan(app: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     """API ilovasini quradi va sozlangan FastAPI obyektini qaytaradi."""
     settings = get_settings()
-    configure_logging(settings.log_level)
+    configure_logging(settings.log_level, log_format=settings.log_format)
     init_sentry(settings.sentry_dsn, settings.sentry_environment)
     app = FastAPI(title="tgplatform API", version="0.1.0", lifespan=lifespan)
+    app.add_middleware(RequestLogContext)
 
     # `allow_credentials=True` + `allow_origins=["*"]` kombinatsiyasi XAVFLI:
     # Starlette har qanday originni reflect qiladi (ACAO: <attacker-origin> + ACAC: true).

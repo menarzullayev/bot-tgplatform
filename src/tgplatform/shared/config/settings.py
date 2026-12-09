@@ -47,6 +47,8 @@ class Settings(BaseSettings):
     # ─── Runtime ───
     env: Literal["dev", "prod"] = "dev"
     log_level: str = "INFO"
+    #: "json" everywhere; "console" only for local runs (0008.78). Validated in configure_logging.
+    log_format: str = "json"
     #: Sentry DSN (.env: SENTRY_DSN). Bo'sh bo'lsa Sentry o'chiq.
     sentry_dsn: str = ""
     sentry_environment: str = "dev"

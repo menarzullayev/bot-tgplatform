@@ -11,7 +11,7 @@ from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
 
 from tgplatform.shared.observability import heartbeat, probes, sentry
-from tgplatform.shared.observability.logs import configure_logging
+from tgplatform.shared.observability.logging import configure_logging
 
 FAKE_TOKEN = "123456789:" + "A" * 35
 
@@ -19,7 +19,7 @@ FAKE_TOKEN = "123456789:" + "A" * 35
 def test_logs_are_json_and_include_stdlib_records(capsys: pytest.CaptureFixture[str]) -> None:
     configure_logging("INFO")
     logging.getLogger("tgplatform.test").info("hello_event")
-    lines = [ln for ln in capsys.readouterr().err.splitlines() if ln.strip()]
+    lines = [ln for ln in capsys.readouterr().out.splitlines() if ln.strip()]
     record = json.loads(lines[-1])
     assert record["event"] == "hello_event"
     assert record["level"] == "info"
