@@ -8,6 +8,7 @@ import contextlib
 import logging
 import uuid
 from collections.abc import Iterator
+from datetime import UTC, datetime
 from types import SimpleNamespace
 from typing import Any, cast
 
@@ -99,7 +100,7 @@ async def test_aiogram_error_keeps_the_context() -> None:
     dp.errors.register(on_error)
     message = Message(
         message_id=1,
-        date=0,  # type: ignore[arg-type]
+        date=datetime.fromtimestamp(0, tz=UTC),
         chat=Chat(id=-1, type="private"),
         from_user=User(id=1001, is_bot=False, first_name="A"),
         text="t",
