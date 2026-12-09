@@ -198,7 +198,7 @@ async def test_keyless_heartbeat_still_checks_readiness_and_sends_nothing(
         sent.append(suffix)
         return True
 
-    def is_ready() -> bool:
+    async def is_ready() -> bool:
         checks.append(1)
         return True
 
