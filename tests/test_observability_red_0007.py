@@ -234,3 +234,35 @@ async def test_a_hung_telegram_check_times_out(monkeypatch: pytest.MonkeyPatch) 
 
     monkeypatch.setattr(probes, "Bot", HungBot)
     assert await asyncio.wait_for(probes.telegram_check("123456:TOKEN")(), timeout=5) is False
+
+
+async def test_first_ping_after_start_is_not_fail_when_the_checks_pass(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The bot's wiring on master: the checks task and the heartbeat start at the same moment.
+
+    The first tick reads the state before any check has finished, so the first ping says /fail.
+    """
+    sent: list[str] = []
+
+    async def fake_ping(key: str, slug: str, suffix: str = "", **_: object) -> bool:
+        sent.append(suffix)
+        return True
+
+    async def ok() -> bool:
+        await asyncio.sleep(0.01)  # a real round trip: the first tick runs before it finishes
+        return True
+
+    monkeypatch.setattr(heartbeat, "ping", fake_ping)
+    state = probes.ReadyState()
+    checks = asyncio.create_task(
+        probes.run_checks(state, db_check=ok, telegram_check=ok, interval_s=60)
+    )
+    beat = asyncio.create_task(
+        heartbeat.heartbeat_loop("KEY", "bot", lambda: state.check()[0], interval_s=60)
+    )
+    await asyncio.sleep(0.05)
+    checks.cancel()
+    beat.cancel()
+    assert sent, "no ping was sent"
+    assert sent[0] == "", f"the first ping was {sent[0]!r}"
