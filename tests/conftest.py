@@ -12,6 +12,8 @@ from collections.abc import AsyncIterator, Iterator
 
 import pytest
 import pytest_asyncio
+from hypothesis import HealthCheck
+from hypothesis import settings as hypothesis_settings
 from sqlalchemy.ext.asyncio import AsyncSession
 
 import tgplatform.shared.db.registry  # noqa: F401  (Base.metadata'ni to'ldiradi)
@@ -19,7 +21,6 @@ from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.base import Base
 from tgplatform.shared.db.session import get_sessionmaker, init_engine
 from tgplatform.shared.tenancy.crypto import _cipher
-from hypothesis import HealthCheck, settings as hypothesis_settings
 
 DEFAULT_TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
 
