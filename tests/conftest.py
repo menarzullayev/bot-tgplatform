@@ -20,6 +20,7 @@ import tgplatform.shared.db.registry  # noqa: F401  (Base.metadata'ni to'ldiradi
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.base import Base
 from tgplatform.shared.db.session import get_sessionmaker, init_engine
+from tgplatform.shared.i18n.catalog import reset_catalog
 from tgplatform.shared.tenancy.crypto import _cipher
 
 DEFAULT_TEST_DATABASE_URL = "sqlite+aiosqlite:///:memory:"
@@ -33,6 +34,14 @@ def _isolated_settings() -> Iterator[None]:
     yield
     get_settings.cache_clear()
     _cipher.cache_clear()
+
+
+@pytest.fixture(autouse=True)
+def _fresh_translations() -> Iterator[None]:
+    """Translations loaded by one test must not reach the next one."""
+    reset_catalog()
+    yield
+    reset_catalog()
 
 
 @pytest_asyncio.fixture

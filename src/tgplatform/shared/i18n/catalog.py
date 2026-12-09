@@ -90,5 +90,11 @@ def t(key: str, lang: str, *, tenant_id: int = GLOBAL_TENANT_ID, **params: objec
     return _catalog.t(key, lang, tenant_id=tenant_id, **params)
 
 
+def reset_catalog() -> None:
+    """Empties the process-wide catalog (test isolation: no translations leak between tests)."""
+    global _catalog
+    _catalog = Catalog()
+
+
 def available_langs() -> list[str]:
     return _catalog.available_langs()
