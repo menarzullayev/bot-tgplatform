@@ -36,11 +36,13 @@ from tgplatform.runtime.userbot.handlers.consent import register_consent_handler
 from tgplatform.runtime.userbot.handlers.story_monitor import StoryMonitor
 from tgplatform.shared.config import get_settings
 from tgplatform.shared.db.session import init_engine
+from tgplatform.shared.observability.heartbeat import heartbeat_loop, ping
 from tgplatform.shared.observability.logging import configure_logging
 from tgplatform.shared.observability.probes import (
+    TELEGRAM_TIMEOUT_S,
     ReadyState,
     db_ok,
-    run_checks,
+    minute_checks,
     start_probe_server,
 )
 from tgplatform.shared.observability.sentry import init_sentry
@@ -72,12 +74,49 @@ def _userbot_check(app: Any) -> Callable[[], Awaitable[bool]]:
 
     async def check() -> bool:
         try:
-            await app.get_me()
-        except Exception:  # any RPC or network error means "not ready" for this round
+            async with asyncio.timeout(TELEGRAM_TIMEOUT_S):
+                await app.get_me()
+        except Exception:  # any RPC, network or timeout error means "not ready" for this round
             return False
         return True
 
     return check
+
+
+async def start_userbot_probes(state: ReadyState, port: int) -> Any:
+    """Probes on 127.0.0.1. A busy port is logged as an error; the userbot goes on without them."""
+    try:
+        return await start_probe_server(state, port)
+    except OSError as error:
+        logger.error("probe server not started: port %s busy (%s)", port, type(error).__name__)
+        return None
+
+
+async def start_userbot_heartbeat(
+    app: Any,
+    state: ReadyState,
+    *,
+    key: str | None,
+    slug: str,
+    db_check: Callable[[], Awaitable[bool]],
+    interval_s: float = 60.0,
+) -> asyncio.Task[None]:
+    """Called after app.start(): the start ping, then the one loop (checks, then the ping).
+
+    Before app.start() the Telegram call fails, so the first signal would be /fail. Without a key
+    the loop still runs and sends nothing.
+    """
+    if key and slug:
+        await ping(key, slug, "/start")
+    telegram = _userbot_check(app)
+    return asyncio.create_task(
+        heartbeat_loop(
+            key,
+            slug,
+            on_tick=lambda: minute_checks(state, db_check=db_check, telegram_check=telegram),
+            interval_s=interval_s,
+        )
+    )
 
 
 async def run() -> None:
@@ -115,14 +154,20 @@ async def run() -> None:
     )
 
     monitor_task: asyncio.Task[None] | None = None
+    beat: asyncio.Task[None] | None = None
     state = ReadyState()
-    runner = await start_probe_server(state, settings.probe_port) if settings.probe_port else None
-    checks = asyncio.create_task(
-        run_checks(state, db_check=db_ok, telegram_check=_userbot_check(app))
-    )
+    runner = await start_userbot_probes(state, settings.probe_port) if settings.probe_port else None
     try:
         await app.start()
         logger.info("Userbot ulandi (tenant=%s, bot_id=%s).", tenant_id, bot_id)
+        hc_slug = f"{settings.hc_slug}-userbot" if settings.hc_slug else ""
+        beat = await start_userbot_heartbeat(
+            app,
+            state,
+            key=settings.hc_ping_key or None,
+            slug=hc_slug,
+            db_check=db_ok,
+        )
 
         # Monitorni AVTOMATIK ishga tushiramiz — buyruqqa bog'liq emas (restart-safe).
         monitor_task = asyncio.create_task(monitor.run_loop(app))
@@ -132,7 +177,8 @@ async def run() -> None:
         idle: Any = importlib.import_module("pyrogram").idle
         await idle()
     finally:
-        checks.cancel()
+        if beat is not None:
+            beat.cancel()
         if runner is not None:
             await runner.cleanup()
         monitor.stop()

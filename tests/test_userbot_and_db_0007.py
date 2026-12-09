@@ -41,7 +41,7 @@ async def test_ready_is_503_after_a_good_minute_and_then_a_refused_database(
     refuse = {"on": False}
 
     class _Connect:
-        async def __aenter__(self) -> "_Connect":
+        async def __aenter__(self) -> _Connect:
             if refuse["on"]:
                 raise ConnectionRefusedError(111, "refused")
             return self
@@ -88,6 +88,7 @@ async def test_userbot_first_signal_after_start_is_a_normal_ping(
             return None
 
     monkeypatch.setattr(heartbeat, "ping", fake_ping)
+    monkeypatch.setattr(userbot_main, "ping", fake_ping)
     task = await userbot_main.start_userbot_heartbeat(
         _App(), probes.ReadyState(), key="KEY", slug="bot-userbot", db_check=db, interval_s=60
     )

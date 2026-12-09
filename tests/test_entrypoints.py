@@ -42,27 +42,6 @@ def _recorder() -> tuple[list[tuple[Any, ...]], Callable[..., Awaitable[bool]]]:
     return calls, ping
 
 
-async def test_run_checks_writes_state_and_stops_on_cancel() -> None:
-    state = probes.ReadyState()
-
-    async def db() -> bool:
-        return True
-
-    async def tg() -> bool:
-        return True
-
-    task = asyncio.create_task(
-        probes.run_checks(state, db_check=db, telegram_check=tg, interval_s=0)
-    )
-    for _ in range(50):
-        if state.db_ok and state.last_telegram_ok is not None:
-            break
-        await asyncio.sleep(0)
-    task.cancel()
-    assert state.db_ok is True
-    assert state.last_telegram_ok is not None
-
-
 async def test_db_ok_and_telegram_check_without_token() -> None:
     init_engine("sqlite+aiosqlite:///:memory:")
     assert await probes.db_ok() is True
