@@ -68,8 +68,11 @@ async def session() -> AsyncIterator[AsyncSession]:
         if persistent:
             _SCHEMA_READY.add(url)
     sm = get_sessionmaker()
-    async with sm() as s:
-        yield s
+    try:
+        async with sm() as s:
+            yield s
+    finally:
+        await engine.dispose()
 
 
 hypothesis_settings.register_profile(
