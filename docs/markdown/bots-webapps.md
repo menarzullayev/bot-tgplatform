@@ -20,7 +20,15 @@ To see a **Mini App** in action, try our sample @DurgerKingBot.
 
 ### __Recent changes
 
+#### __June 11, 2026
+
+**Bot API 10.1**
+
+* Added the field _chat_join_request_query_id_ to the class WebAppInitData.
+
 #### __April 3, 2026
+
+**Bot API 9.6**
 
 * Added the method _requestChat_ to the class WebApp.
 
@@ -424,6 +432,18 @@ Starting from Bot API 7.6, by default, Mini Apps of this type open to full-scree
 
 * The use cases are effectively **unlimited**.
 
+#### __Launching Mini Apps on chat join requests
+
+>
+
+**TL;DR:** Mini Apps can be launched when the bot is set up as a guard bot of a chat and a user sends join request to the chat. This offers a way to handle join requests using a Mini App.
+
+When a user joins a chat in which the bot was set up as a guard bot, the bot receives an Update “chat_join_request” with the field _query_id_. The bot may call the method sendChatJoinRequestWebApp to show the Mini App to the user before deciding the outcome of the request.
+
+In addition to the user's theme settings, the bot will receive basic user information (`ID`, `name`, `username`, `language_code`, `photo`), the chat info (`ID`, `type`, `title`, `username`, `photo`) and a unique identifier for the join request query **chat_join_request_query_id**, which allows to process the query.
+
+The bot can call the Bot API method answerChatJoinRequestQuery to complete processing of the join request.
+
 #### __Launching Mini Apps from the Attachment Menu
 
 >
@@ -453,7 +473,7 @@ You can read more about adding bots to the attachment menu here.
 To connect your Mini App to the Telegram client, place the script telegram-web-app.js in the `<head>` tag before any other scripts, using this code:
 
 ```
-`<script src="https://telegram.org/js/telegram-web-app.js?62"></script>`
+`<script src="https://telegram.org/js/telegram-web-app.js?65"></script>`
 ```
 
 Once the script is connected, a `window.Telegram.WebApp` object will become available with the following fields:
@@ -489,7 +509,7 @@ themeParams
 ThemeParams
 An object containing the current theme settings used in the Telegram app.
 
-isActive NEW
+isActive
 Boolean
 Bot API 8.0+ _True_, if the Mini App is currently active. _False_, if the Mini App is minimized.
 
@@ -533,19 +553,19 @@ isVerticalSwipesEnabled
 Boolean
 _True_, if vertical swipes to close or minimize the Mini App are enabled. _False_, if vertical swipes to close or minimize the Mini App are disabled. In any case, the user will still be able to minimize and close the Mini App by swiping the Mini App's header.
 
-isFullscreen NEW
+isFullscreen
 Boolean
 _True_, if the Mini App is currently being displayed in fullscreen mode.
 
-isOrientationLocked NEW
+isOrientationLocked
 Boolean
 _True_, if the Mini App’s orientation is currently locked. _False_, if orientation changes freely based on the device’s rotation.
 
-safeAreaInset NEW
+safeAreaInset
 SafeAreaInset
 An object representing the device's safe area insets, accounting for system UI elements like notches or navigation bars.
 
-contentSafeAreaInset NEW
+contentSafeAreaInset
 ContentSafeAreaInset
 An object representing the safe area for displaying content within the app, free from overlapping Telegram UI elements.
 
@@ -577,29 +597,33 @@ BiometricManager
 BiometricManager
 An object for controlling biometrics on the device.
 
-Accelerometer NEW
+Accelerometer
 Accelerometer
 An object for accessing accelerometer data on the device.
 
-DeviceOrientation NEW
+DeviceOrientation
 DeviceOrientation
 An object for accessing device orientation data on the device.
 
-Gyroscope NEW
+Gyroscope
 Gyroscope
 An object for accessing gyroscope data on the device.
 
-LocationManager NEW
+LocationManager
 LocationManager
 An object for controlling location on the device.
 
-DeviceStorage NEW
+DeviceStorage
 DeviceStorage
 An object for storing and retrieving data from the device's local storage.
 
-SecureStorage NEW
+SecureStorage
 SecureStorage
 An object for storing and retrieving data from the device's secure storage.
+
+Serverless NEW
+Serverless
+An object for calling the endpoints of the bot's Serverless project.
 
 isVersionAtLeast(version)
 Function
@@ -635,27 +659,27 @@ disableVerticalSwipes()
 Function
 Bot API 7.7+ A method that disables vertical swipes to close or minimize the Mini App. This method is useful if your Mini App uses swipe gestures that may conflict with the gestures for minimizing and closing the app.
 
-requestFullscreen() NEW
+requestFullscreen()
 Function
 Bot API 8.0+ A method that requests opening the Mini App in fullscreen mode. Although the header is transparent in fullscreen mode, it is recommended that the Mini App sets the header color using the _setHeaderColor_ method. This color helps determine a contrasting color for the status bar and other UI controls.
 
-exitFullscreen() NEW
+exitFullscreen()
 Function
 Bot API 8.0+ A method that requests exiting fullscreen mode.
 
-lockOrientation() NEW
+lockOrientation()
 Function
 Bot API 8.0+ A method that locks the Mini App’s orientation to its current mode (either portrait or landscape). Once locked, the orientation remains fixed, regardless of device rotation. This is useful if a stable orientation is needed during specific interactions.
 
-unlockOrientation() NEW
+unlockOrientation()
 Function
 Bot API 8.0+ A method that unlocks the Mini App’s orientation, allowing it to follow the device's rotation freely. Use this to restore automatic orientation adjustments based on the device orientation.
 
-addToHomeScreen() NEW
+addToHomeScreen()
 Function
 Bot API 8.0+ A method that prompts the user to add the Mini App to the home screen. After successfully adding the icon, the `homeScreenAdded` event will be triggered if supported by the device. Note that if the device cannot determine the installation status, the event may not be received even if the icon has been added.
 
-checkHomeScreenStatus([callback]) NEW
+checkHomeScreenStatus([callback])
 Function
 Bot API 8.0+ A method that checks if adding to the home screen is supported and if the Mini App has already been added. If an optional _callback_ parameter is provided, the _callback_ function will be called with a single argument _status_, which is a string indicating the home screen status. Possible values for _status_ are:
 - **unsupported** – the feature is not supported, and it is not possible to add the icon to the home screen,
@@ -702,7 +726,7 @@ shareToStory(media_url[, params])
 Function
 Bot API 7.8+ A method that opens the native story editor with the media specified in the _media_url_ parameter as an HTTPS URL. An optional _params_ argument of the type StoryShareParams describes additional sharing settings.
 
-shareMessage(msg_id[, callback]) NEW
+shareMessage(msg_id[, callback])
 Function
 Bot API 8.0+ A method that opens a dialog allowing the user to share a message provided by the bot. If an optional _callback_ parameter is provided, the _callback_ function will be called with a boolean as the first argument, indicating whether the message was successfully sent. The message id passed to this method must belong to a PreparedInlineMessage previously obtained via the Bot API method savePreparedInlineMessage.
 
@@ -712,15 +736,15 @@ Bot API 8.0+ A method that opens a dialog allowing the user to set the specified
 
 _Note: this method opens a native dialog and cannot be used to set the emoji status without manual user interaction. For fully programmatic changes, you should instead use the Bot API method setUserEmojiStatus after obtaining authorization to do so via the Mini App method requestEmojiStatusAccess._
 
-requestEmojiStatusAccess([callback]) NEW
+requestEmojiStatusAccess([callback])
 Function
 Bot API 8.0+ A method that shows a native popup requesting permission for the bot to manage user's emoji status. If an optional _callback_ parameter was passed, the _callback_ function will be called when the popup is closed and the first argument will be a boolean indicating whether the user granted this access.
 
-downloadFile(params[, callback]) NEW
+downloadFile(params[, callback])
 Function
 Bot API 8.0+ A method that displays a native popup prompting the user to download a file specified by the _params_ argument of type DownloadFileParams. If an optional _callback_ parameter is provided, the _callback_ function will be called when the popup is closed, with the first argument as a boolean indicating whether the user accepted the download request.
 
-hideKeyboard() NEW
+hideKeyboard()
 Function
 Bot API 9.1+ A method that hides the on-screen keyboard, if it is currently visible. Does nothing if the keyboard is not active.
 
@@ -758,7 +782,7 @@ requestContact([callback])
 Function
 Bot API 6.9+ A method that shows a native popup prompting the user for their phone number. If an optional _callback_ parameter was passed, the _callback_ function will be called when the popup is closed and the first argument will be a boolean indicating whether the user shared its phone number.
 
-requestChat(req_id[, callback]) NEW
+requestChat(req_id[, callback])
 Function
 Bot API 9.6+ A method that opens a dialog allowing the user to select an existing chat or create a new one. If an optional _callback_ parameter is provided, the _callback_ function will be called with a boolean as the first argument, indicating whether the message was successfully sent. The request id passed to this method must belong to a PreparedKeyboardButton previously obtained via the Bot API method savePreparedKeyboardButton.
 
@@ -1638,6 +1662,50 @@ Bot API 9.0+ A method that clears all keys previously stored by the bot in the d
 
 All these methods return the SecureStorage object, so they can be chained.
 
+#### __Serverless
+
+This object lets a Mini App hosted on Telegram Serverless call the bot's endpoints – the server-side functions of the Mini App. Each call is sent together with the Mini App's _initData_, which the platform validates before running the endpoint, so the endpoint always knows which user is calling it.
+
+Field
+Type
+Description
+
+call(name[, input][, callback])
+Function
+A method that calls the endpoint with the specified name. The optional _input_ parameter is a JSON-serializable object that is passed to the endpoint as its first argument. If an optional _callback_ parameter was passed, the _callback_ function will be called. In case of an error, the first argument will contain the error. In case of success, the first argument will be _null_ and the value returned by the endpoint will be passed as the second argument.
+
+The error passed to the _callback_ function is an _Error_ object with the following additional fields:
+
+Field
+Type
+Description
+
+message
+String
+A human-readable description of the error.
+
+type
+String
+_Optional_. The type of the error returned by the platform. “ENDPOINT_ERROR” if the endpoint refused the call by throwing an _EndpointError_. Other values indicate errors reported by the platform, such as “UNAUTHORIZED” if _initData_ is missing or invalid.
+
+status
+Integer
+The HTTP status code of the response, or _0_ if the request could not be completed.
+
+parameters
+Object
+_Optional_. Additional data passed by the endpoint along with its _EndpointError_.
+
+```
+`Telegram.WebApp.Serverless.call('getProfile', {lang: 'en'}, function(error, profile) {
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+  console.log(profile);
+});`
+```
+
 #### __WebAppInitData
 
 This object contains data that is transferred to the Mini App when it is opened. It is empty if the Mini App was launched from a keyboard button or from inline mode.
@@ -1650,6 +1718,10 @@ query_id
 String
 _Optional._ A unique identifier for the Mini App session, required for sending messages via the answerWebAppQuery method.
 
+chat_join_request_query_id
+String
+_Optional._ A unique identifier for the chat join request query, required for processing the query via the method answerChatJoinRequestQuery.
+
 user
 WebAppUser
 _Optional._ An object containing data about the current user.
@@ -1660,7 +1732,7 @@ _Optional._ An object containing data about the chat partner of the current user
 
 chat
 WebAppChat
-_Optional._ An object containing data about the chat where the bot was launched via the attachment menu. Returned for supergroups, channels and group chats – only for Mini Apps launched via the attachment menu.
+_Optional._ An object containing data about the chat where the bot was launched via the attachment menu or the chat to which the join request query was sent. Returned for supergroups, channels and group chats – only for Mini Apps launched via the attachment menu and chat join requests.
 
 chat_type
 String
@@ -1688,7 +1760,7 @@ hash
 String
 A hash of all passed parameters, which the bot server can use to check their validity.
 
-signature NEW
+signature
 String
 A signature of all passed parameters (except _hash_), which the third party can use to check their validity.
 
@@ -1774,7 +1846,10 @@ To validate data received via the Mini App, one should send the data from the _T
 
 You can verify the integrity of the data received by comparing the received _hash_ parameter with the hexadecimal representation of the HMAC-SHA-256 signature of the **data-check-string** with the secret key, which is the HMAC-SHA-256 signature of the bot's token with the constant string `WebAppData` used as a key.
 
-**Data-check-string** is a chain of all received fields, sorted alphabetically, in the format `key=<value>` with a line feed character ('\n', 0x0A) used as separator – e.g., `'auth_date=<auth_date>\nquery_id=<query_id>\nuser=<user>'`.
+**Data-check-string** is a chain of all received fields, sorted alphabetically, in the format `key=<value>` with a line feed character ('
+', 0x0A) used as separator – e.g., `'auth_date=<auth_date>
+query_id=<query_id>
+user=<user>'`.
 
 The full check might look like:
 
@@ -1792,18 +1867,23 @@ Once validated, the data may be used on your server. Complex data types are repr
 
 #### __Validating data for Third-Party Use
 
-NEW If you need to share the data with a third party, they can validate the data without requiring access to your bot's token. Simply provide them with the data from the _Telegram.WebApp.initData_ field and your _bot_id_.
+If you need to share the data with a third party, they can validate the data without requiring access to your bot's token. Simply provide them with the data from the _Telegram.WebApp.initData_ field and your _bot_id_.
 
 The integrity of the data can be verified by validating the received _signature_ parameter, which is the base64url-encoded representation of the Ed25519 signature of the **data-check-string**. The verification is performed using the public key provided by Telegram.
 
 **Data-check-string** is constructed as follows:
 1. Prepend the _bot_id_, followed by `:` and the constant string `WebAppData`.
-2. Add a line feed character (`'\n'`, 0x0A).
+2. Add a line feed character (`'
+'`, 0x0A).
 3. Append all received fields (except _hash_ and _signature_), sorted alphabetically, in the format `key=<value>`.
-4. Separate each key-value pair with a line feed character (`'\n'`, 0x0A).
+4. Separate each key-value pair with a line feed character (`'
+'`, 0x0A).
 
 **Example:**
-`'12345678:WebAppData\nauth_date=<auth_date>\nquery_id=<query_id>\nuser=<user>'`
+`'12345678:WebAppData
+auth_date=<auth_date>
+query_id=<query_id>
+user=<user>'`
 
 The verification process might look like this:
 
@@ -1833,11 +1913,11 @@ The Mini App can receive events from the Telegram app, onto which a handler can 
 eventType
 Description
 
-`activated` NEW
+`activated`
 Bot API 8.0+ Occurs when the Mini App becomes active (e.g., opened from minimized state or selected among tabs).
 _eventHandler_ receives no parameters.
 
-`deactivated` NEW
+`deactivated`
 Bot API 8.0+ Occurs when the Mini App becomes inactive (e.g., minimized or moved to an inactive tab).
 _eventHandler_ receives no parameters.
 
@@ -1849,11 +1929,11 @@ _eventHandler_ receives no parameters, new theme settings and color scheme can b
 Occurs when the visible section of the Mini App is changed.
 _eventHandler_ receives an object with the single field _isStateStable_. If _isStateStable_ is true, the resizing of the Mini App is finished. If it is false, the resizing is ongoing (the user is expanding or collapsing the Mini App or an animated object is playing). The current value of the visible section’s height is available in _this.viewportHeight_.
 
-`safeAreaChanged` NEW
+`safeAreaChanged`
 Bot API 8.0+ Occurs when the device's safe area insets change (e.g., due to orientation change or screen adjustments).
 _eventHandler_ receives no parameters. The current inset values can be accessed via _this.safeAreaInset_.
 
-`contentSafeAreaChanged` NEW
+`contentSafeAreaChanged`
 Bot API 8.0+ Occurs when the safe area for content changes (e.g., due to orientation change or screen adjustments).
 _eventHandler_ receives no parameters. The current inset values can be accessed via _this.contentSafeAreaInset_.
 
@@ -1921,21 +2001,21 @@ _eventHandler_ receives an object with the field _isAuthenticated_ containing a 
 Bot API 7.2+ Occurs whenever the biometric token was updated.
 _eventHandler_ receives an object with the single field _isUpdated_, containing a boolean indicating whether the token was updated.
 
-`fullscreenChanged` NEW
+`fullscreenChanged`
 Bot API 8.0+ Occurs whenever the Mini App enters or exits fullscreen mode.
 _eventHandler_ receives no parameters. The current fullscreen state can be checked via _this.isFullscreen_.
 
-`fullscreenFailed` NEW
+`fullscreenFailed`
 Bot API 8.0+ Occurs if a request to enter fullscreen mode fails.
 _eventHandler_ receives an object with the single field _error_, describing the reason for the failure. Possible values for _error_ are:
 **UNSUPPORTED** – Fullscreen mode is not supported on this device or platform.
 **ALREADY_FULLSCREEN** – The Mini App is already in fullscreen mode.
 
-`homeScreenAdded` NEW
+`homeScreenAdded`
 Bot API 8.0+ Occurs when the Mini App is successfully added to the home screen.
 _eventHandler_ receives no parameters.
 
-`homeScreenChecked` NEW
+`homeScreenChecked`
 Bot API 8.0+ Occurs after checking the home screen status.
 _eventHandler_ receives an object with the field _status_, which is a string indicating the current home screen status. Possible values for _status_ are:
 - **unsupported** – the feature is not supported, and it is not possible to add the icon to the home screen,
@@ -1943,70 +2023,70 @@ _eventHandler_ receives an object with the field _status_, which is a string ind
 - **added** – the icon has already been added to the home screen,
 - **missed** – the icon has not been added to the home screen.
 
-`accelerometerStarted` NEW
+`accelerometerStarted`
 Bot API 8.0+ Occurs when accelerometer tracking has started successfully.
 _eventHandler_ receives no parameters.
 
-`accelerometerStopped` NEW
+`accelerometerStopped`
 Bot API 8.0+ Occurs when accelerometer tracking has stopped.
 _eventHandler_ receives no parameters.
 
-`accelerometerChanged` NEW
+`accelerometerChanged`
 Bot API 8.0+ Occurs with the specified frequency after calling the `start` method, sending the current accelerometer data.
 _eventHandler_ receives no parameters, the current acceleration values can be received via _this.x_, _this.y_ and _this.z_ respectively.
 
-`accelerometerFailed` NEW
+`accelerometerFailed`
 Bot API 8.0+ Occurs if a request to start accelerometer tracking fails.
 _eventHandler_ receives an object with the single field _error_, describing the reason for the failure. Possible values for _error_ are:
 **UNSUPPORTED** – Accelerometer tracking is not supported on this device or platform.
 
-`deviceOrientationStarted` NEW
+`deviceOrientationStarted`
 Bot API 8.0+ Occurs when device orientation tracking has started successfully.
 _eventHandler_ receives no parameters.
 
-`deviceOrientationStopped` NEW
+`deviceOrientationStopped`
 Bot API 8.0+ Occurs when device orientation tracking has stopped.
 _eventHandler_ receives no parameters.
 
-`deviceOrientationChanged` NEW
+`deviceOrientationChanged`
 Bot API 8.0+ Occurs with the specified frequency after calling the `start` method, sending the current orientation data.
 _eventHandler_ receives no parameters, the current device orientation values can be received via _this.alpha_, _this.beta_ and _this.gamma_ respectively.
 
-`deviceOrientationFailed` NEW
+`deviceOrientationFailed`
 Bot API 8.0+ Occurs if a request to start device orientation tracking fails.
 _eventHandler_ receives an object with the single field _error_, describing the reason for the failure. Possible values for _error_ are:
 **UNSUPPORTED** – Device orientation tracking is not supported on this device or platform.
 
-`gyroscopeStarted` NEW
+`gyroscopeStarted`
 Bot API 8.0+ Occurs when gyroscope tracking has started successfully.
 _eventHandler_ receives no parameters.
 
-`gyroscopeStopped` NEW
+`gyroscopeStopped`
 Bot API 8.0+ Occurs when gyroscope tracking has stopped.
 _eventHandler_ receives no parameters.
 
-`gyroscopeChanged` NEW
+`gyroscopeChanged`
 Bot API 8.0+ Occurs with the specified frequency after calling the `start` method, sending the current gyroscope data.
 _eventHandler_ receives no parameters, the current rotation rates can be received via _this.x_, _this.y_ and _this.z_ respectively.
 
-`gyroscopeFailed` NEW
+`gyroscopeFailed`
 Bot API 8.0+ Occurs if a request to start gyroscope tracking fails.
 _eventHandler_ receives an object with the single field _error_, describing the reason for the failure. Possible values for _error_ are:
 **UNSUPPORTED** – Gyroscope tracking is not supported on this device or platform.
 
-`locationManagerUpdated` NEW
+`locationManagerUpdated`
 Bot API 8.0+ Occurs whenever LocationManager object is changed.
 _eventHandler_ receives no parameters.
 
-`locationRequested` NEW
+`locationRequested`
 Bot API 8.0+ Occurs when location data is requested.
 _eventHandler_ receives an object with the single field _locationData_ of type LocationData, containing the current location information.
 
-`shareMessageSent` NEW
+`shareMessageSent`
 Bot API 8.0+ Occurs when the message is successfully shared by the user.
 _eventHandler_ receives no parameters.
 
-`shareMessageFailed` NEW
+`shareMessageFailed`
 Bot API 8.0+ Occurs if sharing the message fails.
 _eventHandler_ receives an object with the single field _error_, describing the reason for the failure. Possible values for _error_ are:
 **UNSUPPORTED** – The feature is not supported by the client.
@@ -2015,11 +2095,11 @@ _eventHandler_ receives an object with the single field _error_, describing the 
 **USER_DECLINED** – The user closed the dialog without sharing the message.
 **UNKNOWN_ERROR** – An unknown error occurred.
 
-`emojiStatusSet` NEW
+`emojiStatusSet`
 Bot API 8.0+ Occurs when the emoji status is successfully set.
 _eventHandler_ receives no parameters.
 
-`emojiStatusFailed` NEW
+`emojiStatusFailed`
 Bot API 8.0+ Occurs if setting the emoji status fails.
 _eventHandler_ receives an object with the single field _error_, describing the reason for the failure. Possible values for _error_ are:
 **UNSUPPORTED** – The feature is not supported by the client.
@@ -2029,13 +2109,13 @@ _eventHandler_ receives an object with the single field _error_, describing the 
 **SERVER_ERROR** – A server error occurred when attempting to set the status.
 **UNKNOWN_ERROR** – An unknown error occurred.
 
-`emojiStatusAccessRequested` NEW
+`emojiStatusAccessRequested`
 Bot API 8.0+ Occurs when the write permission was requested.
 _eventHandler_ receives an object with the single field _status_ containing one of the statuses:
 - **allowed** – user granted emoji status permission to the bot,
 - **cancelled** – user declined this request.
 
-`fileDownloadRequested` NEW
+`fileDownloadRequested`
 Bot API 8.0+ Occurs when the user responds to the file download request.
 _eventHandler_ receives an object with the single field _status_ containing one of the statuses:
 - **downloading** – the file download has started,

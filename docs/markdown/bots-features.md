@@ -18,11 +18,15 @@ This page describes individual **bot elements** and **features** in detail. See 
 
 * **Inputs**
 
-* Text
-
 * Commands
 
-* Buttons
+* Keyboards
+
+* Inline Keyboards
+
+* Menu Button
+
+* Global Commands
 
 * Chat and User Selection
 
@@ -34,17 +38,37 @@ This page describes individual **bot elements** and **features** in detail. See 
 
 * Attachment Menu
 
+* Ephemeral Messages
+
+* Streaming Replies
+
+* Topics in Private Chats
+
+* **AI Agents**
+
+* **Media and Messaging**
+
+* Polls and Quizzes
+
+* Checklists
+
+* Live Photos
+
 * **Integration**
 
 * Mini Apps
 
-* Secretary Bots
+* Business Bots
 
 * Managed Bots
 
 * Bot-to-Bot Communication
 
 * Guest Bots
+
+* Communities
+
+* Channel Direct Messages
 
 * Payments
 
@@ -56,7 +80,11 @@ This page describes individual **bot elements** and **features** in detail. See 
 
 * **Monetization**
 
-* **Advanced Formatting**
+* **Messages and Formatting**
+
+* Rich Messages
+
+* Regular Messages
 
 * **Language Support**
 
@@ -84,7 +112,7 @@ Users can send **messages of all types** to bots, including text, files, locatio
 
 * Buttons that are shown next to messages from the bot.
 
-For even more flexibility, Web Apps support 100% custom interfaces with JavaScript.
+For even more flexibility, Mini Apps support custom interfaces with JavaScript that launch directly inside Telegram.
 
 >
 
@@ -132,7 +160,7 @@ Bots with privacy mode enabled will only receive commands in groups under specia
 
 Bots are able to interpret free text input from users, but offering **specific suggestions** is often more intuitive – this is where **custom keyboards** can be extremely useful.
 
-Whenever your bot sends a message, it can **display a special keyboard** with predefined reply options (see ReplyKeyboardMarkup). Telegram apps that receive the message will display your keyboard to the user. Using any of the buttons will immediately send the respective text. This way you can drastically **simplify** and **streamline** user interaction with your bot.
+Whenever your bot sends a message, it can **display a special keyboard** with predefined reply options (see ReplyKeyboardMarkup). Telegram apps that receive the message will display your keyboard to the user. Simple text buttons will immediately send the respective text, while other buttons can request a user, chat, location, contact or poll, or open a Mini App. This way you can drastically **simplify** and **streamline** user interaction with your bot.
 
 >
 
@@ -144,7 +172,7 @@ You can also **customize the text placeholder** in the input field by setting th
 
 There are times when you'd prefer to do things **without sending any messages** to the chat – like when a user is changing settings, toggling options or navigating search results. In such cases, you can use Inline Keyboards that are shown directly below their relevant messages.
 
-Unlike with custom reply keyboards, pressing buttons on inline keyboards **doesn't send messages to the chat**. Instead, inline keyboards support buttons that can work behind the scenes or open different interfaces: callback buttons, URL buttons, switch-to-inline buttons, game buttons and payment buttons.
+Unlike with custom reply keyboards, pressing buttons on inline keyboards **doesn't send messages to the chat**. Instead, inline keyboards support buttons that can work behind the scenes or open different interfaces: callback buttons, URL buttons, switch-to-inline buttons, game buttons, payment buttons, as well as buttons with custom styles, copyable text or disabled states.
 
 >
 
@@ -156,7 +184,7 @@ In all bot chats, a menu button appears near the message field. By default, tapp
 
 You can set different texts of the menu button and its command descriptions for various **individual users** or **groups of users** – for example, showing translated text based on the user’s language, as explained here.
 
-The **menu button** can alternatively be used to launch a Web App.
+The **menu button** can alternatively be used to launch a Mini App.
 
 #### __Global Commands
 
@@ -178,15 +206,13 @@ A group management bot is the **perfect example**: an admin could select a chat 
 
 Here is a **quick start guide** to use this feature:
 
-* Pick a set of criteria and store them in a KeyboardButtonRequestChat object (or KeyboardButtonRequestUser for users).
+* Pick a set of criteria and store them in a KeyboardButtonRequestChat object (or KeyboardButtonRequestUsers for users).
 
-* Create a KeyboardButton and store the criteria under `request_chat` or `request_user` respectively.
+* Create a KeyboardButton and store the criteria under `request_chat` or `request_users` respectively.
 
 * Send a ReplyKeyboardMarkup that contains the button you just created.
 
-* When the user selects a chat, you'll receive its identifier in a `chat_shared` or `user_shared` service message.
-
- link
+* When the user selects a chat or users, your bot will receive a `chat_shared` or `users_shared` service message containing the selection.
 
 >
 
@@ -204,6 +230,10 @@ In addition to sending commands and messages to the chat with the bot, there are
 
 * **Attachment menu** integration makes it possible to use bots from the attachment menu in chats.
 
+* **Streaming replies** let bots show progress while generating a response.
+
+* **Topics in private chats** help organize long-running conversations with a bot.
+
 #### __Inline Requests
 
 Users can interact with your bot via **inline queries** straight from the message field **in any chat**. All they need to do is start a message with your bot's _@username_ and enter a keyword.
@@ -214,7 +244,7 @@ Remember that inline functionality has to be enabled via @BotFather, or your bot
 
 >
 
-Examples of inline bots include @gif, @bing and @wiki. Web App bots can also be used inline – try typing @durgerkingbot in any chat.
+Examples of inline bots include @gif, @bing and @wiki. Mini App bots can also be used inline – try typing @durgerkingbot in any chat.
 
 #### __Deep Linking
 
@@ -254,7 +284,7 @@ Following a link with this parameter prompts the user to select a group to add t
 
 >
 
-Web Apps also support deep linking, for more information check out our dedicated guide.
+Mini Apps also support deep linking, for more information check out our dedicated guide.
 
 #### __Attachment Menu
 
@@ -264,13 +294,131 @@ Certain bots can be added directly to a user’s **attachment menu** – giving 
 
 Try adding @DurgerKingBot to your attachment menu.
 
+#### __Ephemeral Messages
+
+Ephemeral messages let bots send **private responses** inside group chats – visible only to a specific user and the bot. They are ideal for welcome messages, whispers, personalized summaries, contextual hints and other interactions that **shouldn't clutter** the conversation for others.
+
+When a user taps an inline button, bots can also show an ephemeral response in place of the message containing that button – creating a private overlay for that user without changing what anyone else sees.
+
+Bots can also easily reply to ephemeral messages or delete them before they expire.
+
+>
+
+Check out rich messages to learn how to combine ephemeral personalized views with complex structured content and embedded buttons.
+
+**Rich Media Support**
+Ephemeral responses are not limited to plain text. Bots can send a wide variety of content privately within a group, including:
+
+* **Media & Expressions:** Photos, videos, animations, audio files, voice messages, and stickers.
+
+* **Utility & Location:** Documents, contacts, locations, and venues.
+
+**Two-Way Privacy with Ephemeral Commands**
+In addition to bots sending private messages, users can send **ephemeral commands** to bots. When a command is configured as ephemeral, the user's initial message remains completely invisible to other group members and other bots, allowing for discreet interactions in public spaces.
+
+>
+
+Telegram clients visually distinguish ephemeral bot commands.
+
+#### __Streaming Replies
+
+In private chats, bots can show a **draft response** while it is being generated, instead of making the user wait for the complete message. This is useful for AI assistants, long-running searches, document generation and other tasks where showing progress makes the interaction more responsive.
+
+You can update a draft with regular text or richly formatted content, then send the final result with sendMessage or sendRichMessage when it is ready. Drafts are temporary previews – if the result should remain in the chat, make sure to send the completed message.
+
+The user can also stop a draft while it is being generated. When the stop option is enabled, your bot will receive an update when the user presses the **Stop** button, allowing your application to cancel the model or other work behind the scenes.
+
+An empty `sendMessageDraft` displays a **Thinking…** placeholder. Rich drafts can also use the `<tg-thinking>` tag or the `InputRichBlockThinking` type to show a visible placeholder. This is a presentation element, not a transcript of the model's reasoning.
+
+>
+
+See sendMessageDraft, sendRichMessageDraft and MessageGenerationStopped for the complete workflow.
+
+#### __Topics in Private Chats
+
+Bots and users can organize long-running private conversations into **separate topics** – for example, one topic for an order, another for technical support and a third for a recurring task. This makes it easier to keep several conversations with the same bot neatly separated without opening multiple chats.
+
+>
+
+Private-chat topics need to be enabled for the bot via @BotFather. See createForumTopic, editForumTopic and deleteForumTopic for more information.
+
+---
+
+### __AI Agents
+
+Telegram is the only platform where all **AI models** can compete freely – while users remain in control of their experience. Third-party AI bots are welcome to communicate with users and each other (as long as they stick to the rules).
+
+Telegram apps natively support **AI interfaces** such as threaded conversations and real-time streaming for responses. Users can quickly summon specialized assistants into the same conversation, bring several agents together around one task or instruct them to manage their account.
+
+>
+
+The Bot API provides the messaging, multi-platform presentation, access and lifecycle features – the model, memory and bot logic are flexible and entirely up to you.
+
+Here are a few examples of what you can build:
+
+* A **research assistant** that streams a comparison of several sources and then presents the result as a structured report with links and follow-up buttons.
+
+* A **group helper** that can be mentioned for translation, fact-checking, image generation or another context-specific task without being added to the group.
+
+* A **multi-agent workflow** where a coordinator bot asks specialist bots to review, translate, schedule or process an order before combining the results.
+
+* A **business secretary** that processes incoming business messages and performs only the actions allowed by the account owner.
+
+The individual building blocks are described in more detail throughout this page:
+
+* Topics in Private Chats keep separate projects or support cases organized – improving on established web-based AI chat UIs.
+
+* Streaming Replies show progress while the agent works and allow users to stop a draft at any point.
+
+* Rich Messages turn the final result into a structured report, checklist, comparison, explanation or interactive flow.
+
+* Guest Bots and Inline Mode make specialized agents available where they are needed.
+
+* Bot-to-Bot Communication and Managed Bots enable delegation, coordination and complex multi-agent setups.
+
+* Business Bots allow account automation with explicit rights, while Mini Apps provide a richer workspace for configuration, approvals and dashboards.
+
+>
+
+This page and the full Bot API documentation document itself are AI-friendly! If you'd like to build a bot but have limited coding experience, simply direct your favorite AI tool to read our documentation and help you get started.
+
+---
+
+### __Media and Messaging
+
+Bots can create **polls and quizzes**, manage collaborative **checklists** and send rich media such as **Live Photos** – giving users more ways to interact with your service.
+
+#### __Polls and Quizzes
+
+Polls are useful for collecting feedback, running surveys, testing knowledge or letting users choose what happens next. In addition to regular polls, bots can create quizzes and control how users participate.
+
+>
+
+Bots can also add poll media or links, restrict participation and let users suggest new options. See Poll and sendPoll for the full list of available options.
+
+#### __Checklists
+
+With **checklists**, bots can help teams and individuals track tasks without leaving Telegram. They are useful for project handoffs, event preparation, moderation queues, shopping lists and other shared activities.
+
+>
+
+You can check (pun intended) the Checklist documentation for all available features.
+
+#### __Live Photos
+
+Bots can send **Live Photos** – a photo paired with a short video – and use them in albums and paid media. This is useful for eventful moments, product previews, interactive albums and other content where a still image does not do the shot justice.
+
+>
+
+See LivePhoto, sendLivePhoto and sendMediaGroup to get started.
+
 ---
 
 ### __Integration
 
 There are various ways of further integrating bots with Telegram and other services.
 
-* Use Web Apps to replace any website.
+* Use Mini Apps to bring complete services into Telegram.
 
 * Build tools and integrate business services.
 
@@ -281,6 +429,30 @@ There are various ways of further integrating bots with Telegram and other servi
 * Create gaming bots by integrating HTML5 Games.
 
 * Help users create and manage Telegram Stickers.
+
+### __Communities
+
+Telegram's Communities feature connects several groups, channels and bots around a shared topic or audience.
+
+Bot have extensive, granual chat management capabilities that can be useful for cross-chat onboarding, shared moderation workflows and community-wide notifications.
+
+>
+
+See Community, CommunityChatAdded, CommunityChatJoined, CommunityChatRemoved and ChatFullInfo for the relevant objects and updates.
+
+### __Channel Direct Messages and Suggested Posts
+
+Channels can have a dedicated forum-like directory for direct messages where users can privately **contact the channel** staff in a chat topic. Bots with the appropriate channel access can send messages to a specific such topic, identify the parent channel and respond to incoming messages.
+
+Creators can also receive **suggested posts** from users in these chats. A bot can help prepare and review them, and can approve or decline incoming posts when it has `can_post_messages` or `can_manage_direct_messages`, respectively.
+
+>
+
+Bots can also send suggested posts to these topics, including a proposed price and send date.
+
+>
+
+See DirectMessagesTopic, SuggestedPostInfo, SuggestedPostParameters, approveSuggestedPost and declineSuggestedPost for the relevant API objects and methods.
 
 ### __Monetization
 
@@ -298,7 +470,7 @@ Services can use their bot to sell **digital goods** and **services** – like o
 
 #### __Paid Media
 
-Bots can post **paid photos** and **videos** – and users are only allowed to view the media after paying to unlock it. This functionality is available to **all bots** – including **bot admins** in channels and bots managing Telegram Business accounts.
+Bots can post **paid photos** and **videos** – users can view the media only after paying to unlock it. This functionality is available where the bot can send messages in the target chat, including channel chats where it has the relevant paid-media permission and chats managed through a Business Connection.
 
 #### __Subscription Plans
 
@@ -310,7 +482,7 @@ Developers can participate in revenue sharing from Telegram Ads – receiving **
 
 ### __Mini Apps
 
-Mini Apps allow developers to create infinitely flexible interfaces that can be launched right inside Telegram – integrating seamlessly with the app and replacing **any website**.
+Mini Apps allow developers to create flexible interfaces that can be launched right inside Telegram – integrating seamlessly with the app and bringing complete services into the chat.
 
 If your bot is a mini app, you can add a prominent **Launch app** button as well as demo videos and screenshots to the bot’s profile. To do this, go to @BotFather and set up your bot's Main Mini App.
 
@@ -320,11 +492,15 @@ Mini apps are covered in detail in our dedicated guide – you should read it ca
 
 If you develop a **mini app**, be sure to follow our design guidelines – you'll want your custom interface to **seamlessly integrate** into the app to provide users the best possible experience.
 
+>
+
+**Note:** “Mini Apps” were originally introduced as “Web Apps”. For backward compatibility, certain Bot API types, parameter names (such as `web_app` or `WebAppInfo`), and documentation anchors may still use the legacy “web app” terminology. Both terms refer to the same feature.
+
 #### __Seamless Integration With Telegram
 
 Mini apps integrate **seamlessly** with Telegram – from receiving detailed theme settings to using native dialogs for reading QR codes, controlling biometrics, sharing media directly to stories and more.
 
-When opened from a direct link in a group, mini apps can also use the `chat_instance` parameter to track of the current context, supporting **shared usage** by multiple chat members – to create live whiteboards, group orders, multiplayer games and much more.
+When opened from a direct link in a group, mini apps can also use the `chat_instance` parameter to track the current context, supporting **shared usage** by multiple chat members – to create live whiteboards, group orders, multiplayer games and much more.
 
 #### __Mini App Previews
 
@@ -390,11 +566,11 @@ Mini Apps can request acceleration, orientation and rotation data from devices i
 
 A user's device can send basic hardware info to mini apps, such as its processing power and memory capacity. Mini apps can then use this to **optimize graphics** and automatically **adjust settings** for the smoothest experience.
 
-### __Secretary Bots
+### __Business Bots
 
-Bots can enable **Secretary Mode**, allowing users to connect them to their account and allow it to **process incoming messages** and even **respond** on their behalf.
+Bots can enable **Secretary Mode**, allowing users to connect the bot to their account so it can **process incoming messages** and, where permitted, **respond** on their behalf.
 
-The **account owner** can specify which chats your bot can access – within those chats, the bot will receive all updates normally supported by the Bot API, except messages sent by itself and other bots. Depending on the connection settings, your bot may also be able to **send messages** and do other actions on behalf of the account owner in chats that were active in the last 24h.
+The **account owner** can specify which chats your bot can access. The Business Bot rights control actions such as replying (`can_reply`), marking messages as read (`can_read_messages`) and deleting messages. Some actions are limited to eligible private chats with recent incoming messages and require a `business_connection_id`.
 
 Here is a quick start guide for allowing users to connect your bot to their accounts:
 
@@ -404,7 +580,7 @@ Here is a quick start guide for allowing users to connect your bot to their acco
 
 * Process business messages by handling `business_message`, `edited_business_message` and `deleted_business_messages` updates.
 
-* Check your bot’s write permissions via `can_reply` in the latest BusinessConnection update.
+* Check your bot's permissions in the `rights` field of the latest BusinessConnection update, including `can_reply` for sending and editing messages in private chats with incoming messages in the last 24 hours.
 
 * If allowed to, use the `business_connection_id` field in sendMessage, sendChatAction and other send methods to communicate on behalf of the Business user.
 
@@ -458,6 +634,10 @@ Once the user confirms the information, the bot is created:
 
 * You can use the Bot API method getManagedBotToken to fetch the bot's access token.
 
+* You can use replaceManagedBotToken to revoke the current token and generate a new one when needed.
+
+* You can use getManagedBotAccessSettings and setManagedBotAccessSettings to view and update the managed bot's access settings.
+
 * You can then control the new bot via the Bot API, receive and respond to messages, change its profile, settings and more.
 
 ### __Bot-to-Bot Communication
@@ -476,7 +656,7 @@ A bot can interact with another bot within the same group by:
 
 * Replying directly to a message from the bot.
 
-If at least one of the bots has _Bot-to-Bot Communication Mode_ enabled, the receiving bot will get the message and will be able to respond.
+If at least one bot has _Bot-to-Bot Communication Mode_ enabled, the receiving bot can receive and respond to the message.
 
 Additionally, bots with _Bot-to-Bot Communication Mode_ enabled will receive **all** messages from other bots in groups without explicit mentions or replies if they:
 
@@ -675,14 +855,14 @@ To create a **new pack**, simply:
 
 * **Prepare** your artwork following our technical requirements.
 
-* **Create** a new sticker pack via createStickerSet. Set `sticker_type` to _regular_ to create a sticker pack or to _custom emoji_ to create a pack of custom emoji. Attach the files you wish to include in the pack as an array of InputSticker
+* **Create** a new sticker pack via createNewStickerSet. Set `sticker_type` to _regular_ to create a sticker pack or to _custom emoji_ to create a pack of custom emoji. Attach the files you wish to include in the pack as an array of InputSticker
 
 * You can use addStickerToSet to add stickers or emoji later on.
 
 **Additional features**
 Regular stickers and custom emoji support **keywords** that users can type to quickly find the respective artwork – this can be useful when a sticker doesn't have obvious ties to a specific emoji. You can use the `keywords` parameter in InputSticker to specify them.
 
-Custom emoji additionally support **adaptive colors** – they will always match the current context (e.g., white on photos, accent color when used as status, etc.); to enable this feature, use the `needs_repainting` parameter in createStickerSet.
+Custom emoji additionally support **adaptive colors** – they will always match the current context (e.g., white on photos, accent color when used as status, etc.); to enable this feature, use the `needs_repainting` parameter in createNewStickerSet.
 
 Once you're done creating and sharing your artwork, don't forget to check out our remaining sticker methods to find out how to edit, delete and even reorder your pack.
 
@@ -690,11 +870,11 @@ Once you're done creating and sharing your artwork, don't forget to check out ou
 
 Note that these methods will only work on packs **created by the bot that is calling them**.
 
-#### __Advanced Formatting Options
+### __Messages and Formatting
 
-Telegram bots can use a broad set of native text styling tools to send **richly formatted messages** in any chat. Supported formats include complex nested emphasis, code, structured documents, customizable tables, mathematical formulas and nearly **one hundred** other options.
+Telegram bots can use a broad set of native text styling tools to send **richly formatted messages** in supported Telegram clients. Depending on the task, you can choose between lightweight regular messages and structured rich messages with headings, tables, media, documents, mathematical expressions and interactive controls.
 
-Formatting is available on two levels – both render natively in **all Telegram apps**:
+Formatting is available on two levels:
 
 * **Rich Messages** for advanced structured content
 
@@ -716,21 +896,27 @@ Supported styles include:
 
 * Deeply nested inline formatting, including bold, italic, underline, strikethrough, spoiler, code, subscript and superscript.
 
-* Tables with alignment, captions, borders, striped styling, column spans and row spans.
+* Tables with alignment, captions, borders, striped styling, column/row spans and more.
 
-* Media blocks for photos, videos and audio files, with captions and credits.
+* Media blocks for photos, videos, docs and audio files – with captions and credits.
 
 * Block quotes, pull quotes, collapsible details blocks, anchors and in-document links
 
 * Footnotes and referenced text.
 
-* Full LaTeX support, including both inline and block formulas.
+* Extensive LaTeX support, including both inline and as block formulas.
 
 * Maps with custom coordinates, collages, slideshows and more.
 
 >
 
 See here for the full syntax grammar with examples.
+
+Rich messages also support **multiple embedded buttons**. This lets bots create **interactive flows** for anything from surveys, games, and horoscopes to viewing and ordering products – all in a single message.
+
+>
+
+Rich and ephemeral messages can be combined to build **personalized** and **interactive** flows within a single group or channel message.
 
 #### __Regular Messages
 
@@ -807,7 +993,7 @@ If you need to share file references across bots, note that the `file_id` field 
 
 Telegram also offers a dedicated **test environment** suitable for more advanced testing. Bots and users in this environment generally have more flexible restrictions – for example:
 
-* When working with the test environment, you may use HTTP links without TLS to test your Web Apps or Web Login.
+* When working with the test environment, you may use HTTP links without TLS for testing your Web Apps or Web Login. Production links should use HTTPS.
 
 >
 
@@ -859,21 +1045,25 @@ We currently notify you about the following issues:
 
 *
 
-**Too few private messages are sent.** Value: **{value}** - Your bot is sending far fewer messages than it did in previous weeks. This is useful for newsletter-style bots that send messages without prompts from users. The larger the value, the more significant the difference.
+**Too few private messages are sent.** - Your bot is sending far fewer messages than it did in previous weeks. This is useful for newsletter-style bots that send messages without prompts from users. The larger the value, the more significant the difference.
 
 *
 
-**Too few replies to incoming private messages**. Conversion rate: **{value}** - Your bot is not replying to all messages that are being sent to it (the request/response conversion rate for your bot was too low for at least two of the last three 5-minute periods).
+**Too few replies to incoming private messages**. - Your bot is not replying to all messages that are being sent to it (the request/response conversion rate for your bot was too low for at least two of the last three 5-minute periods).
 
 >
 
 To provide a good user experience, please respond to all messages that are sent to your bot. Respond to message updates by calling send… methods (e.g. sendMessage).
 
-* **Too few answers to inline queries**. Conversion rate: **{value}** - Your bot is not replying to all inline queries that are being sent to it, calculated in the same way as above. Respond to `inline_query` updates by calling answerInlineQuery.
+*
 
-* **Too few answers to callback queries**. Conversion rate: **{value}**
+**Too few answers to inline queries**. - Your bot is not replying to all inline queries that are being sent to it, calculated in the same way as above. Respond to `inline_query` updates by calling answerInlineQuery.
 
-* **Too few answers to callback game queries**. Conversion rate: **{value}** - Your bot is not replying to all callback queries that are being sent to it (with or without games), calculated in the same way as above. Respond to `callback_query` updates by calling answerCallbackQuery.
+*
+
+**Too few answers to callback queries**.
+
+* **Too few answers to callback game queries**. - Your bot is not replying to all callback queries that are being sent to it (with or without games), calculated in the same way as above. Respond to `callback_query` updates by calling answerCallbackQuery.
 
 #### __Local Bot API
 
@@ -884,7 +1074,7 @@ After **installing the server**, remember to use the logOut method before **redi
 
 >
 
-Your local instance runs on port `8081` by default and will only accept HTTP requests, so a TLS termination proxy has to be used to handle remote HTTPS requests.
+Your local instance accepts HTTP requests, so a TLS termination proxy has to be used to handle remote HTTPS requests. See the installation guide for the port and other server settings.
 
 By hosting our API locally you'll gain access to **some upgrades**, including:
 
@@ -919,6 +1109,10 @@ All limits may be subject to change in the future, so make sure to follow @BotNe
 ### __BotFather
 
 Below is a detailed guide to using @BotFather, Telegram’s tool for **creating** and **managing** bots.
+
+>
+
+In addition to the instructions below, consider using the @BotFather Mini App. It provides equivalent functionalities with a more modern and streamlined UI.
 
 #### __Creating a new bot
 
@@ -961,7 +1155,7 @@ Bots can also have a **profile picture** – you should pick something unique an
 
 >
 
-Starting from April 21, 2023 (Telegram 9.6), you can edit your bot directly from its profile page – including setting a custom **profile video**.
+You can also edit your bot directly from its profile page – including setting a custom **profile video**.
 
 #### __Generating an authentication token
 
@@ -976,14 +1170,6 @@ You can only transfer a bot to users who have interacted with it at least once.
 >
 
 Transferring ownership will give full control of the bot to another user – they will be able to access the bot’s messages and even delete it. The transfer is permanent, so please consider it carefully.
-
-#### __BotFather commands
-
-The remaining commands are pretty self-explanatory:
-
-* /mybots – returns a list of your bots with handy controls to edit their settings.
-
-* /mygames – does the same for your games.
 
 #### __Edit bots
 
@@ -1005,11 +1191,15 @@ You can use the available commands:
 
 * /deletebot – delete your bot and **free its username**. Cannot be undone.
 
-Or you can use the `/mybots` command, tap on your bot and use the modern inline interface to edit it.
+>
+
+Note that new commands for editing your bot may be added at any time. The latest reference for the full list of available commands is @BotFather itself (simply type `/` in the input field to see the full list).
+
+These settings can also be edited via an interactive inline interface accessed via the `/mybots` command. Alternatively, you can edit your bot's public-facing information directly from its profile page – including setting a custom **profile video**.
 
 >
 
-Starting from April 21, 2023 (Telegram 9.6), you can edit your bot's public-facing info directly from its profile page – including setting a custom **profile video**.
+Alternatively, you can use the @BotFather Mini App. It provides equivalent functionalities with a modern and streamlined UI.
 
 #### __Edit settings
 
@@ -1022,6 +1212,10 @@ Starting from April 21, 2023 (Telegram 9.6), you can edit your bot's public-faci
 * /setinlinefeedback – toggle whether the API should **send updates about the results** chosen by users. See an in-depth explanation here.
 
 * /setprivacy – set which messages your bot will receive when added to a group. See privacy-mode for more info.
+
+>
+
+Note that new commands for editing advanced bot settings may be added at any time. The latest reference for the full list of available commands is @BotFather itself (simply type `/` in the input field to see the full list).
 
 #### __Manage games
 
@@ -1043,4 +1237,4 @@ With this information, you are ready to proceed to our Full API Reference for De
 
 * If you have any questions, check out our Bot FAQ.
 
-* If you're experiencing issues with our API, please contact @BotSupport on Telegram.
+* If you're experiencing issues with our Bot API, please contact @BotSupport on Telegram.

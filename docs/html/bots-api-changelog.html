@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="">
+<html class="" data-theme="light">
   <head>
     <meta charset="utf-8">
     <title>Bot API changelog</title>
@@ -10,6 +10,7 @@ To learn how to create…">
     <meta property="og:image" content="bf055cf23fb6ab0d9b">
     <meta property="og:description" content="The Bot API is an HTTP-based interface created for developers keen on building bots for Telegram.
 To learn how to create…">
+    <link rel="alternate" type="text/markdown" href="/bots/api-changelog.md">
     <link rel="icon" type="image/svg+xml" href="/img/website_icon.svg?4">
 <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
@@ -17,16 +18,18 @@ To learn how to create…">
 <link rel="alternate icon" href="/img/favicon.ico" type="image/x-icon" />
     <link href="/css/bootstrap.min.css?3" rel="stylesheet">
     
-    <link href="/css/telegram.css?249" rel="stylesheet" media="screen">
+    <link href="/css/telegram.css?256" rel="stylesheet" media="screen">
+    <link href="/css/telegram-theme.css?9" rel="stylesheet" media="screen">
     <style>
     </style>
   </head>
   <body class="preload">
+    <button class="theme-toggle theme-toggle--static" type="button" title="Toggle theme" aria-label="Toggle light/dark theme"></button>
     <div class="dev_page_wrap">
       <div class="dev_page_head navbar navbar-static-top navbar-tg">
         <div class="navbar-inner">
           <div class="container clearfix">
-            <ul class="nav navbar-nav navbar-right hidden-xs"><li class="navbar-twitter"><a href="https://twitter.com/telegram" target="_blank" data-track="Follow/Twitter" onclick="trackDlClick(this, event)"><i class="icon icon-twitter"></i><span> Twitter</span></a></li></ul>
+            <ul class="nav navbar-nav navbar-right hidden-xs"><li class="navbar-twitter hidden-xs"><a href="https://x.com/telegram" target="_blank" data-track="Follow/Twitter" onclick="trackDlClick(this, event)"><i class="icon icon-twitter"></i> Follow on X</a></li></ul>
             <ul class="nav navbar-nav">
               <li><a href="//telegram.org/">Home</a></li>
 <li class="hidden-xs"><a href="//telegram.org/faq">FAQ</a></li>
@@ -40,6 +43,7 @@ To learn how to create…">
       </div>
       <div class="container clearfix">
         <div class="dev_page">
+          <p class="llm-hint">Machine-readable version of this page: /bots/api-changelog.md.</p>
           <div id="dev_page_content_wrap" class=" ">
   <div class="dev_page_bread_crumbs"></div>
   <h1 id="dev_page_title">Bot API changelog</h1>
@@ -55,6 +59,149 @@ To learn how to create…">
 <p>Subscribe to <a href="https://t.me/botnews">@BotNews</a> to be the first to know about the latest updates and join the discussion in <a href="https://t.me/bottalk">@BotTalk</a></p>
 </blockquote>
 <h3><a class="anchor" name="2026" href="#2026"><i class="anchor-icon"></i></a>2026</h3>
+<h4><a class="anchor" name="november-22-2026" href="#november-22-2026"><i class="anchor-icon"></i></a>November 22, 2026</h4>
+<p><strong>Bot API 10.5</strong></p>
+<p><strong>Bot Settings</strong></p>
+<ul>
+<li>Added the method <a href="/bots/api#setmysettings">setMySettings</a>, allowing bots to change their settings, including inline mode settings, privacy mode, the ability to be added to groups, forum topic mode in private chats, and the mode of receiving callback queries.</li>
+<li>Added the ability to receive callback queries from buttons in messages sent by the bot with the field <em>inline_message_id</em> instead of the field <em>message</em> in the class <a href="/bots/api#callbackquery">CallbackQuery</a>, depending on the parameter <em>callback_query_mode</em> of the method <a href="/bots/api#setmysettings">setMySettings</a>.</li>
+<li>Added the ability for bots to show the list of topics in a sidebar in private chats with the bot using the parameter <em>has_topic_sidebar</em> of the method <a href="/bots/api#setmysettings">setMySettings</a>.</li>
+<li>Split out the class <a href="/bots/api#botfullinfo">BotFullInfo</a> from the class <a href="/bots/api#user">User</a> and changed the return type of the method <a href="/bots/api#getme">getMe</a> to <em>BotFullInfo</em>. The fields that were returned only in <a href="/bots/api#getme">getMe</a> were removed from the class <a href="/bots/api#user">User</a>.</li>
+<li>Added the field <em>active_usernames</em> to the class <a href="/bots/api#botfullinfo">BotFullInfo</a>, allowing the bot to get the list of all its active usernames.</li>
+<li>Added the field <em>inline_query_placeholder</em> to the class <a href="/bots/api#botfullinfo">BotFullInfo</a>, allowing the bot to get its placeholder for inline queries.</li>
+<li>Added the field <em>needs_inline_query_location</em> to the class <a href="/bots/api#botfullinfo">BotFullInfo</a>, allowing the bot to check whether it requests the location of the user with every inline query.</li>
+<li>Added the field <em>has_topic_sidebar</em> to the class <a href="/bots/api#botfullinfo">BotFullInfo</a>, allowing the bot to check whether topics in private chats with the bot are shown in a sidebar.</li>
+</ul>
+<p><strong>General</strong></p>
+<ul>
+<li>Added the ability for bot owners to invite up to 10 users at once to private chats with the bot by pressing the link <code>https://t.me/botinvite/&lt;bot_username&gt;</code>. The bot can send messages to the invited users.</li>
+<li>Added the field <em>inviter</em> to the class <a href="/bots/api#writeaccessallowed">WriteAccessAllowed</a> for service messages about users invited to the private chat with the bot by the owner of the bot.</li>
+<li>Replaced the field <em>text</em> with the field <em>blocks</em> in the classes <a href="/bots/api#richblockexpandableblockquotation">RichBlockExpandableBlockQuotation</a> and <a href="/bots/api#inputrichblockexpandableblockquotation">InputRichBlockExpandableBlockQuotation</a>, allowing expandable block quotations to contain arbitrary blocks.</li>
+</ul>
+<h4><a class="anchor" name="november-9-2026" href="#november-9-2026"><i class="anchor-icon"></i></a>November 9, 2026</h4>
+<p><strong>Bot API 10.4</strong></p>
+<p><strong>Widgets</strong></p>
+<ul>
+<li>Added the class <a href="/bots/api#widget">Widget</a> and the field <em>widget</em> to the classes <a href="/bots/api#message">Message</a> and <a href="/bots/api#externalreplyinfo">ExternalReplyInfo</a> for messages with <a href="/bots/widgets">HTML widgets</a>.</li>
+<li>Added the method <a href="/bots/api#sendwidget">sendWidget</a>, allowing bots to send messages with HTML widgets. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can&#39;t be forwarded.</li>
+<li>Added the method <a href="/bots/api#sendsharedwidget">sendSharedWidget</a>, allowing bots to send again shared widgets created by the bot.</li>
+<li>Added the class <a href="/bots/api#widgetquery">WidgetQuery</a> and the field <em>widget_query</em> to the class <a href="/bots/api#update">Update</a> for queries sent to the bot by widgets in messages sent by the bot or via the bot.</li>
+<li>Added the class <a href="/bots/api#sharedwidgetquery">SharedWidgetQuery</a> and the field <em>shared_widget_query</em> to the class <a href="/bots/api#update">Update</a> for queries sent to the bot from forwarded messages with shared widgets.</li>
+<li>Added the classes <a href="/bots/api#widgetquerytype">WidgetQueryType</a>, <a href="/bots/api#widgetquerytypedata">WidgetQueryTypeData</a>, <a href="/bots/api#widgetquerytypesigndata">WidgetQueryTypeSignData</a>, <a href="/bots/api#widgetquerytypesenttransaction">WidgetQueryTypeSentTransaction</a> and <a href="/bots/api#widgetquerywallet">WidgetQueryWallet</a>, describing the type of a query from a widget. A query can contain data for the bot together with the TON wallet card of the user, data signed by a TON wallet of the user, or a notification about a transaction sent from a TON wallet of the user.</li>
+<li>Added the method <a href="/bots/api#answerwidgetquery">answerWidgetQuery</a>, allowing bots to answer queries from widgets.</li>
+<li>Added the method <a href="/bots/api#editmessagewidgetdata">editMessageWidgetData</a>, allowing bots to change data of a widget in a message.</li>
+<li>Added the method <a href="/bots/api#editsharedwidgetdata">editSharedWidgetData</a>, allowing bots to change public data of a shared widget.</li>
+<li>Added the classes <a href="/bots/api#inputwidgetmessagecontent">InputWidgetMessageContent</a> and <a href="/bots/api#inputsharedwidgetmessagecontent">InputSharedWidgetMessageContent</a>, allowing bots to send widgets in response to inline queries. Currently, widgets can&#39;t be sent in response to inline queries in the production environment.</li>
+<li>Widget messages can&#39;t be copied using the methods <a href="/bots/api#copymessage">copyMessage</a> and <a href="/bots/api#copymessages">copyMessages</a>.</li>
+<li>The right <em>can_send_other_messages</em> in the classes <a href="/bots/api#chatpermissions">ChatPermissions</a> and <a href="/bots/api#chatmemberrestricted">ChatMemberRestricted</a> now also allows sending widgets.</li>
+</ul>
+<p><strong>Ephemeral messages</strong></p>
+<ul>
+<li>Allowed bots to send ephemeral replies to callback queries in any chat except channel direct messages chats by specifying <em>callback_query_id</em> without <em>receiver_user_id</em> in the parameter <em>ephemeral_message_parameters</em> of the methods <a href="/bots/api#sendmessage">sendMessage</a>, <a href="/bots/api#sendrichmessage">sendRichMessage</a>, <a href="/bots/api#sendanimation">sendAnimation</a>, <a href="/bots/api#sendaudio">sendAudio</a>, <a href="/bots/api#sendcontact">sendContact</a>, <a href="/bots/api#senddocument">sendDocument</a>, <a href="/bots/api#sendlivephoto">sendLivePhoto</a>, <a href="/bots/api#sendlocation">sendLocation</a>, <a href="/bots/api#sendphoto">sendPhoto</a>, <a href="/bots/api#sendsticker">sendSticker</a>, <a href="/bots/api#sendvenue">sendVenue</a>, <a href="/bots/api#sendvideo">sendVideo</a>, <a href="/bots/api#sendvideonote">sendVideoNote</a> and <a href="/bots/api#sendvoice">sendVoice</a>.</li>
+<li>The field <em>receiver_user_id</em> of the class <a href="/bots/api#ephemeralmessageparameters">EphemeralMessageParameters</a> and the parameter <em>chat_id</em> of the mentioned methods are optional now.</li>
+</ul>
+<p><strong>Quotes from rich messages</strong></p>
+<ul>
+<li>Added the field <em>rich_texts</em> to the class <a href="/bots/api#textquote">TextQuote</a> for quotes chosen from a <a href="/bots/api#richmessage">RichMessage</a>.</li>
+<li>Added the field <em>quote_rich_texts</em> to the class <a href="/bots/api#replyparameters">ReplyParameters</a>, allowing bots to quote rich messages.</li>
+</ul>
+<p><strong>TON wallet</strong></p>
+<ul>
+<li>Added the classes <a href="/bots/api#tonwalletcard">TonWalletCard</a>, <a href="/bots/api#tonwalletcardsticker">TonWalletCardSticker</a>, <a href="/bots/api#tonnft">TonNft</a> and <a href="/bots/api#tonnftattribute">TonNftAttribute</a>, and the field <em>ton_wallet_card</em> to the class <a href="/bots/api#chatfullinfo">ChatFullInfo</a>.</li>
+<li>Added the class <a href="/bots/api#tonwallettransfer">TonWalletTransfer</a> and the field <em>ton_wallet_transfer</em> to the class <a href="/bots/api#message">Message</a> for service messages about transfers with a TON wallet.</li>
+<li>Renamed the class StoryAreaPosition to <a href="/bots/api#areaposition">AreaPosition</a>, because it is now also used to describe the position of stickers on TON wallet cards.</li>
+</ul>
+<p><strong>Chat share themes</strong></p>
+<ul>
+<li>Added the classes <a href="/bots/api#chatsharetheme">ChatShareTheme</a>, <a href="/bots/api#chatsharethemeemoji">ChatShareThemeEmoji</a> and <a href="/bots/api#chatsharethemeuniquegift">ChatShareThemeUniqueGift</a>, and the field <em>share_theme</em> to the class <a href="/bots/api#chatfullinfo">ChatFullInfo</a>, describing the theme of the screen for sharing a link to a user or a chat.</li>
+<li>Added the classes <a href="/bots/api#emojitype">EmojiType</a>, <a href="/bots/api#emojitypeemoji">EmojiTypeEmoji</a> and <a href="/bots/api#emojitypecustomemoji">EmojiTypeCustomEmoji</a>.</li>
+<li>Added the classes <a href="/bots/api#chatsharethemebackdrop">ChatShareThemeBackdrop</a> and <a href="/bots/api#chatsharethemebackdrops">ChatShareThemeBackdrops</a> and the method <a href="/bots/api#getchatsharethemebackdrops">getChatShareThemeBackdrops</a>.</li>
+</ul>
+<p><strong>Gifts</strong></p>
+<ul>
+<li>Added the method <a href="/bots/api#getuniquegift">getUniqueGift</a>, allowing bots to get information about a unique gift by its name.</li>
+<li>Added the method <a href="/bots/api#deletebusinessaccountgift">deleteBusinessAccountGift</a>, allowing bots to delete regular gifts owned by a managed business account without receiving Telegram Stars for them.</li>
+</ul>
+<p><strong>General</strong></p>
+<ul>
+<li>Allowed users with a Telegram Premium subscription to assign secondary usernames ending with “agent”, “ai”, “app”, “game”, or “gay” to up to 2 owned bots. Such usernames can be suggested in the field <em>suggested_username</em> of the class <a href="/bots/api#keyboardbuttonrequestmanagedbot">KeyboardButtonRequestManagedBot</a>.</li>
+<li>Added the class <a href="/bots/api#richtexttonaddress">RichTextTonAddress</a> representing an address in the TON blockchain in a <a href="/bots/api#richmessage">RichMessage</a>.</li>
+<li>Added the type “ton_address” to the class <a href="/bots/api#messageentity">MessageEntity</a> for addresses in the TON blockchain.</li>
+<li>Added the type “bank_card_number” to the class <a href="/bots/api#messageentity">MessageEntity</a> for bank card numbers.</li>
+<li>Added the parameters <em>custom_description_parse_mode</em> and <em>custom_description_entities</em> to the methods <a href="/bots/api#verifyuser">verifyUser</a> and <a href="/bots/api#verifychat">verifyChat</a>.</li>
+<li>Added the class <a href="/bots/api#paidmessageswaived">PaidMessagesWaived</a> and the field <em>paid_messages_waived</em> to the class <a href="/bots/api#message">Message</a> for service messages about the sender using a link which allows sending messages without paying Telegram Stars.</li>
+<li>Added the ability to create links to topics in private chats with the bot in the format <code>https://t.me/&lt;bot_username&gt;/&lt;message_thread_id&gt;</code>. Such a link opens the topic only for the user in the private chat with whom the topic exists.</li>
+</ul>
+<h4><a class="anchor" name="august-24-2026" href="#august-24-2026"><i class="anchor-icon"></i></a>August 24, 2026</h4>
+<p><strong>Bot API 10.3</strong></p>
+<p><strong>Rich Messages</strong></p>
+<ul>
+<li>Added the class <a href="/bots/api#richmessagebutton">RichMessageButton</a> representing a button in a <a href="/bots/api#richmessage">RichMessage</a>.</li>
+<li>Added the class <a href="/bots/api#richtextbutton">RichTextButton</a>.</li>
+<li>Added the classes <a href="/bots/api#richblockbuttons">RichBlockButtons</a> and <a href="/bots/api#inputrichblockbuttons">InputRichBlockButtons</a>.</li>
+<li>Added the field <em>is_compact</em> to the classes <a href="/bots/api#richblocktable">RichBlockTable</a> and <a href="/bots/api#inputrichblocktable">InputRichBlockTable</a>.</li>
+<li>Added the classes <a href="/bots/api#richblockexpandableblockquotation">RichBlockExpandableBlockQuotation</a> and <a href="/bots/api#inputrichblockexpandableblockquotation">InputRichBlockExpandableBlockQuotation</a> representing a block quotation, which can be expanded or collapsed back.</li>
+<li>Added the classes <a href="/bots/api#richblockdocument">RichBlockDocument</a> and <a href="/bots/api#inputrichblockdocument">InputRichBlockDocument</a>, containing a file.</li>
+<li>Added support for links of the form <code>tg://document?id=</code> for general file uploads in rich messages.</li>
+</ul>
+<p><strong>Ephemeral messages</strong></p>
+<ul>
+<li>Added the class <a href="/bots/api#ephemeralmessageparameters">EphemeralMessageParameters</a> and replaced the parameters <em>receiver_user_id</em> and <em>callback_query_id</em> in the methods <a href="/bots/api#sendmessage">sendMessage</a>, <a href="/bots/api#sendanimation">sendAnimation</a>, <a href="/bots/api#sendaudio">sendAudio</a>, <a href="/bots/api#senddocument">sendDocument</a>, <a href="/bots/api#sendlivephoto">sendLivePhoto</a>, <a href="/bots/api#sendphoto">sendPhoto</a>, <a href="/bots/api#sendsticker">sendSticker</a>, <a href="/bots/api#sendvideo">sendVideo</a>, <a href="/bots/api#sendvideonote">sendVideoNote</a>, <a href="/bots/api#sendvoice">sendVoice</a>, <a href="/bots/api#sendcontact">sendContact</a>, <a href="/bots/api#sendlocation">sendLocation</a> and <a href="/bots/api#sendvenue">sendVenue</a> with the parameter <em>ephemeral_message_parameters</em>.</li>
+<li>Added the parameter <em>ephemeral_message_parameters</em> to the method <a href="/bots/api#sendrichmessage">sendRichMessage</a>.</li>
+<li>Added the field <em>replace_callback_query_message</em> to the class <a href="/bots/api#ephemeralmessageparameters">EphemeralMessageParameters</a>, which allows bots to show an ephemeral message in place of the original message.</li>
+<li>Supported upload of new files in <a href="/bots/api#editephemeralmessagemedia">editEphemeralMessageMedia</a>.</li>
+<li>Added the parameter <em>show_caption_above_media</em> to the method <a href="/bots/api#editephemeralmessagecaption">editEphemeralMessageCaption</a>.</li>
+<li>Added the parameter <em>rich_message</em> to the method <a href="/bots/api#editephemeralmessagetext">editEphemeralMessageText</a>.</li>
+<li>Added the field <em>can_send_welcome_messages</em> to the classes <a href="/bots/api#chatadministratorrights">ChatAdministratorRights</a> and <a href="/bots/api#chatmemberadministrator">ChatMemberAdministrator</a>.</li>
+<li>Added the parameter <em>can_send_welcome_messages</em> to the method <a href="/bots/api#promotechatmember">promoteChatMember</a>.</li>
+</ul>
+<p><strong>Reply markup</strong></p>
+<ul>
+<li>Added the class <a href="/bots/api#disabledbutton">DisabledButton</a> and the field <em>disabled</em> to the class <a href="/bots/api#inlinekeyboardbutton">InlineKeyboardButton</a>.</li>
+<li>Added the field <em>force_reply</em> to the classes <a href="/bots/api#inlinekeyboardmarkup">InlineKeyboardMarkup</a> and <a href="/bots/api#replykeyboardmarkup">ReplyKeyboardMarkup</a>.</li>
+</ul>
+<p><strong>General</strong></p>
+<ul>
+<li>Added the parameters <em>can_stop</em> and <em>keep_on_stop</em> to the methods <a href="/bots/api#sendmessagedraft">sendMessageDraft</a> and <a href="/bots/api#sendrichmessagedraft">sendRichMessageDraft</a>.</li>
+<li>Added updates about user stopping message generation, represented by the class <a href="/bots/api#messagegenerationstopped">MessageGenerationStopped</a> and the field <em>stopped_message_generation</em> in the class <a href="/bots/api#update">Update</a>.</li>
+<li>Added the class <a href="/bots/api#communitychatjoined">CommunityChatJoined</a> and the field <em>community_chat_joined</em> to the class <a href="/bots/api#message">Message</a> for service messages about join of a chat from a community.</li>
+<li>Added the fields <em>text</em>, <em>entities</em> and <em>is_private</em> to the class <a href="/bots/api#uniquegiftinfo">UniqueGiftInfo</a>.</li>
+</ul>
+<h4><a class="anchor" name="july-14-2026" href="#july-14-2026"><i class="anchor-icon"></i></a>July 14, 2026</h4>
+<p><strong>Bot API 10.2</strong></p>
+<p><strong>Rich Messages</strong></p>
+<ul>
+<li>Added the class <a href="/bots/api#inputrichmessagemedia">InputRichMessageMedia</a> and the field <em>media</em> to the class <a href="/bots/api#inputrichmessage">InputRichMessage</a>, allowing bots to explicitly specify media used in <em>markdown</em> or <em>html</em> formatting when sending a rich message.</li>
+<li>Added the class <a href="/bots/api#inputmediavoicenote">InputMediaVoiceNote</a>, representing a voice message to be sent.</li>
+<li>Added the class <a href="/bots/api#inputrichblocklistitem">InputRichBlockListItem</a>, which represents an item in a list to be sent.</li>
+<li>Added the classes <a href="/bots/api#inputrichblockparagraph">InputRichBlockParagraph</a>, <a href="/bots/api#inputrichblocksectionheading">InputRichBlockSectionHeading</a>, <a href="/bots/api#inputrichblockpreformatted">InputRichBlockPreformatted</a>, <a href="/bots/api#inputrichblockfooter">InputRichBlockFooter</a>, <a href="/bots/api#inputrichblockdivider">InputRichBlockDivider</a>, <a href="/bots/api#inputrichblockmathematicalexpression">InputRichBlockMathematicalExpression</a>, <a href="/bots/api#inputrichblockanchor">InputRichBlockAnchor</a>, <a href="/bots/api#inputrichblocklist">InputRichBlockList</a>, <a href="/bots/api#inputrichblockblockquotation">InputRichBlockBlockQuotation</a>, <a href="/bots/api#inputrichblockpullquotation">InputRichBlockPullQuotation</a>, <a href="/bots/api#inputrichblockcollage">InputRichBlockCollage</a>, <a href="/bots/api#inputrichblockslideshow">InputRichBlockSlideshow</a>, <a href="/bots/api#inputrichblocktable">InputRichBlockTable</a>, <a href="/bots/api#inputrichblockdetails">InputRichBlockDetails</a>, <a href="/bots/api#inputrichblockmap">InputRichBlockMap</a>, <a href="/bots/api#inputrichblockanimation">InputRichBlockAnimation</a>, <a href="/bots/api#inputrichblockaudio">InputRichBlockAudio</a>, <a href="/bots/api#inputrichblockphoto">InputRichBlockPhoto</a>, <a href="/bots/api#inputrichblockvideo">InputRichBlockVideo</a>, <a href="/bots/api#inputrichblockvoicenote">InputRichBlockVoiceNote</a> and <a href="/bots/api#inputrichblockthinking">InputRichBlockThinking</a>, which represent different types of blocks available to format an outgoing rich message.</li>
+<li>Added the field <em>blocks</em> to the class <a href="/bots/api#inputrichmessage">InputRichMessage</a>, allowing bots to specify rich message formatting via block entities.</li>
+</ul>
+<p><strong>Ephemeral Messages</strong></p>
+<ul>
+<li>Introduced support for <a href="/bots/features#ephemeral-messages">Ephemeral Messages</a>, allowing bots to send group messages and receive commands that are visible only to a specific user and the bot.</li>
+<li>Added the field <em>is_ephemeral</em> to the class <a href="/bots/api#botcommand">BotCommand</a>.</li>
+<li>Added the field <em>receiver_user</em> to the class <a href="/bots/api#message">Message</a>.</li>
+<li>Added the field <em>ephemeral_message_id</em> to the class <a href="/bots/api#message">Message</a>.</li>
+<li>Added the parameters <em>receiver_user_id</em> and <em>callback_query_id</em> to the methods <a href="/bots/api#sendmessage">sendMessage</a>, <a href="/bots/api#sendanimation">sendAnimation</a>, <a href="/bots/api#sendaudio">sendAudio</a>, <a href="/bots/api#senddocument">sendDocument</a>, <a href="/bots/api#sendlivephoto">sendLivePhoto</a>, <a href="/bots/api#sendphoto">sendPhoto</a>, <a href="/bots/api#sendsticker">sendSticker</a>, <a href="/bots/api#sendvideo">sendVideo</a>, <a href="/bots/api#sendvideonote">sendVideoNote</a>, <a href="/bots/api#sendvoice">sendVoice</a>, <a href="/bots/api#sendcontact">sendContact</a>, <a href="/bots/api#sendlocation">sendLocation</a>, <a href="/bots/api#sendvenue">sendVenue</a>.</li>
+<li>Added the field <em>ephemeral_message_id</em> to the class <a href="/bots/api#replyparameters">ReplyParameters</a>, allowing bots to reply to ephemeral messages.</li>
+<li>Marked the field <em>message_id</em> in the class <a href="/bots/api#replyparameters">ReplyParameters</a> as optional if the field <em>ephemeral_message_id</em> is present.</li>
+<li>Added the methods <a href="/bots/api#editephemeralmessagetext">editEphemeralMessageText</a>, <a href="/bots/api#editephemeralmessagemedia">editEphemeralMessageMedia</a>, <a href="/bots/api#editephemeralmessagecaption">editEphemeralMessageCaption</a>, and  <a href="/bots/api#editephemeralmessagereplymarkup">editEphemeralMessageReplyMarkup</a> allowing bots to edit ephemeral messages.</li>
+<li>Added the method <a href="/bots/api#deleteephemeralmessage">deleteEphemeralMessage</a> allowing bots to delete ephemeral messages.</li>
+</ul>
+<p><strong>Communities</strong></p>
+<ul>
+<li>Introduced initial support for <strong>Communities</strong> - several supergroups, channels, and bots linked together around a shared topic or audience.</li>
+<li>Added the class <a href="/bots/api#community">Community</a> which represents a community.</li>
+<li>Added the class <a href="/bots/api#communitychatadded">CommunityChatAdded</a> and the field <em>community_chat_added</em> to the class <a href="/bots/api#message">Message</a>.</li>
+<li>Added the class <a href="/bots/api#communitychatremoved">CommunityChatRemoved</a> and the field <em>community_chat_removed</em> to the class <a href="/bots/api#message">Message</a>.</li>
+<li>Added the field <em>community</em> to the class <a href="/bots/api#chatfullinfo">ChatFullInfo</a>.</li>
+</ul>
+<p><strong>General</strong></p>
+<ul>
+<li>Added updates about changes to a user payment subscription, represented by the class <a href="/bots/api#botsubscriptionupdated">BotSubscriptionUpdated</a> and the field <em>subscription</em> in the class <a href="/bots/api#update">Update</a>.</li>
+<li>Hardened the security of Mini Apps by disallowing the usage of Mini App methods from origins different from the original Mini App domain. The protection will be automatically enabled for all Mini Apps on July 20, 2026. You can opt-out from the protection through the <a href="https://t.me/BotFather">@BotFather</a> Mini App. If you do so, you acknowledge that it is the responsibility of the bot to ensure that the Mini App has no links to untrusted sites.</li>
+</ul>
 <h4><a class="anchor" name="june-11-2026" href="#june-11-2026"><i class="anchor-icon"></i></a>June 11, 2026</h4>
 <p><strong>Bot API 10.1</strong></p>
 <p><strong>Rich Messages</strong></p>
@@ -1521,14 +1668,16 @@ To learn how to create…">
   </div>
 </div>
     </div>
-    <script src="/js/main.js?47"></script>
-    <script src="/js/jquery.min.js?1"></script>
+    <script src="/js/main.js?49"></script>
+    <script src="/js/tgsticker.js?32"></script>
+<script src="/js/jquery.min.js?1"></script>
 <script src="/js/bootstrap.min.js?1"></script>
 
+    <script src="/js/main-theme.js?6"></script>
     <script>window.initDevPageNav&&initDevPageNav();
 backToTopInit("Go up");
 removePreloadInit();
 </script>
   </body>
 </html>
-<!-- page generated in 27.52ms -->
+<!-- page generated in 25.47ms -->

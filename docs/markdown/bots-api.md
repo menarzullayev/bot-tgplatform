@@ -19,213 +19,223 @@ To learn how to create and set up a bot, please consult our **Introduction to Bo
 
 Subscribe to @BotNews to be the first to know about the latest updates and join the discussion in @BotTalk
 
-#### __June 11, 2026
+#### __November 22, 2026
 
-**Bot API 10.1**
+**Bot API 10.5**
 
-**Rich Messages**
+**Bot Settings**
 
-* Added support for Rich Messages, allowing bots to send highly structured text and stream AI-generated replies with seamless rich formatting.
+* Added the method setMySettings, allowing bots to change their settings, including inline mode settings, privacy mode, the ability to be added to groups, forum topic mode in private chats, and the mode of receiving callback queries.
 
-* Added the classes RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextDateTime, RichTextTextMention, RichTextSubscript, RichTextSuperscript, RichTextMarked, RichTextCode, RichTextCustomEmoji, RichTextMathematicalExpression, RichTextUrl, RichTextEmailAddress, RichTextPhoneNumber, RichTextBankCardNumber, RichTextMention, RichTextHashtag, RichTextCashtag, RichTextBotCommand, RichTextAnchor, RichTextAnchorLink, RichTextReference and RichTextReferenceLink, which represent different types of rich formatted text.
+* Added the ability to receive callback queries from buttons in messages sent by the bot with the field _inline_message_id_ instead of the field _message_ in the class CallbackQuery, depending on the parameter _callback_query_mode_ of the method setMySettings.
 
-* Added the class RichText, which represents rich formatted text.
+* Added the ability for bots to show the list of topics in a sidebar in private chats with the bot using the parameter _has_topic_sidebar_ of the method setMySettings.
 
-* Added the class RichBlockCaption, which represents the caption of a rich formatted text.
+* Split out the class BotFullInfo from the class User and changed the return type of the method getMe to _BotFullInfo_. The fields that were returned only in getMe were removed from the class User.
 
-* Added the class RichBlockTableCell, which represents a cell in a table.
+* Added the field _active_usernames_ to the class BotFullInfo, allowing the bot to get the list of all its active usernames.
 
-* Added the class RichBlockListItem, which represents an item in a list.
+* Added the field _inline_query_placeholder_ to the class BotFullInfo, allowing the bot to get its placeholder for inline queries.
 
-* Added the classes RichBlockParagraph, RichBlockSectionHeading, RichBlockPreformatted, RichBlockFooter, RichBlockDivider, RichBlockMathematicalExpression, RichBlockAnchor, RichBlockList, RichBlockBlockQuotation, RichBlockPullQuotation, RichBlockCollage, RichBlockSlideshow, RichBlockTable, RichBlockDetails, RichBlockMap, RichBlockAnimation, RichBlockAudio, RichBlockPhoto, RichBlockVideo, RichBlockVoiceNote and RichBlockThinking, which represent different types of blocks in a rich formatted message.
+* Added the field _needs_inline_query_location_ to the class BotFullInfo, allowing the bot to check whether it requests the location of the user with every inline query.
 
-* Added the class RichBlock, which represents a block in a rich formatted message.
-
-* Added the class RichMessage, which represents a rich formatted message.
-
-* Added the field _rich_message_ to the class Message.
-
-* Added the class InputRichMessage, describing a rich message to send.
-
-* Added the class InputRichMessageContent and allowed it to be used as InputMessageContent in results of inline, guest, and Web App queries.
-
-* Added the method sendRichMessage, allowing bots to send rich messages.
-
-* Added the method sendRichMessageDraft, allowing bots to stream partial rich messages.
-
-* Added the parameter _rich_message_ to the method editMessageText, allowing bots to edit rich messages.
-
-**Join Request Queries**
-
-* Added the field _supports_join_request_queries_ to the class User.
-
-* Added the field _guard_bot_ to the class ChatFullInfo.
-
-* Added the field _query_id_ to the class ChatJoinRequest.
-
-* Added the method answerChatJoinRequestQuery.
-
-* Added the method sendChatJoinRequestWebApp.
-
-**Polls**
-
-* Added the class Link and the field _link_ to the class PollMedia.
-
-* Added the class InputMediaLink and allowed it to be used as InputPollOptionMedia.
-
-#### __May 8, 2026
-
-**Bot API 10.0**
-
-**Guest Mode**
-
-* Introduced support for guest mode, allowing bots to receive certain messages and issue replies within chats they are not a member of.
-
-* Added the field _supports_guest_queries_ to the class User.
-
-* Added the fields _guest_bot_caller_user_ and _guest_bot_caller_chat_ to the class Message.
-
-* Added the field _guest_query_id_ to the class Message.
-
-* Added the field _guest_message_ to the class Update.
-
-* Added the class SentGuestMessage and the method answerGuestQuery.
-
-**Chat Management**
-
-* Added the field _can_react_to_messages_ to the classes ChatMemberRestricted and ChatPermissions.
-
-* Added the parameter _return_bots_ to the method getChatAdministrators.
-
-* Added the method deleteAllMessageReactions.
-
-* Added the method deleteMessageReaction.
-
-* Added the ability to see certain messages sent by other bots in groups.
-
-**Polls**
-
-* Added the classes InputMediaSticker, InputMediaLocation, and InputMediaVenue.
-
-* Added the class PollMedia, representing a media in a poll.
-
-* Added the field _media_ to the class Poll, allowing bots to see media in polls.
-
-* Added the field _explanation_media_ to the class Poll, allowing bots to see media in quiz explanations.
-
-* Added the field _media_ to the class PollOption, allowing bots to see media in poll options.
-
-* Added the class InputPollMedia and the parameters _media_ and _explanation_media_ to the method sendPoll, allowing bots to add media to polls.
-
-* Added the class InputPollOptionMedia and the field _media_ to the class InputPollOption, allowing bots to add media to poll options.
-
-* Added the field _members_only_ to the class Poll.
-
-* Added the parameter _members_only_ to the method sendPoll.
-
-* Added the field _country_codes_ to the class Poll.
-
-* Added the parameter _country_codes_ to the method sendPoll.
-
-* Decreased the minimum number of poll options from 2 to 1.
-
-**Live photos**
-
-* Added the class LivePhoto, which represents a photo with a short video.
-
-* Added the class InputMediaLivePhoto.
-
-* Added the field _live_photo_ to the classes Message and ExternalReplyInfo.
-
-* Added the method sendLivePhoto, allowing bots to send live photos.
-
-* Added the class PaidMediaLivePhoto, which describes a paid media with a live photo.
-
-* Added the class InputPaidMediaLivePhoto, allowing bots to send live photos as paid media.
-
-* Allowed to use live photos in sendMediaGroup and editMessageMedia,
+* Added the field _has_topic_sidebar_ to the class BotFullInfo, allowing the bot to check whether topics in private chats with the bot are shown in a sidebar.
 
 **General**
 
-* Allowed Secretary Bots to manage accounts of users without a Telegram Premium subscription.
+* Added the ability for bot owners to invite up to 10 users at once to private chats with the bot by pressing the link `https://t.me/botinvite/<bot_username>`. The bot can send messages to the invited users.
 
-* Added the ability to send messages to other bots via username if both bots enabled bot-to-bot communication.
+* Added the field _inviter_ to the class WriteAccessAllowed for service messages about users invited to the private chat with the bot by the owner of the bot.
 
-* Added the ability to reply to other bots from a business bot if the business bot enabled bot-to-bot communication.
+* Replaced the field _text_ with the field _blocks_ in the classes RichBlockExpandableBlockQuotation and InputRichBlockExpandableBlockQuotation, allowing expandable block quotations to contain arbitrary blocks.
 
-* Allowed bots to pass an empty text in the method sendMessageDraft.
+#### __November 9, 2026
 
-* Added the class BotAccessSettings and the method getManagedBotAccessSettings.
+**Bot API 10.4**
 
-* Added the method setManagedBotAccessSettings.
+**Widgets**
 
-* Added the method getUserPersonalChatMessages.
+* Added the class Widget and the field _widget_ to the classes Message and ExternalReplyInfo for messages with HTML widgets.
 
-#### __April 3, 2026
+* Added the method sendWidget, allowing bots to send messages with HTML widgets. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded.
 
-**Bot API 9.6**
+* Added the method sendSharedWidget, allowing bots to send again shared widgets created by the bot.
 
-**Managed Bots**
+* Added the class WidgetQuery and the field _widget_query_ to the class Update for queries sent to the bot by widgets in messages sent by the bot or via the bot.
 
-* Added the field _can_manage_bots_ to the class User.
+* Added the class SharedWidgetQuery and the field _shared_widget_query_ to the class Update for queries sent to the bot from forwarded messages with shared widgets.
 
-* Added the class KeyboardButtonRequestManagedBot and the field _request_managed_bot_ to the class KeyboardButton.
+* Added the classes WidgetQueryType, WidgetQueryTypeData, WidgetQueryTypeSignData, WidgetQueryTypeSentTransaction and WidgetQueryWallet, describing the type of a query from a widget. A query can contain data for the bot together with the TON wallet card of the user, data signed by a TON wallet of the user, or a notification about a transaction sent from a TON wallet of the user.
 
-* Added the class ManagedBotCreated and the field _managed_bot_created_ to the class Message.
+* Added the method answerWidgetQuery, allowing bots to answer queries from widgets.
 
-* Added updates about the creation of managed bots and the change of their token, represented by the class ManagedBotUpdated and the field _managed_bot_ in the class Update.
+* Added the method editMessageWidgetData, allowing bots to change data of a widget in a message.
 
-* Added the methods getManagedBotToken and replaceManagedBotToken.
+* Added the method editSharedWidgetData, allowing bots to change public data of a shared widget.
 
-* Added the class PreparedKeyboardButton and the method savePreparedKeyboardButton, allowing bots to request users, chats and managed bots from Mini Apps.
+* Added the classes InputWidgetMessageContent and InputSharedWidgetMessageContent, allowing bots to send widgets in response to inline queries. Currently, widgets can't be sent in response to inline queries in the production environment.
 
-* Added the method _requestChat_ to the class WebApp.
+* Widget messages can't be copied using the methods copyMessage and copyMessages.
 
-* Added support for `https://t.me/newbot/{manager_bot_username}/{suggested_bot_username}[?name={suggested_bot_name}]` links, allowing bots to request the creation of a managed bot via a link.
+* The right _can_send_other_messages_ in the classes ChatPermissions and ChatMemberRestricted now also allows sending widgets.
 
-**Polls**
+**Ephemeral messages**
 
-* Added support for quizzes with multiple correct answers.
+* Allowed bots to send ephemeral replies to callback queries in any chat except channel direct messages chats by specifying _callback_query_id_ without _receiver_user_id_ in the parameter _ephemeral_message_parameters_ of the methods sendMessage, sendRichMessage, sendAnimation, sendAudio, sendContact, sendDocument, sendLivePhoto, sendLocation, sendPhoto, sendSticker, sendVenue, sendVideo, sendVideoNote and sendVoice.
 
-* Replaced the field _correct_option_id_ with the field _correct_option_ids_ in the class Poll.
+* The field _receiver_user_id_ of the class EphemeralMessageParameters and the parameter _chat_id_ of the mentioned methods are optional now.
 
-* Replaced the parameter _correct_option_id_ with the parameter _correct_option_ids_ in the method sendPoll.
+**Quotes from rich messages**
 
-* Allowed to pass _allows_multiple_answers_ for quizzes in the method sendPoll.
+* Added the field _rich_texts_ to the class TextQuote for quotes chosen from a RichMessage.
 
-* Increased the maximum time for automatic poll closure to 2628000 seconds.
+* Added the field _quote_rich_texts_ to the class ReplyParameters, allowing bots to quote rich messages.
 
-* Added the field _allows_revoting_ to the class Poll.
+**TON wallet**
 
-* Added the parameter _allows_revoting_ to the method sendPoll.
+* Added the classes TonWalletCard, TonWalletCardSticker, TonNft and TonNftAttribute, and the field _ton_wallet_card_ to the class ChatFullInfo.
 
-* Added the parameter _shuffle_options_ to the method sendPoll.
+* Added the class TonWalletTransfer and the field _ton_wallet_transfer_ to the class Message for service messages about transfers with a TON wallet.
 
-* Added the parameter _allow_adding_options_ to the method sendPoll.
+* Renamed the class StoryAreaPosition to AreaPosition, because it is now also used to describe the position of stickers on TON wallet cards.
 
-* Added the parameter _hide_results_until_closes_ to the method sendPoll.
+**Chat share themes**
 
-* Added the fields _description_ and _description_entities_ to the class Poll.
+* Added the classes ChatShareTheme, ChatShareThemeEmoji and ChatShareThemeUniqueGift, and the field _share_theme_ to the class ChatFullInfo, describing the theme of the screen for sharing a link to a user or a chat.
 
-* Added the parameters _description_, _description_parse_mode_, and _description_entities_ to the method sendPoll.
+* Added the classes EmojiType, EmojiTypeEmoji and EmojiTypeCustomEmoji.
 
-* Added the field _persistent_id_ to the class PollOption, representing a persistent identifier for the option.
+* Added the classes ChatShareThemeBackdrop and ChatShareThemeBackdrops and the method getChatShareThemeBackdrops.
 
-* Added the field _option_persistent_ids_ to the class PollAnswer.
+**Gifts**
 
-* Added the fields _added_by_user_ and _added_by_chat_ to the class PollOption, denoting the user and the chat which added the option.
+* Added the method getUniqueGift, allowing bots to get information about a unique gift by its name.
 
-* Added the field _addition_date_ to the class PollOption, describing the date when the option was added.
+* Added the method deleteBusinessAccountGift, allowing bots to delete regular gifts owned by a managed business account without receiving Telegram Stars for them.
 
-* Added the class PollOptionAdded and the field _poll_option_added_ to the class Message.
+**General**
 
-* Added the class PollOptionDeleted and the field _poll_option_deleted_ to the class Message.
+* Allowed users with a Telegram Premium subscription to assign secondary usernames ending with “agent”, “ai”, “app”, “game”, or “gay” to up to 2 owned bots. Such usernames can be suggested in the field _suggested_username_ of the class KeyboardButtonRequestManagedBot.
 
-* Added the field _poll_option_id_ to the class ReplyParameters, allowing bots to reply to a specific poll option.
+* Added the class RichTextTonAddress representing an address in the TON blockchain in a RichMessage.
 
-* Added the field _reply_to_poll_option_id_ to the class Message.
+* Added the type “ton_address” to the class MessageEntity for addresses in the TON blockchain.
 
-* Allowed “date_time” entities in checklist title, checklist task text, TextQuote, ReplyParameters quote, sendGift, and giftPremiumSubscription.
+* Added the type “bank_card_number” to the class MessageEntity for bank card numbers.
+
+* Added the parameters _custom_description_parse_mode_ and _custom_description_entities_ to the methods verifyUser and verifyChat.
+
+* Added the class PaidMessagesWaived and the field _paid_messages_waived_ to the class Message for service messages about the sender using a link which allows sending messages without paying Telegram Stars.
+
+* Added the ability to create links to topics in private chats with the bot in the format `https://t.me/<bot_username>/<message_thread_id>`. Such a link opens the topic only for the user in the private chat with whom the topic exists.
+
+#### __August 24, 2026
+
+**Bot API 10.3**
+
+**Rich Messages**
+
+* Added the class RichMessageButton representing a button in a RichMessage.
+
+* Added the class RichTextButton.
+
+* Added the classes RichBlockButtons and InputRichBlockButtons.
+
+* Added the field _is_compact_ to the classes RichBlockTable and InputRichBlockTable.
+
+* Added the classes RichBlockExpandableBlockQuotation and InputRichBlockExpandableBlockQuotation representing a block quotation, which can be expanded or collapsed back.
+
+* Added the classes RichBlockDocument and InputRichBlockDocument, containing a file.
+
+* Added support for links of the form `tg://document?id=` for general file uploads in rich messages.
+
+**Ephemeral messages**
+
+* Added the class EphemeralMessageParameters and replaced the parameters _receiver_user_id_ and _callback_query_id_ in the methods sendMessage, sendAnimation, sendAudio, sendDocument, sendLivePhoto, sendPhoto, sendSticker, sendVideo, sendVideoNote, sendVoice, sendContact, sendLocation and sendVenue with the parameter _ephemeral_message_parameters_.
+
+* Added the parameter _ephemeral_message_parameters_ to the method sendRichMessage.
+
+* Added the field _replace_callback_query_message_ to the class EphemeralMessageParameters, which allows bots to show an ephemeral message in place of the original message.
+
+* Supported upload of new files in editEphemeralMessageMedia.
+
+* Added the parameter _show_caption_above_media_ to the method editEphemeralMessageCaption.
+
+* Added the parameter _rich_message_ to the method editEphemeralMessageText.
+
+* Added the field _can_send_welcome_messages_ to the classes ChatAdministratorRights and ChatMemberAdministrator.
+
+* Added the parameter _can_send_welcome_messages_ to the method promoteChatMember.
+
+**Reply markup**
+
+* Added the class DisabledButton and the field _disabled_ to the class InlineKeyboardButton.
+
+* Added the field _force_reply_ to the classes InlineKeyboardMarkup and ReplyKeyboardMarkup.
+
+**General**
+
+* Added the parameters _can_stop_ and _keep_on_stop_ to the methods sendMessageDraft and sendRichMessageDraft.
+
+* Added updates about user stopping message generation, represented by the class MessageGenerationStopped and the field _stopped_message_generation_ in the class Update.
+
+* Added the class CommunityChatJoined and the field _community_chat_joined_ to the class Message for service messages about join of a chat from a community.
+
+* Added the fields _text_, _entities_ and _is_private_ to the class UniqueGiftInfo.
+
+#### __July 14, 2026
+
+**Bot API 10.2**
+
+**Rich Messages**
+
+* Added the class InputRichMessageMedia and the field _media_ to the class InputRichMessage, allowing bots to explicitly specify media used in _markdown_ or _html_ formatting when sending a rich message.
+
+* Added the class InputMediaVoiceNote, representing a voice message to be sent.
+
+* Added the class InputRichBlockListItem, which represents an item in a list to be sent.
+
+* Added the classes InputRichBlockParagraph, InputRichBlockSectionHeading, InputRichBlockPreformatted, InputRichBlockFooter, InputRichBlockDivider, InputRichBlockMathematicalExpression, InputRichBlockAnchor, InputRichBlockList, InputRichBlockBlockQuotation, InputRichBlockPullQuotation, InputRichBlockCollage, InputRichBlockSlideshow, InputRichBlockTable, InputRichBlockDetails, InputRichBlockMap, InputRichBlockAnimation, InputRichBlockAudio, InputRichBlockPhoto, InputRichBlockVideo, InputRichBlockVoiceNote and InputRichBlockThinking, which represent different types of blocks available to format an outgoing rich message.
+
+* Added the field _blocks_ to the class InputRichMessage, allowing bots to specify rich message formatting via block entities.
+
+**Ephemeral Messages**
+
+* Introduced support for Ephemeral Messages, allowing bots to send group messages and receive commands that are visible only to a specific user and the bot.
+
+* Added the field _is_ephemeral_ to the class BotCommand.
+
+* Added the field _receiver_user_ to the class Message.
+
+* Added the field _ephemeral_message_id_ to the class Message.
+
+* Added the parameters _receiver_user_id_ and _callback_query_id_ to the methods sendMessage, sendAnimation, sendAudio, sendDocument, sendLivePhoto, sendPhoto, sendSticker, sendVideo, sendVideoNote, sendVoice, sendContact, sendLocation, sendVenue.
+
+* Added the field _ephemeral_message_id_ to the class ReplyParameters, allowing bots to reply to ephemeral messages.
+
+* Marked the field _message_id_ in the class ReplyParameters as optional if the field _ephemeral_message_id_ is present.
+
+* Added the methods editEphemeralMessageText, editEphemeralMessageMedia, editEphemeralMessageCaption, and  editEphemeralMessageReplyMarkup allowing bots to edit ephemeral messages.
+
+* Added the method deleteEphemeralMessage allowing bots to delete ephemeral messages.
+
+**Communities**
+
+* Introduced initial support for **Communities** - several supergroups, channels, and bots linked together around a shared topic or audience.
+
+* Added the class Community which represents a community.
+
+* Added the class CommunityChatAdded and the field _community_chat_added_ to the class Message.
+
+* Added the class CommunityChatRemoved and the field _community_chat_removed_ to the class Message.
+
+* Added the field _community_ to the class ChatFullInfo.
+
+**General**
+
+* Added updates about changes to a user payment subscription, represented by the class BotSubscriptionUpdated and the field _subscription_ in the class Update.
+
+* Hardened the security of Mini Apps by disallowing the usage of Mini App methods from origins different from the original Mini App domain. The protection will be automatically enabled for all Mini Apps on July 20, 2026. You can opt-out from the protection through the @BotFather Mini App. If you do so, you acknowledge that it is the responsibility of the bot to ensure that the Mini App has no links to untrusted sites.
 
 **See earlier changes »**
 
@@ -251,7 +261,7 @@ We support **GET** and **POST** HTTP methods. We support four ways of passing pa
 
 * multipart/form-data (use to upload files)
 
-The response contains a JSON object, which always has a Boolean field 'ok' and may have an optional String field 'description' with a human-readable description of the result. If 'ok' equals _True_, the request was successful and the result of the query can be found in the 'result' field. In case of an unsuccessful request, 'ok' equals false and the error is explained in the 'description'. An Integer 'error_code' field is also returned, but its contents are subject to change in the future. Some errors may also have an optional field 'parameters' of the type ResponseParameters, which can help to automatically handle the error.
+The response contains a JSON object, which always has a Boolean field 'ok' and may have an optional String field 'description' with a human-readable description of the result. If 'ok' equals _True_, the request was successful and the result of the query can be found in the 'result' field. In case of an unsuccessful request, 'ok' equals _False_ and the error is explained in the 'description'. An Integer 'error_code' field is also returned, but its contents are subject to change in the future. Some errors may also have an optional field 'parameters' of the type ResponseParameters, which can help to automatically handle the error.
 
 * All methods in the Bot API are case-insensitive.
 
@@ -306,7 +316,7 @@ Description
 
 update_id
 Integer
-The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using webhooks, since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then identifier of the next update will be chosen randomly instead of sequentially.
+The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This identifier becomes especially handy if you're using webhooks, since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then the identifier of the next update will be chosen randomly instead of sequentially.
 
 message
 Message
@@ -350,7 +360,7 @@ _Optional_. A reaction to a message was changed by a user. The bot must be an ad
 
 message_reaction_count
 MessageReactionCountUpdated
-_Optional_. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify `"message_reaction_count"` in the list of _allowed_updates_ to receive these updates. The updates are grouped and can be sent with delay up to a few minutes.
+_Optional_. Reactions to a message with anonymous reactions were changed. The bot must be an administrator in the chat and must explicitly specify `"message_reaction_count"` in the list of _allowed_updates_ to receive these updates. The updates are grouped and can be sent with a delay of up to a few minutes.
 
 inline_query
 InlineQuery
@@ -358,11 +368,19 @@ _Optional_. New incoming inline query
 
 chosen_inline_result
 ChosenInlineResult
-_Optional_. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our documentation on the feedback collecting for details on how to enable these updates for your bot.
+_Optional_. The result of an inline query that was chosen by a user and sent to their chat partner. Please see our documentation on the feedback collecting for details on how to enable these updates for your bot. The updates can also be enabled using the parameter _inline_feedback_share_denominator_ of the method setMySettings.
 
 callback_query
 CallbackQuery
 _Optional_. New incoming callback query
+
+widget_query
+WidgetQuery
+_Optional_. New incoming query from a widget in a message sent by the bot or via the bot
+
+shared_widget_query
+SharedWidgetQuery
+_Optional_. New incoming query from a forwarded message with a shared widget
 
 shipping_query
 ShippingQuery
@@ -378,7 +396,7 @@ _Optional_. A user purchased paid media with a non-empty payload sent by the bot
 
 poll
 Poll
-_Optional_. New poll state. Bots receive only updates about manually stopped polls and polls, which are sent by the bot.
+_Optional_. New poll state. Bots receive only updates about manually stopped polls and polls which are sent by the bot.
 
 poll_answer
 PollAnswer
@@ -406,7 +424,15 @@ _Optional_. A boost was removed from a chat. The bot must be an administrator in
 
 managed_bot
 ManagedBotUpdated
-_Optional_. A new bot was created to be managed by the bot, or token or owner of a managed bot was changed
+_Optional_. A new bot was created to be managed by the bot, or the token or owner of a managed bot was changed
+
+subscription
+BotSubscriptionUpdated
+_Optional_. User payment subscription has changed
+
+stopped_message_generation
+MessageGenerationStopped
+_Optional_. A user asked the bot to stop the generation of a message
 
 #### __getUpdates
 
@@ -430,7 +456,7 @@ Limits the number of updates to be retrieved. Values between 1-100 are accepted.
 timeout
 Integer
 Optional
-Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive, short polling should be used for testing purposes only.
+Timeout in seconds for long polling. Defaults to 0, i.e. usual short polling. Should be positive; short polling should be used for testing purposes only.
 
 allowed_updates
 Array of String
@@ -447,7 +473,7 @@ Please note that this parameter doesn't affect updates created before the call t
 
 #### __setWebhook
 
-Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code different from `2XY`), we will repeat the request and give up after a reasonable amount of attempts. Returns _True_ on success.
+Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request (a request with response HTTP status code different from `2XY`), we will repeat the request and give up after a reasonable number of attempts. Returns _True_ on success.
 
 If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter _secret_token_. If specified, the request will contain a header “X-Telegram-Bot-Api-Secret-Token” with the secret token as content.
 
@@ -480,7 +506,7 @@ allowed_updates
 Array of String
 Optional
 A JSON-serialized list of the update types you want your bot to receive. For example, specify `["message", "edited_channel_post", "callback_query"]` to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except _chat_member_, _message_reaction_, and _message_reaction_count_ (default). If not specified, the previous setting will be used.
-Please note that this parameter doesn't affect updates created before the call to the setWebhook, so unwanted updates may be received for a short period of time.
+Please note that this parameter doesn't affect updates created before the call to setWebhook, so unwanted updates may be received for a short period of time.
 
 drop_pending_updates
 Boolean
@@ -496,7 +522,7 @@ A secret token to be sent in a header “X-Telegram-Bot-Api-Secret-Token” in e
 
 **Notes**
 **1.** You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.
-**2.** To use a self-signed certificate, you need to upload your public key certificate using _certificate_ parameter. Please upload as InputFile, sending a String will not work.
+**2.** To use a self-signed certificate, you need to upload your public key certificate using the _certificate_ parameter. Please upload it as InputFile; sending a String will not work.
 **3.** Ports currently supported _for webhooks_: **443, 80, 88, 8443**.
 
 If you're having any trouble setting up webhooks, please check out this amazing guide to webhooks.
@@ -517,7 +543,7 @@ Pass _True_ to drop all pending updates
 
 #### __getWebhookInfo
 
-Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the _url_ field empty.
+Use this method to get the current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, it will return an object with the _url_ field empty.
 
 #### __WebhookInfo
 
@@ -565,13 +591,93 @@ _Optional_. A list of update types the bot is subscribed to. Defaults to all upd
 
 ### __Available types
 
-All types used in the Bot API responses are represented as JSON-objects.
+All types used in the Bot API responses are represented as JSON objects.
 
 It is safe to use 32-bit signed integers for storing all **Integer** fields unless otherwise noted.
 
 >
 
-**Optional** fields may be not returned when irrelevant.
+**Optional** fields may not be returned when irrelevant.
+
+#### __BotFullInfo
+
+This object contains full information about the bot itself.
+
+Field
+Type
+Description
+
+id
+Integer
+Unique identifier for this bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
+
+is_bot
+True
+Always _True_
+
+first_name
+String
+Bot's first name
+
+username
+String
+_Optional_. Bot's username
+
+active_usernames
+Array of String
+_Optional_. If non-empty, the list of all active usernames of the bot
+
+can_join_groups
+Boolean
+_True_, if the bot can be added to groups
+
+can_read_all_group_messages
+Boolean
+_True_, if privacy mode is disabled for the bot
+
+supports_guest_queries
+Boolean
+_True_, if the bot supports guest queries from chats it is not a member of
+
+supports_inline_queries
+Boolean
+_True_, if the bot supports inline queries
+
+inline_query_placeholder
+String
+_Optional_. Placeholder for inline queries, which is shown in the input field after the bot's username; omitted if the default placeholder is used
+
+needs_inline_query_location
+Boolean
+_True_, if the bot requests the location of the user with every inline query
+
+can_connect_to_business
+Boolean
+_True_, if the bot can be connected to a user account to manage it
+
+has_main_web_app
+Boolean
+_True_, if the bot has a main Web App
+
+has_topics_enabled
+Boolean
+_True_, if the bot has forum topic mode enabled in private chats
+
+allows_users_to_create_topics
+Boolean
+_True_, if the bot allows users to create and delete topics in private chats
+
+has_topic_sidebar
+Boolean
+_True_, if topics in private chats with the bot are shown in a sidebar
+
+can_manage_bots
+Boolean
+_True_, if other bots can be created to be controlled by the bot
+
+supports_join_request_queries
+Boolean
+_True_, if the bot supports join request queries and can be assigned to process them
 
 #### __User
 
@@ -583,7 +689,7 @@ Description
 
 id
 Integer
-Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+Unique identifier for this user or bot. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
 
 is_bot
 Boolean
@@ -613,46 +719,6 @@ added_to_attachment_menu
 True
 _Optional_. _True_, if this user added the bot to the attachment menu
 
-can_join_groups
-Boolean
-_Optional_. _True_, if the bot can be invited to groups. Returned only in getMe.
-
-can_read_all_group_messages
-Boolean
-_Optional_. _True_, if privacy mode is disabled for the bot. Returned only in getMe.
-
-supports_guest_queries
-Boolean
-_Optional_. _True_, if the bot supports guest queries from chats it is not a member of. Returned only in getMe.
-
-supports_inline_queries
-Boolean
-_Optional_. _True_, if the bot supports inline queries. Returned only in getMe.
-
-can_connect_to_business
-Boolean
-_Optional_. _True_, if the bot can be connected to a user account to manage it. Returned only in getMe.
-
-has_main_web_app
-Boolean
-_Optional_. _True_, if the bot has a main Web App. Returned only in getMe.
-
-has_topics_enabled
-Boolean
-_Optional_. _True_, if the bot has forum topic mode enabled in private chats. Returned only in getMe.
-
-allows_users_to_create_topics
-Boolean
-_Optional_. _True_, if the bot allows users to create and delete topics in private chats. Returned only in getMe.
-
-can_manage_bots
-Boolean
-_Optional_. _True_, if other bots can be created to be controlled by the bot. Returned only in getMe.
-
-supports_join_request_queries
-Boolean
-_Optional_. _True_, if the bot supports join request queries and can be assigned to process them. Returned only in getMe.
-
 #### __Chat
 
 This object represents a chat.
@@ -663,7 +729,7 @@ Description
 
 id
 Integer
-Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 
 type
 String
@@ -703,7 +769,7 @@ Description
 
 id
 Integer
-Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+Unique identifier for this chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 
 type
 String
@@ -803,7 +869,7 @@ _Optional_. Bio of the other party in a private chat
 
 has_private_forwards
 True
-_Optional_. _True_, if privacy settings of the other party in the private chat allows to use `tg://user?id=<user_id>` links only in chats with the user
+_Optional_. _True_, if the privacy settings of the other party in the private chat allow using `tg://user?id=<user_id>` links only in chats with the user
 
 has_restricted_voice_and_video_messages
 True
@@ -883,7 +949,7 @@ _Optional_. For supergroups, the name of the group's custom emoji sticker set. C
 
 linked_chat_id
 Integer
-_Optional_. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64 bit integer or double-precision float type are safe for storing this identifier.
+_Optional_. Unique identifier for the linked chat, i.e. the discussion group identifier for a channel and vice versa; for supergroups and channel chats. This identifier may be greater than 32 bits and some programming languages may have difficulty/silent defects in interpreting it. But it is smaller than 52 bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 
 location
 ChatLocation
@@ -909,6 +975,18 @@ guard_bot
 User
 _Optional_. The bot that processes join request queries in the chat. The field is only available to chat administrators.
 
+community
+Community
+_Optional_. The Community to which the chat belongs
+
+ton_wallet_card
+TonWalletCard
+_Optional_. For private chats, the TON wallet card of the user, which is shown on their profile page
+
+share_theme
+ChatShareTheme
+_Optional_. For private chats, supergroups and channels, the theme of the screen for sharing a link to the user or the chat; omitted if the default theme is used
+
 #### __Message
 
 This object represents a message.
@@ -919,7 +997,7 @@ Description
 
 message_id
 Integer
-Unique message identifier inside this chat. In specific instances (e.g., message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
+Unique message identifier inside this chat; 0 for ephemeral messages. In specific instances (e.g., a message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
 
 message_thread_id
 Integer
@@ -948,6 +1026,14 @@ _Optional_. The bot that actually sent the message on behalf of the business acc
 sender_tag
 String
 _Optional_. Tag or custom title of the sender of the message; for supergroups only
+
+receiver_user
+User
+_Optional_. For ephemeral messages, the user who received the message
+
+ephemeral_message_id
+Integer
+_Optional_. For ephemeral messages, identifier of the ephemeral message inside this chat. The identifier may be reused for another ephemeral message after the message is deleted or expires.
 
 date
 Integer
@@ -979,7 +1065,7 @@ _Optional_. _True_, if the message is a channel post that was automatically forw
 
 reply_to_message
 Message
-_Optional_. For replies in the same chat and message thread, the original message. Note that the Message object in this field will not contain further _reply_to_message_ fields even if it itself is a reply.
+_Optional_. For replies in the same chat and message thread, the original message. Note that the Message object in this field will not contain further _reply_to_message_ fields even if it itself is a reply. If the message is a reply to an ephemeral message, then this field may be omitted.
 
 external_reply
 ExternalReplyInfo
@@ -1109,9 +1195,13 @@ voice
 Voice
 _Optional_. Message is a voice message, information about the file
 
+widget
+Widget
+_Optional_. Message is an HTML widget, information about the widget
+
 caption
 String
-_Optional_. Caption for the animation, audio, document, paid media, photo, video or voice
+_Optional_. Caption for the animation, audio, document, live photo, paid media, photo, video, voice, or widget
 
 caption_entities
 Array of MessageEntity
@@ -1119,7 +1209,7 @@ _Optional_. For messages with a caption, special entities like usernames, URLs, 
 
 show_caption_above_media
 True
-_Optional_. _True_, if the caption must be shown above the message media
+_Optional_. _True_, if the caption must be shown above the message media or the widget
 
 has_media_spoiler
 True
@@ -1175,7 +1265,7 @@ _Optional_. A chat title was changed to this value
 
 new_chat_photo
 Array of PhotoSize
-_Optional_. A chat photo was change to this value
+_Optional_. A chat photo was changed to this value
 
 delete_chat_photo
 True
@@ -1187,11 +1277,11 @@ _Optional_. Service message: the group has been created
 
 supergroup_chat_created
 True
-_Optional_. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because bot can't be a member of a supergroup when it is created. It can only be found in reply_to_message if someone replies to a very first message in a directly created supergroup.
+_Optional_. Service message: the supergroup has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a supergroup when it is created. It can only be found in reply_to_message if someone replies to the very first message in a directly created supergroup.
 
 channel_chat_created
 True
-_Optional_. Service message: the channel has been created. This field can't be received in a message coming through updates, because bot can't be a member of a channel when it is created. It can only be found in reply_to_message if someone replies to a very first message in a channel.
+_Optional_. Service message: the channel has been created. This field can't be received in a message coming through updates, because a bot can't be a member of a channel when it is created. It can only be found in reply_to_message if someone replies to the very first message in a channel.
 
 message_auto_delete_timer_changed
 MessageAutoDeleteTimerChanged
@@ -1199,11 +1289,11 @@ _Optional_. Service message: auto-delete timer settings changed in the chat
 
 migrate_to_chat_id
 Integer
-_Optional_. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+_Optional_. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 
 migrate_from_chat_id
 Integer
-_Optional_. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+_Optional_. The supergroup has been migrated from a group with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 
 pinned_message
 MaybeInaccessibleMessage
@@ -1247,7 +1337,7 @@ _Optional_. The domain name of the website on which the user has logged in. More
 
 write_access_allowed
 WriteAccessAllowed
-_Optional_. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess
+_Optional_. Service message: the user allowed the bot to write messages after adding it to the attachment or side menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or the user was invited to the private chat with the bot by the owner of the bot
 
 passport_data
 PassportData
@@ -1255,7 +1345,7 @@ _Optional_. Telegram Passport data
 
 proximity_alert_triggered
 ProximityAlertTriggered
-_Optional_. Service message. A user in the chat triggered another user's proximity alert while sharing Live Location.
+_Optional_. Service message: a user in the chat triggered another user's proximity alert while sharing Live Location
 
 boost_added
 ChatBoostAdded
@@ -1272,6 +1362,18 @@ _Optional_. Service message: some tasks in a checklist were marked as done or no
 checklist_tasks_added
 ChecklistTasksAdded
 _Optional_. Service message: tasks were added to a checklist
+
+community_chat_added
+CommunityChatAdded
+_Optional_. Service message: chat or bot added to a Community
+
+community_chat_joined
+CommunityChatJoined
+_Optional_. Service message: chat was joined by a user from a Community
+
+community_chat_removed
+CommunityChatRemoved
+_Optional_. Service message: chat or bot removed from a Community
 
 direct_message_price_changed
 DirectMessagePriceChanged
@@ -1325,6 +1427,10 @@ paid_message_price_changed
 PaidMessagePriceChanged
 _Optional_. Service message: the price for paid messages has changed in the chat
 
+paid_messages_waived
+PaidMessagesWaived
+_Optional_. Service message: the sender of the message used a link of the other user, which allows sending messages to the user without paying Telegram Stars
+
 poll_option_added
 PollOptionAdded
 _Optional_. Service message: answer option was added to a poll
@@ -1352,6 +1458,10 @@ _Optional_. Service message: payment for a suggested post was received
 suggested_post_refunded
 SuggestedPostRefunded
 _Optional_. Service message: payment for a suggested post was refunded
+
+ton_wallet_transfer
+TonWalletTransfer
+_Optional_. Service message: a transfer with a TON wallet
 
 video_chat_scheduled
 VideoChatScheduled
@@ -1387,7 +1497,7 @@ Description
 
 message_id
 Integer
-Unique message identifier. In specific instances (e.g., message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
+Unique message identifier. In specific instances (e.g., a message containing a video sent to a big chat), the server might automatically schedule a message instead of sending it immediately. In such cases, this field will be 0 and the relevant message will be unusable until it is actually sent.
 
 #### __InaccessibleMessage
 
@@ -1427,7 +1537,7 @@ Description
 
 type
 String
-Type of the entity. Currently, can be “mention” (`@username`), “hashtag” (`#hashtag` or `#hashtag@chatusername`), “cashtag” (`$USD` or `$USD@chatusername`), “bot_command” (`/start@jobs_bot`), “url” (`https://telegram.org`), “email” (`do-not-reply@telegram.org`), “phone_number” (`+1-212-555-0123`), “bold” (**bold text**), “italic” (_italic text_), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time).
+Type of the entity. Currently, can be “mention” (`@username`), “hashtag” (`#hashtag` or `#hashtag@chatusername`), “cashtag” (`$USD` or `$USD@chatusername`), “bot_command” (`/start@jobs_bot`), “url” (`https://telegram.org`), “email” (`do-not-reply@telegram.org`), “phone_number” (`+1-212-555-0123`), “bank_card_number” (bank card number), “ton_address” (address in the TON blockchain), “bold” (**bold text**), “italic” (_italic text_), “underline” (underlined text), “strikethrough” (strikethrough text), “spoiler” (spoiler message), “blockquote” (block quotation), “expandable_blockquote” (collapsed-by-default block quotation), “code” (monowidth string), “pre” (monowidth block), “text_link” (for clickable text URLs), “text_mention” (for users without usernames), “custom_emoji” (for inline custom emoji stickers), or “date_time” (for formatted date and time).
 
 offset
 Integer
@@ -1439,7 +1549,7 @@ Length of the entity in UTF-16 code units
 
 url
 String
-_Optional_. For “text_link” only, URL that will be opened after user taps on the text
+_Optional_. For “text_link” only, URL that will be opened after the user taps on the text
 
 user
 User
@@ -1471,15 +1581,19 @@ Description
 
 text
 String
-Text of the quoted part of a message that is replied to by the given message
+Text of the quoted part of a message that is replied to by the given message; may be empty if the quote was chosen from a rich message
 
 entities
 Array of MessageEntity
 _Optional_. Special entities that appear in the quote. Currently, only _bold_, _italic_, _underline_, _strikethrough_, _spoiler_, _custom_emoji_, and _date_time_ entities are kept in quotes.
 
+rich_texts
+Array of RichText
+_Optional_. Rich text of the quote if it was chosen from a rich message. May contain only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them.
+
 position
 Integer
-Approximate quote position in the original message in UTF-16 code units as specified by the sender
+Approximate quote position in the original message in UTF-16 code units as specified by the sender. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds.
 
 is_manual
 True
@@ -1553,6 +1667,10 @@ voice
 Voice
 _Optional_. Message is a voice message, information about the file
 
+widget
+Widget
+_Optional_. Message is an HTML widget, information about the widget
+
 has_media_spoiler
 True
 _Optional_. _True_, if the message media is covered by a spoiler animation
@@ -1607,19 +1725,23 @@ Description
 
 message_id
 Integer
-Identifier of the message that will be replied to in the current chat, or in the chat _chat_id_ if it is specified
+_Optional_. Identifier of the message that will be replied to in the current chat, or in the chat _chat_id_ if it is specified. Required if _ephemeral_message_id_ isn't specified.
 
 chat_id
 Integer or String
-_Optional_. If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup or channel in the format `@username`. Not supported for messages sent on behalf of a business account and messages from channel direct messages chats.
+_Optional_. If the message to be replied to is from a different chat, unique identifier for the chat or username of the bot, supergroup, or channel in the format `@username`. Not supported for messages sent on behalf of a business account, messages from channel direct messages chats and ephemeral messages.
+
+ephemeral_message_id
+Integer
+_Optional_. Identifier of the incoming ephemeral message that will be replied to in the current chat. A reply to an ephemeral message must itself be an ephemeral message. An ephemeral message may only be replied to within 15 seconds of being sent. Required if _message_id_ isn't specified.
 
 allow_sending_without_reply
 Boolean
-_Optional_. Pass _True_ if the message should be sent even if the specified message to be replied to is not found. Always _False_ for replies in another chat or forum topic. Always _True_ for messages sent on behalf of a business account.
+_Optional_. Pass _True_ if the message should be sent even if the specified message to be replied to is not found. Always _False_ for replies in another chat or forum topic, and sent ephemeral messages. Always _True_ for messages sent on behalf of a business account.
 
 quote
 String
-_Optional_. Quoted part of the message to be replied to; 0-1024 characters after entities parsing. The quote must be an exact substring of the message to be replied to, including _bold_, _italic_, _underline_, _strikethrough_, _spoiler_, _custom_emoji_, and _date_time_ entities. The message will fail to send if the quote isn't found in the original message.
+_Optional_. Quoted part of the message to be replied to; 0-1024 characters after entities parsing. The quote must be an exact substring of the message to be replied to, including _bold_, _italic_, _underline_, _strikethrough_, _spoiler_, _custom_emoji_, and _date_time_ entities. The message will fail to send if the quote isn't found in the original message. Ignored for ephemeral messages.
 
 quote_parse_mode
 String
@@ -1629,9 +1751,13 @@ quote_entities
 Array of MessageEntity
 _Optional_. A JSON-serialized list of special entities that appear in the quote. It can be specified instead of _quote_parse_mode_.
 
+quote_rich_texts
+Array of RichText
+_Optional_. A JSON-serialized list of quoted parts of the rich message to be replied to. Must contain one element for each quoted text of the message in the order of their appearance. Each of the following is a separate quoted text: the text of a paragraph, a heading, a preformatted block, a footer, or a mathematical expression; the text and the credit of a block quotation or a pull quotation; the summary of a details block; the caption and each cell of a table; the text and the credit of a caption of a media block, a collage, a slideshow, or a map. Texts of blocks nested in lists, block quotations, details, collages, and slideshows are separate quoted texts too. The first and the last elements can contain only a part of the corresponding text; all other elements must contain the whole text. Formatting of the quoted parts must be kept, and rich texts must be nested in the same way as in the message received from the server. Mathematical expressions must be quoted entirely. Buttons in RichBlockButtons, anchors and dividers can't be quoted. Up to 32 quoted texts with a total length of up to 1024 characters can be specified. Only plain text, RichTextBold, RichTextItalic, RichTextUnderline, RichTextStrikethrough, RichTextSpoiler, RichTextSubscript, RichTextSuperscript, RichTextDateTime, RichTextCustomEmoji, RichTextMathematicalExpression, and arrays of them are kept in the quote; other rich text types are replaced with their text. If non-empty, then _quote_, _quote_parse_mode_ and _quote_entities_ are ignored.
+
 quote_position
 Integer
-_Optional_. Position of the quote in the original message in UTF-16 code units
+_Optional_. Position of the quote in the original message in UTF-16 code units. For quotes from rich messages, it is the position in the text formed by joining plain texts of all quotable texts of the message, separated by line feeds.
 
 checklist_task_id
 Integer
@@ -1640,6 +1766,26 @@ _Optional_. Identifier of the specific checklist task to be replied to
 poll_option_id
 String
 _Optional_. Persistent identifier of the specific poll option to be replied to
+
+#### __EphemeralMessageParameters
+
+Describes the parameters of an ephemeral message to be sent.
+
+Field
+Type
+Description
+
+receiver_user_id
+Integer
+_Optional_. Identifier of the user who will receive the message; required unless the message is sent as an ephemeral reply to a callback query. If omitted, then the parameter _chat_id_ of the method is ignored. If specified together with _callback_query_id_, then it must be the identifier of the user who pressed the button. Must be omitted for messages sent in chats where the bot isn't a member, unless the message is a reply to an ephemeral message. It is not guaranteed that the user will receive the message, especially if they are offline. See here for more details.
+
+callback_query_id
+String
+_Optional_. Identifier of the callback query which triggered the message, if any. If specified and _receiver_user_id_ is omitted, then the message is sent as an ephemeral reply to the callback query and will be shown only to the user who pressed the button. Ephemeral replies can't be sent to callback queries from messages in channel direct messages chats. The bot must still answer the callback query using answerCallbackQuery.
+
+replace_callback_query_message
+Boolean
+_Optional_. Pass _True_ if the ephemeral message must be shown in place of the original message. Must be _False_ for callback queries from ephemeral messages, which must be edited using regular _editEphemeralMessage…_ methods.
 
 #### __MessageOrigin
 
@@ -1815,7 +1961,7 @@ _Optional_. MIME type of the file as defined by the sender
 
 file_size
 Integer
-_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 
 #### __Audio
 
@@ -1855,7 +2001,7 @@ _Optional_. MIME type of the file as defined by the sender
 
 file_size
 Integer
-_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 
 thumbnail
 PhotoSize
@@ -1891,7 +2037,7 @@ _Optional_. MIME type of the file as defined by the sender
 
 file_size
 Integer
-_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 
 #### __LivePhoto
 
@@ -1907,11 +2053,11 @@ _Optional_. Available sizes of the corresponding static photo
 
 file_id
 String
-Identifier for the video file which can be used to download or reuse the file
+Identifier for the video file, which can be used to download or reuse the file
 
 file_unique_id
 String
-Unique identifier for the video file which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
+Unique identifier for the video file, which is supposed to be the same over time and for different bots. Can't be used to download or reuse the file.
 
 width
 Integer
@@ -1931,7 +2077,7 @@ _Optional_. MIME type of the file as defined by the sender
 
 file_size
 Integer
-_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 
 #### __Story
 
@@ -1979,7 +2125,7 @@ Codec that was used to encode the video, for example, “h264”, “h265”, or
 
 file_size
 Integer
-_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 
 #### __Video
 
@@ -2035,11 +2181,11 @@ _Optional_. MIME type of the file as defined by the sender
 
 file_size
 Integer
-_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 
 #### __VideoNote
 
-This object represents a video message (available in Telegram apps as of v.4.0).
+This object represents a video message.
 
 Field
 Type
@@ -2095,7 +2241,39 @@ _Optional_. MIME type of the file as defined by the sender
 
 file_size
 Integer
-_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
+
+#### __Widget
+
+This object describes an HTML widget.
+
+Field
+Type
+Description
+
+id
+String
+_Optional_. Unique identifier of the shared widget, which can be used to send the widget again using the method sendSharedWidget; omitted if the widget isn't shared
+
+width
+Integer
+_Optional_. Width of the widget in logical pixels; omitted if the widget must occupy the whole width of the message bubble
+
+height
+Integer
+_Optional_. Height of the widget in logical pixels; omitted if the height of the widget isn't fixed
+
+html
+String
+HTML code of the widget
+
+public_data
+String
+_Optional_. Public data of the widget, which is available wherever the widget is shown. All messages with a shared widget have the same public data.
+
+chat_data
+String
+_Optional_. Data of the widget, which is specific to the message
 
 #### __PaidMediaInfo
 
@@ -2219,7 +2397,7 @@ _Optional_. Contact's last name
 
 user_id
 Integer
-_Optional_. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+_Optional_. Contact's user identifier in Telegram. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
 
 vcard
 String
@@ -2479,11 +2657,11 @@ _True_, if the poll allows multiple answers
 
 allows_revoting
 Boolean
-_True_, if the poll allows to change the chosen answer options
+_True_, if the poll allows changing the chosen answer options
 
 members_only
 Boolean
-_True_ if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
+_True_, if voting is limited to users who have been members of the chat where the poll was originally sent for more than 24 hours
 
 country_codes
 Array of String
@@ -2641,42 +2819,6 @@ others_can_mark_tasks_as_done
 Boolean
 _Optional_. Pass _True_ if other users can mark tasks as done or not done in the checklist
 
-#### __ChecklistTasksDone
-
-Describes a service message about checklist tasks marked as done or not done.
-
-Field
-Type
-Description
-
-checklist_message
-Message
-_Optional_. Message containing the checklist whose tasks were marked as done or not done. Note that the Message object in this field will not contain the _reply_to_message_ field even if it itself is a reply.
-
-marked_as_done_task_ids
-Array of Integer
-_Optional_. Identifiers of the tasks that were marked as done
-
-marked_as_not_done_task_ids
-Array of Integer
-_Optional_. Identifiers of the tasks that were marked as not done
-
-#### __ChecklistTasksAdded
-
-Describes a service message about tasks added to a checklist.
-
-Field
-Type
-Description
-
-checklist_message
-Message
-_Optional_. Message containing the checklist to which the tasks were added. Note that the Message object in this field will not contain the _reply_to_message_ field even if it itself is a reply.
-
-tasks
-Array of ChecklistTask
-List of tasks added to the checklist
-
 #### __Location
 
 This object represents a point on the map.
@@ -2703,7 +2845,7 @@ _Optional_. Time relative to the message sending date, during which the location
 
 heading
 Integer
-_Optional_. The direction in which user is moving, in degrees; 1-360. For active live locations only.
+_Optional_. The direction in which the user is moving, in degrees; 1-360. For active live locations only.
 
 proximity_alert_radius
 Integer
@@ -2819,7 +2961,47 @@ User that created the bot
 
 bot
 User
-Information about the bot. Token of the bot can be fetched using the method getManagedBotToken.
+Information about the bot. The token of the bot can be fetched using the method getManagedBotToken.
+
+#### __BotSubscriptionUpdated
+
+This object contains information about changes to a user payment subscription toward the current bot.
+
+Field
+Type
+Description
+
+user
+User
+User who subscribed for payments toward the bot
+
+invoice_payload
+String
+Bot-specified invoice payload
+
+state
+String
+The new state of the subscription. Currently, it can be one of “canceled” if the user canceled the subscription, “active” if the user re-enabled a previously canceled subscription, or “failed” if payment for the subscription failed.
+
+#### __MessageGenerationStopped
+
+This object describes an update about a user stopping message generation.
+
+Field
+Type
+Description
+
+chat
+Chat
+Chat in which the message is generated
+
+message_thread_id
+Integer
+_Optional_. Unique identifier of the message thread in which the message is generated
+
+draft_id
+Integer
+Unique identifier of the message draft which was stopped
 
 #### __PollOptionAdded
 
@@ -3067,6 +3249,70 @@ type
 BackgroundType
 Type of the background
 
+#### __ChecklistTasksDone
+
+Describes a service message about checklist tasks marked as done or not done.
+
+Field
+Type
+Description
+
+checklist_message
+Message
+_Optional_. Message containing the checklist whose tasks were marked as done or not done. Note that the Message object in this field will not contain the _reply_to_message_ field even if it itself is a reply.
+
+marked_as_done_task_ids
+Array of Integer
+_Optional_. Identifiers of the tasks that were marked as done
+
+marked_as_not_done_task_ids
+Array of Integer
+_Optional_. Identifiers of the tasks that were marked as not done
+
+#### __ChecklistTasksAdded
+
+Describes a service message about tasks added to a checklist.
+
+Field
+Type
+Description
+
+checklist_message
+Message
+_Optional_. Message containing the checklist to which the tasks were added. Note that the Message object in this field will not contain the _reply_to_message_ field even if it itself is a reply.
+
+tasks
+Array of ChecklistTask
+List of tasks added to the checklist
+
+#### __CommunityChatAdded
+
+Describes a service message about a chat or a bot being added to a community.
+
+Field
+Type
+Description
+
+community
+Community
+The new community to which the chat or the bot belongs
+
+#### __CommunityChatJoined
+
+Describes a service message about a chat being joined by a user from a community.
+
+Field
+Type
+Description
+
+community
+Community
+The community from which the chat was joined
+
+#### __CommunityChatRemoved
+
+Describes a service message about a chat or a bot being removed from a community. Currently holds no information.
+
 #### __ForumTopicCreated
 
 This object represents a service message about a new forum topic created in the chat.
@@ -3117,11 +3363,11 @@ This object represents a service message about a forum topic reopened in the cha
 
 #### __GeneralForumTopicHidden
 
-This object represents a service message about General forum topic hidden in the chat. Currently holds no information.
+This object represents a service message about the General forum topic hidden in the chat. Currently holds no information.
 
 #### __GeneralForumTopicUnhidden
 
-This object represents a service message about General forum topic unhidden in the chat. Currently holds no information.
+This object represents a service message about the General forum topic unhidden in the chat. Currently holds no information.
 
 #### __SharedUser
 
@@ -3181,7 +3427,7 @@ Identifier of the request
 
 chat_id
 Integer
-Identifier of the shared chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. The bot may not have access to the chat and could be unable to use this identifier, unless the chat is already known to the bot by some other means.
+Identifier of the shared chat. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot may not have access to the chat and could be unable to use this identifier, unless the chat is already known to the bot by some other means.
 
 title
 String
@@ -3197,7 +3443,7 @@ _Optional_. Available sizes of the chat photo, if the photo was requested by the
 
 #### __WriteAccessAllowed
 
-This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess.
+This object represents a service message about a user allowing a bot to write messages after adding it to the attachment menu, launching a Web App from a link, or accepting an explicit request from a Web App sent by the method requestWriteAccess, or about a user being invited to the private chat with the bot by the owner of the bot.
 
 Field
 Type
@@ -3214,6 +3460,10 @@ _Optional_. Name of the Web App, if the access was granted when the Web App was 
 from_attachment_menu
 Boolean
 _Optional_. _True_, if the access was granted when the bot was added to the attachment or side menu
+
+inviter
+User
+_Optional_. The owner of the bot, if the access was granted when the owner invited the user to the private chat with the bot. Bot owners can invite up to 10 users at once by pressing the link `https://t.me/botinvite/<bot_username>`.
 
 #### __VideoChatScheduled
 
@@ -3277,7 +3527,7 @@ Description
 
 are_direct_messages_enabled
 Boolean
-_True_, if direct messages are enabled for the channel chat; false otherwise
+_True_, if direct messages are enabled for the channel chat; _False_ otherwise
 
 direct_message_star_count
 Integer
@@ -3349,11 +3599,11 @@ _Optional_. Message containing the suggested post. Note that the Message object 
 
 currency
 String
-Currency in which the payment was made. Currently, one of “XTR” for Telegram Stars or “TON” for toncoins.
+Currency in which the payment was made. Currently, one of “XTR” for Telegram Stars or “TON” for TON grams.
 
 amount
 Integer
-_Optional_. The amount of the currency that was received by the channel in nanotoncoins; for payments in toncoins only
+_Optional_. The amount of the currency that was received by the channel in nanograms; for payments in TON grams only
 
 star_amount
 StarAmount
@@ -3374,6 +3624,34 @@ _Optional_. Message containing the suggested post. Note that the Message object 
 reason
 String
 Reason for the refund. Currently, one of “post_deleted” if the post was deleted within 24 hours of being posted or removed from scheduled messages without being posted, or “payment_refunded” if the payer refunded their payment.
+
+#### __PaidMessagesWaived
+
+Describes a service message about the sender of the message using a link of the other user, which allows sending messages to the user without paying Telegram Stars. Currently holds no information.
+
+#### __TonWalletTransfer
+
+Describes a service message about a transfer with a TON wallet.
+
+Field
+Type
+Description
+
+transaction_id
+String
+Unique identifier of the transaction; may be empty if the transfer hasn't been sent yet
+
+peer_address
+String
+Address of the transfer peer in the TON blockchain
+
+amount
+String
+The amount of transferred cryptocurrency, in the _smallest units_ of the cryptocurrency, as a decimal number; negative for outgoing transfers
+
+comment
+String
+_Optional_. Comment added to the transfer; omitted if the comment is encrypted
 
 #### __GiveawayCreated
 
@@ -3405,7 +3683,7 @@ Point in time (Unix timestamp) when winners of the giveaway will be selected
 
 winner_count
 Integer
-The number of users which are supposed to be selected as winners of the giveaway
+The number of users who are supposed to be selected as winners of the giveaway
 
 only_new_members
 True
@@ -3417,7 +3695,7 @@ _Optional_. _True_, if the list of giveaway winners will be visible to everyone
 
 prize_description
 String
-_Optional_. Description of additional giveaway prize
+_Optional_. Description of an additional giveaway prize
 
 country_codes
 Array of String
@@ -3485,7 +3763,7 @@ _Optional_. _True_, if the giveaway was canceled because the payment for it was 
 
 prize_description
 String
-_Optional_. Description of additional giveaway prize
+_Optional_. Description of an additional giveaway prize
 
 #### __GiveawayCompleted
 
@@ -3549,11 +3827,11 @@ Description
 
 currency
 String
-Currency in which the post will be paid. Currently, must be one of “XTR” for Telegram Stars or “TON” for toncoins.
+Currency in which the post will be paid. Currently, must be one of “XTR” for Telegram Stars or “TON” for TON grams.
 
 amount
 Integer
-The amount of the currency that will be paid for the post in the _smallest units_ of the currency, i.e. Telegram Stars or nanotoncoins. Currently, price in Telegram Stars must be between 5 and 100000, and price in nanotoncoins must be between 10000000 and 10000000000000.
+The amount of the currency that will be paid for the post in the _smallest units_ of the currency, i.e. Telegram Stars or nanograms. Currently, price in Telegram Stars must be between 5 and 100000, and price in nanograms must be between 10000000 and 10000000000000.
 
 #### __SuggestedPostInfo
 
@@ -3589,7 +3867,7 @@ _Optional_. Proposed price for the post. If the field is omitted, then the post 
 
 send_date
 Integer
-_Optional_. Proposed send date of the post. If specified, then the date must be between 300 second and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.
+_Optional_. Proposed send date of the post. If specified, then the date must be between 300 seconds and 2678400 seconds (30 days) in the future. If the field is omitted, then the post can be published at any time within 30 days at the sole discretion of the user who approves it.
 
 #### __DirectMessagesTopic
 
@@ -3601,7 +3879,7 @@ Description
 
 topic_id
 Integer
-Unique identifier of the topic. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+Unique identifier of the topic. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
 
 user
 User
@@ -3609,7 +3887,7 @@ _Optional_. Information about the user that created the topic. Currently, it is 
 
 #### __UserProfilePhotos
 
-This object represent a user's profile pictures.
+This object represents a user's profile pictures.
 
 Field
 Type
@@ -3661,7 +3939,7 @@ Unique identifier for this file, which is supposed to be the same over time and 
 
 file_size
 Integer
-_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this value.
+_Optional_. File size in bytes. It can be bigger than 2^31 and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this value.
 
 file_path
 String
@@ -3693,15 +3971,15 @@ Array of button rows, each represented by an Array of KeyboardButton objects
 
 is_persistent
 Boolean
-_Optional_. Requests clients to always show the keyboard when the regular keyboard is hidden. Defaults to _false_, in which case the custom keyboard can be hidden and opened with a keyboard icon.
+_Optional_. Requests clients to always show the keyboard when the regular keyboard is hidden. Defaults to _False_, in which case the custom keyboard can be hidden and opened with a keyboard icon.
 
 resize_keyboard
 Boolean
-_Optional_. Requests clients to resize the keyboard vertically for optimal fit (e.g., make the keyboard smaller if there are just two rows of buttons). Defaults to _false_, in which case the custom keyboard is always of the same height as the app's standard keyboard.
+_Optional_. Requests clients to resize the keyboard vertically for optimal fit (e.g., make the keyboard smaller if there are just two rows of buttons). Defaults to _False_, in which case the custom keyboard is always of the same height as the app's standard keyboard.
 
 one_time_keyboard
 Boolean
-_Optional_. Requests clients to hide the keyboard as soon as it's been used. The keyboard will still be available, but clients will automatically display the usual letter-keyboard in the chat - the user can press a special button in the input field to see the custom keyboard again. Defaults to _false_.
+_Optional_. Requests clients to hide the keyboard as soon as it's been used. The keyboard will still be available, but clients will automatically display the usual letter-keyboard in the chat - the user can press a special button in the input field to see the custom keyboard again. Defaults to _False_.
 
 input_field_placeholder
 String
@@ -3711,7 +3989,11 @@ selective
 Boolean
 _Optional_. Use this parameter if you want to show the keyboard to specific users only. Targets: 1) users that are @mentioned in the _text_ of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.
 
-_Example:_ A user requests to change the bot's language, bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard.
+_Example:_ A user requests to change the bot's language, and the bot replies to the request with a keyboard to select the new language. Other users in the group don't see the keyboard.
+
+force_reply
+Boolean
+_Optional_. Pass _True_ if the reply interface must be shown to the user, as if they had manually selected the bot's message and tapped 'Reply'
 
 #### __KeyboardButton
 
@@ -3743,7 +4025,7 @@ _Optional_. If specified, pressing the button will open a list of suitable chats
 
 request_managed_bot
 KeyboardButtonRequestManagedBot
-_Optional_. If specified, pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots that enabled management of other bots in the @BotFather Mini App. Available in private chats only.
+_Optional_. If specified, pressing the button will ask the user to create and share a bot that will be managed by the current bot. Available for bots that enabled management of other bots in the @BotFather Mini App or using the parameter _can_manage_bots_ of the method setMySettings. Available in private chats only.
 
 request_contact
 Boolean
@@ -3799,7 +4081,7 @@ _Optional_. Pass _True_ to request the users' photos
 
 #### __KeyboardButtonRequestChat
 
-This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted requested rights in the chat if appropriate. More about requesting chats ».
+This object defines the criteria used to request a suitable chat. Information about the selected chat will be shared with the bot when the corresponding button is pressed. The bot will be granted the requested rights in the chat if appropriate. More about requesting chats ».
 
 Field
 Type
@@ -3867,11 +4149,11 @@ _Optional_. Suggested name for the bot
 
 suggested_username
 String
-_Optional_. Suggested username for the bot
+_Optional_. Suggested username for the bot. The username must end with “bot”. If the user creating the bot has a Telegram Premium subscription, then the username can also end with “agent”, “ai”, “app”, “game”, or “gay”; in this case, the username will be assigned to the bot as a secondary username, and a regular username ending with “bot” will be assigned to the bot automatically.
 
 #### __KeyboardButtonPollType
 
-This object represents type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
+This object represents the type of a poll, which is allowed to be created and sent when the corresponding button is pressed.
 
 Field
 Type
@@ -3891,13 +4173,13 @@ Description
 
 remove_keyboard
 True
-Requests clients to remove the custom keyboard (user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use _one_time_keyboard_ in ReplyKeyboardMarkup)
+Requests clients to remove the custom keyboard (the user will not be able to summon this keyboard; if you want to hide the keyboard from sight but keep it accessible, use _one_time_keyboard_ in ReplyKeyboardMarkup)
 
 selective
 Boolean
 _Optional_. Use this parameter if you want to remove the keyboard for specific users only. Targets: 1) users that are @mentioned in the _text_ of the Message object; 2) if the bot's message is a reply to a message in the same chat and forum topic, sender of the original message.
 
-_Example:_ A user votes in a poll, bot returns confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet.
+_Example:_ A user votes in a poll, and the bot returns a confirmation message in reply to the vote and removes the keyboard for that user, while still showing the keyboard with poll options to users who haven't voted yet.
 
 #### __InlineKeyboardMarkup
 
@@ -3910,6 +4192,10 @@ Description
 inline_keyboard
 Array of Array of InlineKeyboardButton
 Array of button rows, each represented by an Array of InlineKeyboardButton objects
+
+force_reply
+Boolean
+_Optional_. Pass _True_ if the reply interface must be shown to the user, as if they had manually selected the bot's message and tapped 'Reply'. The value of the field can't be changed when the inline keyboard is edited.
 
 #### __InlineKeyboardButton
 
@@ -3941,11 +4227,11 @@ _Optional_. Data to be sent in a callback query to the bot when the button is pr
 
 web_app
 WebAppInfo
-_Optional_. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account.
+_Optional_. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account and ephemeral messages.
 
 login_url
 LoginUrl
-_Optional_. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the Telegram Login Widget.
+_Optional_. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the Telegram Login Widget. Not supported for ephemeral messages.
 
 switch_inline_query
 String
@@ -3973,19 +4259,21 @@ _Optional_. Description of the game that will be launched when the user presses 
 
 pay
 Boolean
-_Optional_. Specify _True_, to send a Pay button. Substrings “” and “XTR” in the buttons's text will be replaced with a Telegram Star icon.
+_Optional_. Specify _True_ to send a Pay button. Substrings “” and “XTR” in the button's text will be replaced with a Telegram Star icon.
 
 **NOTE:** This type of button **must** always be the first button in the first row and can only be used in invoice messages.
 
+disabled
+DisabledButton
+_Optional_. If set, then the button is disabled and does nothing
+
 #### __LoginUrl
 
-This object represents a parameter of the inline keyboard button used to automatically authorize a user. Serves as a great replacement for the Telegram Login Widget when the user is coming from Telegram. All the user needs to do is tap/click a button and confirm that they want to log in:
-
-Telegram apps support these buttons as of version 5.7.
+This object represents a parameter of the inline keyboard button used to automatically authorize a user. It serves as a great replacement for the Telegram Login Widget when the user is coming from Telegram. All the user needs to do is tap/click a button and confirm that they want to log in:
 
 >
 
-Sample bot: @discussbot
+Sample bot: @DiscussBot
 
 Field
 Type
@@ -4003,7 +4291,7 @@ _Optional_. New text of the button in forwarded messages
 
 bot_username
 String
-_Optional_. Username of a bot, which will be used for user authorization. See Setting up a bot for more details. If not specified, the current bot's username will be assumed. The _url_'s domain must be the same as the domain linked with the bot. See Linking your domain to the bot for more details.
+_Optional_. Username of a bot, which will be used for user authorization; not supported in RichMessageButton. See Setting up a bot for more details. If not specified, the current bot's username will be assumed. The _url_'s domain must be the same as the domain linked with the bot. See Linking your domain to the bot for more details.
 
 request_write_access
 Boolean
@@ -4049,9 +4337,13 @@ text
 String
 The text to be copied to the clipboard; 1-256 characters
 
+#### __DisabledButton
+
+This object represents a disabled button which does nothing. Currently holds no information.
+
 #### __CallbackQuery
 
-This object represents an incoming callback query from a callback button in an inline keyboard. If the button that originated the query was attached to a message sent by the bot, the field _message_ will be present. If the button was attached to a message sent via the bot (in inline mode), the field _inline_message_id_ will be present. Exactly one of the fields _data_ or _game_short_name_ will be present.
+This object represents an incoming callback query from a callback button in an inline keyboard or in a rich message. If the button that originated the query belongs to a message sent by the bot, the field _message_ will be present, unless the field _inline_message_id_ is used instead as specified by the parameter _callback_query_mode_ of the method setMySettings. If the button belongs to a message sent via the bot (in inline mode), the field _inline_message_id_ will be present. Exactly one of the fields _data_ or _game_short_name_ will be present.
 
 Field
 Type
@@ -4071,7 +4363,7 @@ _Optional_. Message sent by the bot with the callback button that originated the
 
 inline_message_id
 String
-_Optional_. Identifier of the message sent via the bot in inline mode, that originated the query
+_Optional_. Identifier of the message sent via the bot in inline mode, that originated the query. Can also be present for messages sent by the bot, depending on the parameter _callback_query_mode_ of the method setMySettings.
 
 chat_instance
 String
@@ -4079,7 +4371,7 @@ Global identifier, uniquely corresponding to the chat to which the message with 
 
 data
 String
-_Optional_. Data associated with the callback button. Be aware that the message originated the query can contain no callback buttons with this data.
+_Optional_. Data associated with the callback button. Be aware that the message that originated the query can contain no callback buttons with this data.
 
 game_short_name
 String
@@ -4089,9 +4381,175 @@ _Optional_. Short name of a Game to be returned, serves as the unique identifier
 
 **NOTE:** After the user presses a callback button, Telegram clients will display a progress bar until you call answerCallbackQuery. It is, therefore, necessary to react by calling answerCallbackQuery even if no notification to the user is needed (e.g., without specifying any of the optional parameters).
 
+#### __WidgetQueryType
+
+This object describes the type of a query from a widget. Currently, it can be one of
+
+* WidgetQueryTypeData
+
+* WidgetQueryTypeSignData
+
+* WidgetQueryTypeSentTransaction
+
+#### __WidgetQueryTypeData
+
+The query contains data for the bot.
+
+Field
+Type
+Description
+
+type
+String
+Type of the query, always “data”
+
+wallet_card
+TonWalletCard
+_Optional_. TON wallet card of the user who sent the query, if it was sent to the bot along with the query
+
+#### __WidgetQueryTypeSignData
+
+The query contains data signed by a TON wallet of the user who sent the query. The data is signed for the domain `bot<bot_id>`, where `<bot_id>` is the identifier of the bot.
+
+Field
+Type
+Description
+
+type
+String
+Type of the query, always “sign_data”
+
+wallet
+WidgetQueryWallet
+The wallet that signed the data
+
+sign_data
+String
+JSON-serialized signed data
+
+#### __WidgetQueryTypeSentTransaction
+
+The query notifies the bot about a transaction sent from a TON wallet of the user who sent the query.
+
+Field
+Type
+Description
+
+type
+String
+Type of the query, always “sent_transaction”
+
+wallet
+WidgetQueryWallet
+The wallet from which the transaction was sent
+
+msg_hash
+String
+Value of _msg_hash_ of the transaction
+
+#### __WidgetQueryWallet
+
+This object describes a TON wallet of the user, which is used in a query from a widget.
+
+Field
+Type
+Description
+
+address
+String
+Address of the wallet
+
+amount
+String
+Balance of the wallet, in the _smallest units_ of the cryptocurrency, as a decimal number
+
+public_key
+String
+_Optional_. Hex-encoded public key of the wallet; omitted if unknown
+
+state_init
+String
+_Optional_. Base64-encoded serialized StateInit of the wallet contract; omitted if and only if _public_key_ is omitted
+
+#### __WidgetQuery
+
+This object represents an incoming query from a widget in a message sent by the bot or via the bot. Use answerWidgetQuery to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.
+
+Field
+Type
+Description
+
+id
+String
+Unique identifier for this query
+
+from
+User
+Sender
+
+chat
+Chat
+_Optional_. Chat with the message containing the widget; omitted if the widget is in an inline message
+
+message_id
+Integer
+_Optional_. Identifier of the message containing the widget; omitted if the widget is in an inline message
+
+inline_message_id
+String
+_Optional_. Identifier of the inline message containing the widget
+
+chat_instance
+String
+Global identifier, uniquely corresponding to the chat to which the message with the widget was sent
+
+chat_type
+String
+_Optional_. For widgets in inline messages, type of the chat to which the message was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”.
+
+type
+WidgetQueryType
+Type of the query
+
+data
+String
+Data of the query, 1-64 bytes
+
+widget_id
+String
+_Optional_. Unique identifier of the shared widget, which sent the query; omitted if the widget isn't shared
+
+#### __SharedWidgetQuery
+
+This object represents an incoming query from a forwarded message with a shared widget created by the bot. Use answerWidgetQuery to answer the query. Each user can send at most 5 queries per 5 seconds to the bot from all its widgets.
+
+Field
+Type
+Description
+
+id
+String
+Unique identifier for this query
+
+from
+User
+Sender
+
+type
+WidgetQueryType
+Type of the query
+
+data
+String
+Data of the query, 1-64 bytes
+
+widget_id
+String
+Unique identifier of the shared widget, which sent the query
+
 #### __ForceReply
 
-Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a user account.
+Upon receiving a message with this object, Telegram clients will display a reply interface to the user (act as if the user has selected the bot's message and tapped 'Reply'). This can be extremely useful if you want to create user-friendly step-by-step interfaces without having to sacrifice privacy mode. Not supported in channels and for messages sent on behalf of a business account.
 
 Field
 Type
@@ -4099,7 +4557,7 @@ Description
 
 force_reply
 True
-Shows reply interface to the user, as if they manually selected the bot's message and tapped 'Reply'
+Shows reply interface to the user, as if they had manually selected the bot's message and tapped 'Reply'
 
 input_field_placeholder
 String
@@ -4113,11 +4571,27 @@ _Optional_. Use this parameter if you want to force reply from specific users on
 
 **Example:** A poll bot for groups runs in privacy mode (only receives commands, replies to its messages and mentions). There could be two ways to create a new poll:
 
-* Explain the user how to send a command with parameters (e.g. /newpoll question answer1 answer2). May be appealing for hardcore users but lacks modern day polish.
+* Explain to the user how to send a command with parameters (e.g. /newpoll question answer1 answer2). May be appealing for hardcore users but lacks modern-day polish.
 
 * Guide the user through a step-by-step process. 'Please send me your question', 'Cool, now let's add the first answer option', 'Great. Keep adding answer options, then send /done when you're ready'.
 
 The last option is definitely more attractive. And if you use ForceReply in your bot's questions, it will receive the user's answers even if it only receives replies, commands and mentions - without any extra work for the user.
+
+#### __Community
+
+Represents a community (a group of chats).
+
+Field
+Type
+Description
+
+id
+Integer
+Unique identifier for this community. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
+
+name
+String
+Name of the community
 
 #### __ChatPhoto
 
@@ -4177,7 +4651,7 @@ _Optional_. Invite link name
 
 expire_date
 Integer
-_Optional_. Point in time (Unix timestamp) when the link will expire or has been expired
+_Optional_. Point in time (Unix timestamp) when the link will expire or has expired
 
 member_limit
 Integer
@@ -4269,7 +4743,11 @@ _Optional_. _True_, if the administrator can manage direct messages of the chann
 
 can_manage_tags
 Boolean
-_Optional_. _True_, if the administrator can edit the tags of regular members; for groups and supergroups only. If omitted defaults to the value of can_pin_messages.
+_Optional_. _True_, if the administrator can edit the tags of regular members; for groups and supergroups only
+
+can_send_welcome_messages
+Boolean
+_True_, if the administrator can manage chat welcome messages or directly send them in the case of bots
 
 #### __ChatMemberUpdated
 
@@ -4437,7 +4915,11 @@ _Optional_. _True_, if the administrator can manage direct messages of the chann
 
 can_manage_tags
 Boolean
-_Optional_. _True_, if the administrator can edit the tags of regular members; for groups and supergroups only. If omitted defaults to the value of can_pin_messages.
+_Optional_. _True_, if the administrator can edit the tags of regular members; for groups and supergroups only
+
+can_send_welcome_messages
+Boolean
+_True_, if the administrator can manage chat welcome messages or directly send them in the case of bots
 
 custom_title
 String
@@ -4525,7 +5007,7 @@ _True_, if the user is allowed to send polls and checklists
 
 can_send_other_messages
 Boolean
-_True_, if the user is allowed to send animations, games, stickers and use inline bots
+_True_, if the user is allowed to send animations, games, stickers, widgets and use inline bots
 
 can_add_web_page_previews
 Boolean
@@ -4613,7 +5095,7 @@ User that sent the join request
 
 user_chat_id
 Integer
-Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier. The bot can use this identifier for 5 minutes to send messages until the join request is processed, assuming no other administrator contacted the user.
+Identifier of a private chat with the user who sent the join request. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier. The bot can use this identifier for 5 minutes to send messages until the join request is processed, assuming no other administrator contacted the user.
 
 date
 Integer
@@ -4629,7 +5111,7 @@ _Optional_. Chat invite link that was used by the user to send the join request
 
 query_id
 String
-_Optional_. Identifier of the join request query. If present, then the bot must call sendChatJoinRequestWebApp or directly call answerChatJoinRequestQuery within 10 seconds.
+_Optional_. Identifier of the join request query; for bots assigned to process join requests only. If present, then the bot must call sendChatJoinRequestWebApp or directly call answerChatJoinRequestQuery within 10 seconds.
 
 #### __ChatPermissions
 
@@ -4673,7 +5155,7 @@ _Optional_. _True_, if the user is allowed to send polls and checklists
 
 can_send_other_messages
 Boolean
-_Optional_. _True_, if the user is allowed to send animations, games, stickers and use inline bots
+_Optional_. _True_, if the user is allowed to send animations, games, stickers, widgets and use inline bots
 
 can_add_web_page_previews
 Boolean
@@ -4701,7 +5183,7 @@ _Optional_. _True_, if the user is allowed to pin messages. Ignored in public su
 
 can_manage_topics
 Boolean
-_Optional_. _True_, if the user is allowed to create forum topics. If omitted defaults to the value of can_pin_messages.
+_Optional_. _True_, if the user is allowed to create forum topics. If omitted, defaults to the value of can_pin_messages.
 
 #### __Birthdate
 
@@ -4793,7 +5275,7 @@ List of time intervals describing business opening hours
 
 #### __UserRating
 
-This object describes the rating of a user based on their Telegram Star spendings.
+This object describes the rating of a user based on their Telegram Star spending.
 
 Field
 Type
@@ -4801,7 +5283,7 @@ Description
 
 level
 Integer
-Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely reason for concern.
+Current level of the user, indicating their reliability when purchasing digital goods and services. A higher level suggests a more trustworthy customer; a negative level is likely a reason for concern.
 
 rating
 Integer
@@ -4815,9 +5297,9 @@ next_level_rating
 Integer
 _Optional_. The rating value required to get to the next level; omitted if the maximum level was reached
 
-#### __StoryAreaPosition
+#### __AreaPosition
 
-Describes the position of a clickable area within a story.
+Describes the position of a rectangle area on a story media or a TON wallet card.
 
 Field
 Type
@@ -4825,19 +5307,19 @@ Description
 
 x_percentage
 Float
-The abscissa of the area's center, as a percentage of the media width
+The abscissa of the area's center, as a percentage of the media or the card width
 
 y_percentage
 Float
-The ordinate of the area's center, as a percentage of the media height
+The ordinate of the area's center, as a percentage of the media or the card height
 
 width_percentage
 Float
-The width of the area's rectangle, as a percentage of the media width
+The width of the area's rectangle, as a percentage of the media or the card width
 
 height_percentage
 Float
-The height of the area's rectangle, as a percentage of the media height
+The height of the area's rectangle, as a percentage of the media or the card height
 
 rotation_angle
 Float
@@ -4845,7 +5327,215 @@ The clockwise rotation angle of the rectangle, in degrees; 0-360
 
 corner_radius_percentage
 Float
-The radius of the rectangle corner rounding, as a percentage of the media width
+The radius of the rectangle corner rounding, as a percentage of the media or the card width
+
+#### __TonNft
+
+This object represents an NFT in the TON blockchain.
+
+Field
+Type
+Description
+
+address
+String
+Address of the NFT
+
+collection_address
+String
+_Optional_. Address of the collection to which the NFT belongs; omitted if unknown
+
+index
+String
+Index of the NFT among all NFTs from the collection as a decimal number
+
+name
+String
+Name of the NFT
+
+description
+String
+Description of the NFT
+
+attributes
+Array of TonNftAttribute
+_Optional_. Attributes of the NFT
+
+gift
+UniqueGift
+_Optional_. The unique gift corresponding to the NFT
+
+#### __TonNftAttribute
+
+This object represents an attribute of an NFT in the TON blockchain.
+
+Field
+Type
+Description
+
+trait_type
+String
+Trait type of the attribute
+
+value
+String
+Value of the attribute
+
+#### __TonWalletCardSticker
+
+This object describes a sticker on a TON wallet card.
+
+Field
+Type
+Description
+
+position
+AreaPosition
+Position of the sticker on the card
+
+nft
+TonNft
+The NFT shown as the sticker
+
+#### __TonWalletCard
+
+This object describes a TON wallet card, which is shown on the profile page of a user to everyone.
+
+Field
+Type
+Description
+
+address
+String
+Address of the wallet
+
+amount
+String
+Balance of the wallet, in the _smallest units_ of the cryptocurrency, as a decimal number
+
+stickers
+Array of TonWalletCardSticker
+Stickers placed on the card
+
+background_nft_address
+String
+_Optional_. Address of the NFT of one of the stickers, whose colors must be used for the card background; omitted if the default background must be used
+
+#### __EmojiType
+
+This object describes an emoji. Currently, it can be one of
+
+* EmojiTypeEmoji
+
+* EmojiTypeCustomEmoji
+
+#### __EmojiTypeEmoji
+
+A regular emoji.
+
+Field
+Type
+Description
+
+type
+String
+Type of the emoji, always “emoji”
+
+emoji
+String
+The emoji
+
+#### __EmojiTypeCustomEmoji
+
+A custom emoji.
+
+Field
+Type
+Description
+
+type
+String
+Type of the emoji, always “custom_emoji”
+
+custom_emoji_id
+String
+Identifier of the custom emoji. Use getCustomEmojiStickers to get full information about the sticker.
+
+#### __ChatShareTheme
+
+This object describes the theme of the screen for sharing a link to a user or a chat. Currently, it can be one of
+
+* ChatShareThemeEmoji
+
+* ChatShareThemeUniqueGift
+
+#### __ChatShareThemeEmoji
+
+The theme with emoji placed on a background.
+
+Field
+Type
+Description
+
+type
+String
+Type of the theme, always “emoji”
+
+emojis
+Array of EmojiType
+The emoji; 0-6 regular or custom emoji
+
+background_backdrop_id
+Integer
+_Optional_. Identifier of the backdrop used as the background; omitted if the default background is used. Use getChatShareThemeBackdrops to get details about the backdrop.
+
+#### __ChatShareThemeUniqueGift
+
+The theme based on a unique gift owned by the user or the chat.
+
+Field
+Type
+Description
+
+type
+String
+Type of the theme, always “unique_gift”
+
+gift
+UniqueGift
+The gift
+
+#### __ChatShareThemeBackdrops
+
+This object contains a list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.
+
+Field
+Type
+Description
+
+backdrops
+Array of ChatShareThemeBackdrop
+The list of backdrops
+
+#### __ChatShareThemeBackdrop
+
+This object describes a backdrop, which can be used as the background of a theme of the screen for sharing a link to a user or a chat.
+
+Field
+Type
+Description
+
+id
+Integer
+Unique identifier of the backdrop
+
+name
+String
+Name of the backdrop
+
+colors
+UniqueGiftBackdropColors
+Colors of the backdrop
 
 #### __LocationAddress
 
@@ -4931,7 +5621,7 @@ _Optional_. Pass _True_ if the reaction area has a dark background
 
 is_flipped
 Boolean
-_Optional_. Pass _True_ if reaction area corner is flipped
+_Optional_. Pass _True_ if the reaction area corner is flipped
 
 #### __StoryAreaTypeLink
 
@@ -4963,7 +5653,7 @@ Type of the area, always “weather”
 
 temperature
 Float
-Temperature, in degree Celsius
+Temperature, in degrees Celsius
 
 emoji
 String
@@ -4998,7 +5688,7 @@ Type
 Description
 
 position
-StoryAreaPosition
+AreaPosition
 Position of the area
 
 type
@@ -5261,7 +5951,7 @@ _Optional_. Information about the chat that published the gift
 
 #### __Gifts
 
-This object represent a list of gifts.
+This object represents a list of gifts.
 
 Field
 Type
@@ -5313,7 +6003,7 @@ The sticker that represents the unique gift
 
 rarity_per_mille
 Integer
-The number of unique gifts that receive this model for every 1000 gifts upgraded
+The number of unique gifts that receive this symbol for every 1000 gifts upgraded
 
 #### __UniqueGiftBackdropColors
 
@@ -5429,7 +6119,7 @@ Backdrop of the gift
 
 is_premium
 True
-_Optional_. _True_, if the original regular gift was exclusively purchaseable by Telegram Premium subscribers
+_Optional_. _True_, if the original regular gift was exclusively purchasable by Telegram Premium subscribers
 
 is_burned
 True
@@ -5511,13 +6201,25 @@ origin
 String
 Origin of the gift. Currently, either “upgrade” for gifts upgraded from regular gifts, “transfer” for gifts transferred from other users or channels, “resale” for gifts bought from other users, “gifted_upgrade” for upgrades purchased after the gift was sent, or “offer” for gifts bought or sold through gift purchase offers.
 
+text
+String
+_Optional_. Text of the message that was added to the gift
+
+entities
+Array of MessageEntity
+_Optional_. Special entities that appear in the text
+
+is_private
+True
+_Optional_. _True_, if the sender and gift text are shown only to the gift receiver; otherwise, everyone will be able to see them
+
 last_resale_currency
 String
-_Optional_. For gifts bought from other users, the currency in which the payment for the gift was done. Currently, one of “XTR” for Telegram Stars or “TON” for toncoins.
+_Optional_. For gifts bought from other users, the currency in which the payment for the gift was done. Currently, one of “XTR” for Telegram Stars or “TON” for TON grams.
 
 last_resale_amount
 Integer
-_Optional_. For gifts bought from other users, the price paid for the gift in either Telegram Stars or nanotoncoins
+_Optional_. For gifts bought from other users, the price paid for the gift in either Telegram Stars or nanograms
 
 owned_gift_id
 String
@@ -5746,6 +6448,10 @@ Text of the command; 1-32 characters. Can contain only lowercase English letters
 description
 String
 Description of the command; 1-256 characters
+
+is_ephemeral
+Boolean
+_Optional_. _True_, if the command sends an ephemeral message, which can be seen only by the sender of the message and the bot
 
 #### __BotCommandScope
 
@@ -6041,7 +6747,7 @@ Source of the boost, always “gift_code”
 
 user
 User
-User for which the gift code was created
+User for whom the gift code was created
 
 #### __ChatBoostSourceGiveaway
 
@@ -6253,7 +6959,7 @@ Business account user that created the business connection
 
 user_chat_id
 Integer
-Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type are safe for storing this identifier.
+Identifier of a private chat with the user who created the business connection. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a 64-bit integer or double-precision float type is safe for storing this identifier.
 
 date
 Integer
@@ -6349,7 +7055,7 @@ Description
 
 migrate_to_chat_id
 Integer
-_Optional_. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type are safe for storing this identifier.
+_Optional_. The group has been migrated to a supergroup with the specified identifier. This number may have more than 32 significant bits and some programming languages may have difficulty/silent defects in interpreting it. But it has at most 52 significant bits, so a signed 64-bit integer or double-precision float type is safe for storing this identifier.
 
 retry_after
 Integer
@@ -6389,7 +7095,7 @@ File to send. Pass a file_id to send a file that exists on the Telegram servers 
 
 thumbnail
 String
-_Optional_. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+_Optional_. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 
 caption
 String
@@ -6405,7 +7111,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 width
 Integer
@@ -6441,7 +7147,7 @@ File to send. Pass a file_id to send a file that exists on the Telegram servers 
 
 thumbnail
 String
-_Optional_. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+_Optional_. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 
 caption
 String
@@ -6485,7 +7191,7 @@ File to send. Pass a file_id to send a file that exists on the Telegram servers 
 
 thumbnail
 String
-_Optional_. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+_Optional_. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 
 caption
 String
@@ -6553,7 +7259,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 has_spoiler
 Boolean
@@ -6613,7 +7319,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 has_spoiler
 Boolean
@@ -6701,7 +7407,7 @@ File to send. Pass a file_id to send a file that exists on the Telegram servers 
 
 thumbnail
 String
-_Optional_. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+_Optional_. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 
 cover
 String
@@ -6725,7 +7431,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 width
 Integer
@@ -6746,6 +7452,38 @@ _Optional_. Pass _True_ if the uploaded video is suitable for streaming
 has_spoiler
 Boolean
 _Optional_. Pass _True_ if the video needs to be covered with a spoiler animation
+
+#### __InputMediaVoiceNote
+
+Represents a voice message file to be sent.
+
+Field
+Type
+Description
+
+type
+String
+Type of the media, must be _voice_note_
+
+media
+String
+File to send. Pass a file_id to send a file that exists on the Telegram servers (recommended), pass an HTTP URL for Telegram to get a file from the Internet, or pass “attach://<file_attach_name>” to upload a new one using multipart/form-data under <file_attach_name> name. More information on Sending Files »
+
+caption
+String
+_Optional_. Caption of the voice message to be sent, 0-1024 characters after entities parsing
+
+parse_mode
+String
+_Optional_. Mode for parsing entities in the voice message caption. See formatting options for more details.
+
+caption_entities
+Array of MessageEntity
+_Optional_. List of special entities that appear in the caption, which can be specified instead of _parse_mode_
+
+duration
+Integer
+_Optional_. Duration of the voice message in seconds
 
 #### __InputFile
 
@@ -6815,7 +7553,7 @@ File to send. Pass a file_id to send a file that exists on the Telegram servers 
 
 thumbnail
 String
-_Optional_. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+_Optional_. Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 
 cover
 String
@@ -6941,7 +7679,7 @@ _Optional_. Pass _True_ if the video has no sound
 
 There are three ways to send files (photos, stickers, audio, media, etc.):
 
-* If the file is already stored somewhere on the Telegram servers, you don't need to reupload it: each file object has a **file_id** field, simply pass this **file_id** as a parameter instead of uploading. There are **no limits** for files sent this way.
+* If the file is already stored somewhere on the Telegram servers, you don't need to reupload it: each file object has a **file_id** field; simply pass this **file_id** as a parameter instead of uploading. There are **no limits** for files sent this way.
 
 * Provide Telegram with an HTTP URL for the file to be sent. Telegram will download and send the file. 5 MB max size for photos and 20 MB max for other types of content.
 
@@ -7022,15 +7760,15 @@ Objects and methods used in the inline mode are described in the Inline mode sec
 >
 
 All methods in the Bot API are case-insensitive. We support **GET** and **POST** HTTP methods. Use either URL query string or _application/json_ or _application/x-www-form-urlencoded_ or _multipart/form-data_ for passing parameters in Bot API requests.
-On successful call, a JSON-object containing the result will be returned.
+On a successful call, a JSON object containing the result will be returned.
 
 #### __getMe
 
-A simple method for testing your bot's authentication token. Requires no parameters. Returns basic information about the bot in form of a User object.
+A simple method for testing your bot's authentication token. Requires no parameters. Returns information about the bot in the form of a BotFullInfo object.
 
 #### __logOut
 
-Use this method to log out from the cloud Bot API server before launching the bot locally. You **must** log out the bot before running it locally, otherwise there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log in back to the cloud Bot API server for 10 minutes. Returns _True_ on success. Requires no parameters.
+Use this method to log out from the cloud Bot API server before launching the bot locally. You **must** log out the bot before running it locally; otherwise, there is no guarantee that the bot will receive updates. After a successful call, you can immediately log in on a local server, but will not be able to log back in to the cloud Bot API server for 10 minutes. Returns _True_ on success. Requires no parameters.
 
 #### __close
 
@@ -7052,8 +7790,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -7064,6 +7802,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 text
 String
@@ -7126,7 +7869,7 @@ The Bot API supports basic formatting for messages. You can use bold, italic, un
 
 Note that Telegram clients will display an **alert** to the user before opening an inline link ('Open this link?' together with the full URL).
 
-Message entities can be nested, providing following restrictions are met:
+Message entities can be nested, providing the following restrictions are met:
 - If two entities have common characters, then one of them is fully contained inside another.
 - _bold_, _italic_, _underline_, _strikethrough_, and _spoiler_ entities can contain and can be part of any other entities, except _pre_ and _code_.
 - _blockquote_ and _expandable_blockquote_ entities can't be nested.
@@ -7134,7 +7877,7 @@ Message entities can be nested, providing following restrictions are met:
 
 Links `tg://user?id=<user_id>` can be used to mention a user by their identifier without using a username. Please note:
 
-* These links will work **only** if they are used inside an inline link or in an inline keyboard button. For example, they will not work, when used in a message text.
+* These links will work **only** if they are used inside an inline link or in an inline keyboard button. For example, they will not work when used in a message text.
 
 * Unless the user is a member of the chat where they were mentioned, these mentions are only guaranteed to work if the user has contacted the bot in private in the past or has sent a callback query to the bot via an inline button and doesn't have Forwarded Messages privacy enabled for the bot.
 
@@ -7235,8 +7978,15 @@ To use this mode, pass _HTML_ in the _parse_mode_ field. The following tags are 
 <code>inline fixed-width code</code>
 <pre>pre-formatted fixed-width code block</pre>
 <pre><code class="language-python">pre-formatted fixed-width code block written in the Python programming language</code></pre>
-<blockquote>Block quotation started\nBlock quotation continued\nThe last line of the block quotation</blockquote>
-<blockquote expandable>Expandable block quotation started\nExpandable block quotation continued\nExpandable block quotation continued\nHidden by default part of the block quotation started\nExpandable block quotation continued\nThe last line of the block quotation</blockquote>`
+<blockquote>Block quotation started
+Block quotation continued
+The last line of the block quotation</blockquote>
+<blockquote expandable>Expandable block quotation started
+Expandable block quotation continued
+Expandable block quotation continued
+Hidden by default part of the block quotation started
+Expandable block quotation continued
+The last line of the block quotation</blockquote>`
 ```
 
 Please note:
@@ -7249,7 +7999,7 @@ Please note:
 
 * The API currently supports only the following named HTML entities: `&lt;`, `&gt;`, `&amp;` and `&quot;`.
 
-* Use nested `pre` and `code` tags, to define programming language for `pre` entity.
+* Use nested `pre` and `code` tags to define the programming language for a `pre` entity.
 
 * Programming language can't be specified for standalone `code` tags.
 
@@ -7279,13 +8029,41 @@ pre-formatted fixed-width code block written in the Python programming language
 
 Please note:
 
-* Entities must not be nested, use parse mode MarkdownV2 instead.
+* Entities must not be nested; use parse mode MarkdownV2 instead.
 
-* There is no way to specify “underline”, “strikethrough”, “spoiler”, “blockquote”, “expandable_blockquote”, “custom_emoji”, and “date_time” entities, use parse mode MarkdownV2 instead.
+* There is no way to specify “underline”, “strikethrough”, “spoiler”, “blockquote”, “expandable_blockquote”, “custom_emoji”, and “date_time” entities; use parse mode MarkdownV2 instead.
 
 * To escape characters '_', '*', '`', '[' outside of an entity, prepend the character '\' before them.
 
-* Escaping inside entities is not allowed, so entity must be closed first and reopened again: use `_snake_\__case_` for italic `snake_case` and `*2*\**2=4*` for bold `2*2=4`.
+* Escaping inside entities is not allowed, so the entity must be closed first and reopened again: use `_snake_\__case_` for italic `snake_case` and `*2*\**2=4*` for bold `2*2=4`.
+
+#### __Ephemeral Messages and Commands
+
+Ephemeral interactions allow a bot and an individual member of a chat to communicate privately on the public timeline without cluttering the chat for other members. They may disappear automatically after some time, or if the app is restarted.
+
+**Ephemeral Commands (User to Bot)**
+Bots can declare ephemeral commands by setting the _is_ephemeral_ field to _True_ in the BotCommand class. A user can then send an ephemeral command that is received by the target bot but remains invisible to all members of the chat, including both users and other bots.
+
+**Ephemeral Messages**
+Bots can send an ephemeral message response back to a specific user designated by the field _receiver_user_id_ in the parameter _ephemeral_message_parameters_. Other members of the chat will not see the message. If _callback_query_id_ is specified and _receiver_user_id_ is omitted, then the message is sent as an ephemeral reply to the callback query and is shown only to the user who pressed the button. Such replies can be sent in any chat except channel direct messages chats.
+
+>
+
+It is **not guaranteed** that the ephemeral message will be received, especially if the user is offline.
+
+**Reply Targets and Conditions**
+
+*
+
+Any bot can send an ephemeral message to a user within **15 seconds** of the incoming eligible action. The message will be sent to the exact client application that triggered the action. For this the bot must provide either:
+
+* The _ephemeral_message_parameters.callback_query_id_ from a received callback query, or
+
+* The _reply_parameters.ephemeral_message_id_ from an incoming ephemeral message.
+
+*
+
+If the bot is a chat administrator, it can send an ephemeral message to any non-bot member of the chat at any time without needing to specify _ephemeral_message_parameters.callback_query_id_ or _reply_parameters.ephemeral_message_id_. In this case, the message may be delivered across multiple active client applications of the user, but is regardless not guaranteed to be delivered to any of them.
 
 #### __Paid Broadcasts
 
@@ -7309,7 +8087,7 @@ Description
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 message_thread_id
 Integer
@@ -7324,7 +8102,7 @@ Identifier of the direct messages topic to which the message will be forwarded; 
 from_chat_id
 Integer or String
 Yes
-Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup or channel in the format `@username`)
+Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format `@username`)
 
 video_start_timestamp
 Integer
@@ -7358,7 +8136,7 @@ Message identifier in the chat specified in _from_chat_id_
 
 #### __forwardMessages
 
-Use this method to forward multiple messages of any kind. If some of the specified messages can't be found or forwarded, they are skipped. Service messages and messages with protected content can't be forwarded. Album grouping is kept for forwarded messages. On success, an array of MessageId of the sent messages is returned.
+Use this method to forward multiple messages of any kind. If some of the specified messages can't be found or forwarded, they are skipped. Service messages and messages with protected content can't be forwarded. Album grouping is kept for forwarded messages. On success, an Array of MessageId of the sent messages is returned.
 
 Parameter
 Type
@@ -7368,7 +8146,7 @@ Description
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 message_thread_id
 Integer
@@ -7383,7 +8161,7 @@ Identifier of the direct messages topic to which the messages will be forwarded;
 from_chat_id
 Integer or String
 Yes
-Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup or channel in the format `@username`)
+Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format `@username`)
 
 message_ids
 Array of Integer
@@ -7402,7 +8180,7 @@ Protects the contents of the forwarded messages from forwarding and saving
 
 #### __copyMessage
 
-Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the value of the field _correct_option_id_ is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
+Use this method to copy messages of any kind. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field _correct_option_ids_ is known to the bot. The method is analogous to the method forwardMessage, but the copied message doesn't have a link to the original message. Returns the MessageId of the sent message on success.
 
 Parameter
 Type
@@ -7412,7 +8190,7 @@ Description
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 message_thread_id
 Integer
@@ -7427,7 +8205,7 @@ Identifier of the direct messages topic to which the message will be sent; requi
 from_chat_id
 Integer or String
 Yes
-Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup or channel in the format `@username`)
+Unique identifier for the chat where the original message was sent (or username of the target bot, supergroup, or channel in the format `@username`)
 
 message_id
 Integer
@@ -7457,7 +8235,7 @@ A JSON-serialized list of special entities that appear in the new caption, which
 show_caption_above_media
 Boolean
 Optional
-Pass _True_, if the caption must be shown above the message media. Ignored if a new caption isn't specified.
+Pass _True_ if the caption must be shown above the message media. Ignored if a new caption isn't specified.
 
 disable_notification
 Boolean
@@ -7496,7 +8274,7 @@ Additional interface options. A JSON-serialized object for an inline keyboard, c
 
 #### __copyMessages
 
-Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, and invoice messages can't be copied. A quiz poll can be copied only if the value of the field _correct_option_id_ is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an array of MessageId of the sent messages is returned.
+Use this method to copy messages of any kind. If some of the specified messages can't be found or copied, they are skipped. Service messages, paid media messages, giveaway messages, giveaway winners messages, invoice messages, and widget messages can't be copied. A quiz poll can be copied only if the value of the field _correct_option_ids_ is known to the bot. The method is analogous to the method forwardMessages, but the copied messages don't have a link to the original message. Album grouping is kept for copied messages. On success, an Array of MessageId of the sent messages is returned.
 
 Parameter
 Type
@@ -7506,7 +8284,7 @@ Description
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 message_thread_id
 Integer
@@ -7521,7 +8299,7 @@ Identifier of the direct messages topic to which the messages will be sent; requ
 from_chat_id
 Integer or String
 Yes
-Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup or channel in the format `@username`)
+Unique identifier for the chat where the original messages were sent (or username of the target bot, supergroup, or channel in the format `@username`)
 
 message_ids
 Array of Integer
@@ -7559,8 +8337,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -7571,6 +8349,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 photo
 InputFile or String
@@ -7595,7 +8378,7 @@ A JSON-serialized list of special entities that appear in the caption, which can
 show_caption_above_media
 Boolean
 Optional
-Pass _True_, if the caption must be shown above the message media
+Pass _True_ if the caption must be shown above the message media
 
 has_spoiler
 Boolean
@@ -7653,8 +8436,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target channel (in the format `@channelusername`)
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -7666,6 +8449,11 @@ Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
 
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
+
 live_photo
 InputFile or String
 Yes
@@ -7674,17 +8462,17 @@ Live photo video to send. The video must be no longer than 10 seconds and must n
 photo
 InputFile or String
 Yes
-The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new video using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
+The static photo to send. Pass a file_id as String to send a photo that exists on the Telegram servers (recommended) or upload a new photo using multipart/form-data. More information on Sending Files ». Sending live photos by a URL is currently unsupported.
 
 caption
 String
 Optional
-Video caption (may also be used when resending videos by _file_id_), 0-1024 characters after entities parsing
+Live photo caption (may also be used when resending live photos by _file_id_), 0-1024 characters after entities parsing
 
 parse_mode
 String
 Optional
-Mode for parsing entities in the video caption. See formatting options for more details.
+Mode for parsing entities in the live photo caption. See formatting options for more details.
 
 caption_entities
 Array of MessageEntity
@@ -7694,12 +8482,12 @@ A JSON-serialized list of special entities that appear in the caption, which can
 show_caption_above_media
 Boolean
 Optional
-Pass _True_, if the caption must be shown above the message media
+Pass _True_ if the caption must be shown above the message media
 
 has_spoiler
 Boolean
 Optional
-Pass _True_ if the video needs to be covered with a spoiler animation
+Pass _True_ if the live photo needs to be covered with a spoiler animation
 
 disable_notification
 Boolean
@@ -7738,7 +8526,7 @@ Additional interface options. A JSON-serialized object for an inline keyboard, c
 
 #### __sendAudio
 
-Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send audio files, if you want Telegram clients to display them in the music player. Your audio must be in the .MP3 or .M4A format. On success, the sent Message is returned. Bots can currently send audio files of up to 50 MB in size; this limit may be changed in the future.
 
 For sending voice messages, use the sendVoice method instead.
 
@@ -7754,8 +8542,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -7766,6 +8554,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 audio
 InputFile or String
@@ -7805,7 +8598,7 @@ Track name
 thumbnail
 InputFile or String
 Optional
-Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 
 disable_notification
 Boolean
@@ -7844,7 +8637,7 @@ Additional interface options. A JSON-serialized object for an inline keyboard, c
 
 #### __sendDocument
 
-Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send general files. On success, the sent Message is returned. Bots can currently send files of any type of up to 50 MB in size; this limit may be changed in the future.
 
 Parameter
 Type
@@ -7858,8 +8651,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -7871,6 +8664,11 @@ Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
 
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
+
 document
 InputFile or String
 Yes
@@ -7879,7 +8677,7 @@ File to send. Pass a file_id as String to send a file that exists on the Telegra
 thumbnail
 InputFile or String
 Optional
-Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 
 caption
 String
@@ -7938,7 +8736,7 @@ Additional interface options. A JSON-serialized object for an inline keyboard, c
 
 #### __sendVideo
 
-Use this method to send video files, Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send video files; Telegram clients support MPEG4 videos (other formats may be sent as Document). On success, the sent Message is returned. Bots can currently send video files of up to 50 MB in size; this limit may be changed in the future.
 
 Parameter
 Type
@@ -7952,8 +8750,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -7964,6 +8762,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 video
 InputFile or String
@@ -7988,7 +8791,7 @@ Video height
 thumbnail
 InputFile or String
 Optional
-Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 
 cover
 InputFile or String
@@ -8018,7 +8821,7 @@ A JSON-serialized list of special entities that appear in the caption, which can
 show_caption_above_media
 Boolean
 Optional
-Pass _True_, if the caption must be shown above the message media
+Pass _True_ if the caption must be shown above the message media
 
 has_spoiler
 Boolean
@@ -8067,7 +8870,7 @@ Additional interface options. A JSON-serialized object for an inline keyboard, c
 
 #### __sendAnimation
 
-Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send animation files (GIF or H.264/MPEG-4 AVC video without sound). On success, the sent Message is returned. Bots can currently send animation files of up to 50 MB in size; this limit may be changed in the future.
 
 Parameter
 Type
@@ -8081,8 +8884,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -8093,6 +8896,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 animation
 InputFile or String
@@ -8117,12 +8925,12 @@ Animation height
 thumbnail
 InputFile or String
 Optional
-Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 
 caption
 String
 Optional
-Animation caption (may also be used when resending animation by _file_id_), 0-1024 characters after entities parsing
+Animation caption (may also be used when resending animations by _file_id_), 0-1024 characters after entities parsing
 
 parse_mode
 String
@@ -8137,7 +8945,7 @@ A JSON-serialized list of special entities that appear in the caption, which can
 show_caption_above_media
 Boolean
 Optional
-Pass _True_, if the caption must be shown above the message media
+Pass _True_ if the caption must be shown above the message media
 
 has_spoiler
 Boolean
@@ -8181,7 +8989,7 @@ Additional interface options. A JSON-serialized object for an inline keyboard, c
 
 #### __sendVoice
 
-Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size, this limit may be changed in the future.
+Use this method to send audio files, if you want Telegram clients to display the file as a playable voice message. For this to work, your audio must be in an .OGG file encoded with OPUS, or in .MP3 format, or in .M4A format (other formats may be sent as Audio or Document). On success, the sent Message is returned. Bots can currently send voice messages of up to 50 MB in size; this limit may be changed in the future.
 
 Parameter
 Type
@@ -8195,8 +9003,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -8207,6 +9015,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 voice
 InputFile or String
@@ -8270,7 +9083,7 @@ Additional interface options. A JSON-serialized object for an inline keyboard, c
 
 #### __sendVideoNote
 
-As of v.4.0, Telegram clients support rounded square MPEG4 videos of up to 1 minute long. Use this method to send video messages. On success, the sent Message is returned.
+Use this method to send a rounded square MPEG4 video up to 1 minute long. On success, the sent Message is returned.
 
 Parameter
 Type
@@ -8284,8 +9097,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -8296,6 +9109,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 video_note
 InputFile or String
@@ -8315,7 +9133,7 @@ Video width and height, i.e. diameter of the video message
 thumbnail
 InputFile or String
 Optional
-Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can be only uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
+Thumbnail of the file sent; can be ignored if thumbnail generation for the file is supported server-side. The thumbnail should be in JPEG format and less than 200 kB in size. A thumbnail's width and height should not exceed 320. Ignored if the file is not uploaded using multipart/form-data. Thumbnails can't be reused and can only be uploaded as a new file, so you can pass “attach://<file_attach_name>” if the thumbnail was uploaded using multipart/form-data under <file_attach_name>. More information on Sending Files »
 
 disable_notification
 Boolean
@@ -8352,6 +9170,189 @@ InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply
 Optional
 Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
 
+#### __sendWidget
+
+Use this method to send a message with an HTML widget. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+
+Parameter
+Type
+Required
+Description
+
+chat_id
+Integer or String
+Yes
+Unique identifier for the target chat or username of the target supergroup in the format `@username`
+
+message_thread_id
+Integer
+Optional
+Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+
+html
+String
+Yes
+HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.
+
+width
+Integer
+Optional
+Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.
+
+height
+Integer
+Optional
+Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.
+
+public_data
+String
+Optional
+Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.
+
+chat_data
+String
+Optional
+Data of the widget, which is specific to the message, 0-1024 bytes
+
+caption
+String
+Optional
+Widget caption, 0-1024 characters after entities parsing
+
+parse_mode
+String
+Optional
+Mode for parsing entities in the widget caption. See formatting options for more details.
+
+caption_entities
+Array of MessageEntity
+Optional
+A JSON-serialized list of special entities that appear in the caption, which can be specified instead of _parse_mode_
+
+show_caption_above_media
+Boolean
+Optional
+Pass _True_ if the caption must be shown above the widget
+
+allow_queries
+Boolean
+Optional
+Pass _True_ to allow the widget to send queries to the bot
+
+is_shared
+Boolean
+Optional
+Pass _True_ to create a shared widget, which can be sent again using the method sendSharedWidget
+
+disable_notification
+Boolean
+Optional
+Sends the message silently. Users will receive a notification with no sound.
+
+protect_content
+Boolean
+Optional
+Protects the contents of the sent message from forwarding and saving
+
+allow_paid_broadcast
+Boolean
+Optional
+Pass _True_ to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+
+message_effect_id
+String
+Optional
+Unique identifier of the message effect to be added to the message; for private chats only
+
+reply_parameters
+ReplyParameters
+Optional
+Description of the message to reply to
+
+reply_markup
+InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply
+Optional
+Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+
+#### __sendSharedWidget
+
+Use this method to resend a shared widget created by the bot. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded. On success, the sent Message is returned.
+
+Parameter
+Type
+Required
+Description
+
+chat_id
+Integer or String
+Yes
+Unique identifier for the target chat or username of the target supergroup in the format `@username`
+
+message_thread_id
+Integer
+Optional
+Unique identifier for the target message thread (topic) of a forum; for forum supergroups and private chats of bots with forum topic mode enabled only
+
+widget_id
+String
+Yes
+Unique identifier of the shared widget
+
+chat_data
+String
+Optional
+Data of the widget, which is specific to the message, 0-1024 bytes
+
+caption
+String
+Optional
+Widget caption, 0-1024 characters after entities parsing
+
+parse_mode
+String
+Optional
+Mode for parsing entities in the widget caption. See formatting options for more details.
+
+caption_entities
+Array of MessageEntity
+Optional
+A JSON-serialized list of special entities that appear in the caption, which can be specified instead of _parse_mode_
+
+show_caption_above_media
+Boolean
+Optional
+Pass _True_ if the caption must be shown above the widget
+
+disable_notification
+Boolean
+Optional
+Sends the message silently. Users will receive a notification with no sound.
+
+protect_content
+Boolean
+Optional
+Protects the contents of the sent message from forwarding and saving
+
+allow_paid_broadcast
+Boolean
+Optional
+Pass _True_ to allow up to 1000 messages per second, ignoring broadcasting limits for a fee of 0.1 Telegram Stars per message. The relevant Stars will be withdrawn from the bot's balance.
+
+message_effect_id
+String
+Optional
+Unique identifier of the message effect to be added to the message; for private chats only
+
+reply_parameters
+ReplyParameters
+Optional
+Description of the message to reply to
+
+reply_markup
+InlineKeyboardMarkup or ReplyKeyboardMarkup or ReplyKeyboardRemove or ForceReply
+Optional
+Additional interface options. A JSON-serialized object for an inline keyboard, custom reply keyboard, instructions to remove a reply keyboard or to force a reply from the user.
+
 #### __sendPaidMedia
 
 Use this method to send paid media. On success, the sent Message is returned.
@@ -8369,7 +9370,7 @@ Unique identifier of the business connection on behalf of which the message will
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance.
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. If the chat is a channel, all Telegram Star proceeds from this media will be credited to the chat's balance. Otherwise, they will be credited to the bot's balance.
 
 message_thread_id
 Integer
@@ -8389,12 +9390,12 @@ The number of Telegram Stars that must be paid to buy access to the media; 1-250
 media
 Array of InputPaidMedia
 Yes
-A JSON-serialized array describing the media to be sent; up to 10 items
+A JSON-serialized Array describing the media to be sent; up to 10 items
 
 payload
 String
 Optional
-Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user, use it for your internal processes.
+Bot-defined paid media payload, 0-128 bytes. This will not be displayed to the user; use it for your internal processes.
 
 caption
 String
@@ -8414,7 +9415,7 @@ A JSON-serialized list of special entities that appear in the caption, which can
 show_caption_above_media
 Boolean
 Optional
-Pass _True_, if the caption must be shown above the message media
+Pass _True_ if the caption must be shown above the message media
 
 disable_notification
 Boolean
@@ -8448,7 +9449,7 @@ Additional interface options. A JSON-serialized object for an inline keyboard, c
 
 #### __sendMediaGroup
 
-Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can be only grouped in an album with messages of the same type. On success, an array of Message objects that were sent is returned.
+Use this method to send a group of photos, live photos, videos, documents or audios as an album. Documents and audio files can only be grouped in an album with messages of the same type. On success, an Array of Message objects that were sent is returned.
 
 Parameter
 Type
@@ -8463,7 +9464,7 @@ Unique identifier of the business connection on behalf of which the message will
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 message_thread_id
 Integer
@@ -8478,7 +9479,7 @@ Identifier of the direct messages topic to which the messages will be sent; requ
 media
 Array of InputMediaAudio, InputMediaDocument, InputMediaLivePhoto, InputMediaPhoto and InputMediaVideo
 Yes
-A JSON-serialized array describing messages to be sent, must include 2-10 items
+A JSON-serialized Array describing messages to be sent, must include 2-10 items
 
 disable_notification
 Boolean
@@ -8507,7 +9508,7 @@ Description of the message to reply to
 
 #### __sendLocation
 
-Use this method to send point on the map. On success, the sent Message is returned.
+Use this method to send a point on the map. On success, the sent Message is returned.
 
 Parameter
 Type
@@ -8521,8 +9522,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -8533,6 +9534,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 latitude
 Float
@@ -8552,7 +9558,7 @@ The radius of uncertainty for the location, measured in meters; 0-1500
 live_period
 Integer
 Optional
-Period in seconds during which the location will be updated (see Live Locations, should be between 60 and 86400, or 0x7FFFFFFF for live locations that can be edited indefinitely
+Period in seconds during which the location will be updated (see Live Locations), must be between 60 and 86400, or 0x7FFFFFFF for live locations that can be edited indefinitely. Must be 0 for ephemeral messages.
 
 heading
 Integer
@@ -8615,8 +9621,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -8627,6 +9633,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 latitude
 Float
@@ -8719,8 +9730,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -8731,6 +9742,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 phone_number
 String
@@ -8804,7 +9820,7 @@ Unique identifier of the business connection on behalf of which the message will
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`. Polls can't be sent to channel direct messages chats.
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. Polls can't be sent to channel direct messages chats.
 
 message_thread_id
 Integer
@@ -8844,32 +9860,32 @@ Poll type, “quiz” or “regular”, defaults to “regular”
 allows_multiple_answers
 Boolean
 Optional
-Pass _True_, if the poll allows multiple answers, defaults to _False_
+Pass _True_ if the poll allows multiple answers, defaults to _False_
 
 allows_revoting
 Boolean
 Optional
-Pass _True_, if the poll allows to change chosen answer options, defaults to _False_ for quizzes and to _True_ for regular polls
+Pass _True_ if the poll allows changing the chosen answer options, defaults to _False_ for quizzes and to _True_ for regular polls
 
 shuffle_options
 Boolean
 Optional
-Pass _True_, if the poll options must be shown in random order
+Pass _True_ if the poll options must be shown in random order
 
 allow_adding_options
 Boolean
 Optional
-Pass _True_, if answer options can be added to the poll after creation; not supported for anonymous polls and quizzes
+Pass _True_ if answer options can be added to the poll after creation; not supported for anonymous polls and quizzes
 
 hide_results_until_closes
 Boolean
 Optional
-Pass _True_, if poll results must be shown only after the poll closes
+Pass _True_ if poll results must be shown only after the poll closes
 
 members_only
 Boolean
 Optional
-Pass _True_, if voting is limited to users who have been members of the chat where the poll is being sent for more than 24 hours; for channel chats only
+Pass _True_ if voting is limited to users who have been members of the chat where the poll is being sent for more than 24 hours; for channel chats only
 
 country_codes
 Array of String
@@ -9032,7 +10048,7 @@ Unique identifier of the business connection on behalf of which the message will
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 message_thread_id
 Integer
@@ -9106,7 +10122,7 @@ Unique identifier for the target message thread
 draft_id
 Integer
 Yes
-Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated.
+Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.
 
 text
 String
@@ -9122,6 +10138,16 @@ entities
 Array of MessageEntity
 Optional
 A JSON-serialized list of special entities that appear in message text, which can be specified instead of _parse_mode_
+
+can_stop
+Boolean
+Optional
+Pass _True_ to show the user a button to stop further drafts. The bot will receive an Update “stopped_message_generation” if the user presses the button.
+
+keep_on_stop
+Boolean
+Optional
+Pass _True_ to keep the draft in the chat when the button is pressed. The draft will still disappear after a short time or if the bot sends a message. To fully preserve the partial draft, the bot should send it as a new message.
 
 #### __sendChatAction
 
@@ -9170,7 +10196,7 @@ Description
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 message_id
 Integer
@@ -9297,7 +10323,7 @@ Unique identifier of the target user
 until_date
 Integer
 Optional
-Date when the user will be unbanned; Unix time. If user is banned for more than 366 days or less than 30 seconds from the current time they are considered to be banned forever. Applied for supergroups and channels only.
+Date when the user will be unbanned; Unix time. If the user is banned for more than 366 days or less than 30 seconds from the current time, they are considered to be banned forever. Applied for supergroups and channels only.
 
 revoke_messages
 Boolean
@@ -9360,7 +10386,7 @@ Pass _True_ if chat permissions are set independently. Otherwise, the _can_send_
 until_date
 Integer
 Optional
-Date when restrictions will be lifted for the user; Unix time. If user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
+Date when restrictions will be lifted for the user; Unix time. If the user is restricted for more than 366 days or less than 30 seconds from the current time, they are considered to be restricted forever.
 
 #### __promoteChatMember
 
@@ -9414,7 +10440,7 @@ Pass _True_ if the administrator can add new administrators with a subset of the
 can_change_info
 Boolean
 Optional
-Pass _True_ if the administrator can change chat title, photo and other settings
+Pass _True_ if the administrator can change the chat title, photo and other settings
 
 can_invite_users
 Boolean
@@ -9465,6 +10491,11 @@ can_manage_tags
 Boolean
 Optional
 Pass _True_ if the administrator can edit the tags of regular members; for groups and supergroups only
+
+can_send_welcome_messages
+Boolean
+Optional
+Pass _True_ if the administrator can manage chat welcome messages or directly send them in the case of bots
 
 #### __setChatAdministratorCustomTitle
 
@@ -9554,7 +10585,7 @@ Unique identifier of the target sender chat
 
 #### __setChatPermissions
 
-Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the _can_restrict_members_ administrator rights. Returns _True_ on success.
+Use this method to set default chat permissions for all members. The bot must be an administrator in the group or a supergroup for this to work and must have the _can_restrict_members_ administrator right. Returns _True_ on success.
 
 Parameter
 Type
@@ -9596,7 +10627,7 @@ Note: Each administrator in a chat generates their own invite links. Bots can't 
 
 #### __createChatInviteLink
 
-Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as ChatInviteLink object.
+Use this method to create an additional invite link for a chat. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. The link can be revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
 
 Parameter
 Type
@@ -9669,7 +10700,7 @@ _True_, if users joining the chat via the link need to be approved by chat admin
 
 #### __createChatSubscriptionInviteLink
 
-Use this method to create a subscription invite link for a channel chat. The bot must have the _can_invite_users_ administrator rights. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
+Use this method to create a subscription invite link for a channel chat. The bot must have the _can_invite_users_ administrator right. The link can be edited using the method editChatSubscriptionInviteLink or revoked using the method revokeChatInviteLink. Returns the new invite link as a ChatInviteLink object.
 
 Parameter
 Type
@@ -9698,7 +10729,7 @@ The amount of Telegram Stars a user must pay initially and after each subsequent
 
 #### __editChatSubscriptionInviteLink
 
-Use this method to edit a subscription invite link created by the bot. The bot must have the _can_invite_users_ administrator rights. Returns the edited invite link as a ChatInviteLink object.
+Use this method to edit a subscription invite link created by the bot. The bot must have the _can_invite_users_ administrator right. Returns the edited invite link as a ChatInviteLink object.
 
 Parameter
 Type
@@ -9722,7 +10753,7 @@ Invite link name; 0-32 characters
 
 #### __revokeChatInviteLink
 
-Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as ChatInviteLink object.
+Use this method to revoke an invite link created by the bot. If the primary link is revoked, a new link is automatically generated. The bot must be an administrator in the chat for this to work and must have the appropriate administrator rights. Returns the revoked invite link as a ChatInviteLink object.
 
 Parameter
 Type
@@ -9798,7 +10829,7 @@ Result of the query. Must be either “approve” to allow the user to join the 
 
 #### __sendChatJoinRequestWebApp
 
-Use this method to process a received chat join request query by showing a Mini App to the user before deciding the outcome. Returns _True_ on success.
+Use this method to process a received chat join request query by showing a Mini App to the user before deciding the outcome. Call answerChatJoinRequestQuery to resolve the join request query based on the user interaction with the Mini App. Returns _True_ on success.
 
 Parameter
 Type
@@ -9813,7 +10844,7 @@ Unique identifier of the join request query
 web_app_url
 String
 Yes
-The URL of the Mini App to be opened
+An HTTPS URL of a Web App to be opened with additional data as specified in Initializing Web Apps
 
 #### __setChatPhoto
 
@@ -10002,7 +11033,7 @@ Pass _True_ to additionally receive all bots that are administrators of the chat
 
 #### __getChatMemberCount
 
-Use this method to get the number of members in a chat. Returns _Int_ on success.
+Use this method to get the number of members in a chat. Returns _Integer_ on success.
 
 Parameter
 Type
@@ -10033,9 +11064,13 @@ Integer
 Yes
 Unique identifier of the target user
 
+#### __getChatShareThemeBackdrops
+
+Use this method to get the list of backdrops, which can be used as the background of a theme of the screen for sharing a link to a user or a chat. Requires no parameters. Returns a ChatShareThemeBackdrops object.
+
 #### __getUserPersonalChatMessages
 
-Use this method to get the last messages from the personal chat (i.e., the chat currently added to their profile) of a given user. On success, an array of Message objects is returned.
+Use this method to get the last messages from the personal chat (i.e., the chat currently added to their profile) of a given user. On success, an Array of Message objects is returned.
 
 Parameter
 Type
@@ -10091,7 +11126,7 @@ Use this method to get custom emoji stickers, which can be used as a forum topic
 
 #### __createForumTopic
 
-Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator right. Returns information about the created topic as a ForumTopic object.
+Use this method to create a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator right. In the case of a private chat, a link to the topic can be created in the format `https://t.me/<bot_username>/<message_thread_id>`; the link opens the topic only for the user. Returns information about the created topic as a ForumTopic object.
 
 Parameter
 Type
@@ -10120,7 +11155,7 @@ Unique identifier of the custom emoji shown as the topic icon. Use getForumTopic
 
 #### __editForumTopic
 
-Use this method to edit name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator rights, unless it is the creator of the topic. Returns _True_ on success.
+Use this method to edit the name and icon of a topic in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator right, unless it is the creator of the topic. Returns _True_ on success.
 
 Parameter
 Type
@@ -10149,7 +11184,7 @@ New unique identifier of the custom emoji shown as the topic icon. Use getForumT
 
 #### __closeForumTopic
 
-Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator rights, unless it is the creator of the topic. Returns _True_ on success.
+Use this method to close an open topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator right, unless it is the creator of the topic. Returns _True_ on success.
 
 Parameter
 Type
@@ -10168,7 +11203,7 @@ Unique identifier for the target message thread of the forum topic
 
 #### __reopenForumTopic
 
-Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator rights, unless it is the creator of the topic. Returns _True_ on success.
+Use this method to reopen a closed topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator right, unless it is the creator of the topic. Returns _True_ on success.
 
 Parameter
 Type
@@ -10187,7 +11222,7 @@ Unique identifier for the target message thread of the forum topic
 
 #### __deleteForumTopic
 
-Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can_delete_messages_ administrator rights. Returns _True_ on success.
+Use this method to delete a forum topic along with all its messages in a forum supergroup chat or a private chat with a user. In the case of a supergroup chat the bot must be an administrator in the chat for this to work and must have the _can_delete_messages_ administrator right. Returns _True_ on success.
 
 Parameter
 Type
@@ -10225,7 +11260,7 @@ Unique identifier for the target message thread of the forum topic
 
 #### __editGeneralForumTopic
 
-Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator rights. Returns _True_ on success.
+Use this method to edit the name of the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator right. Returns _True_ on success.
 
 Parameter
 Type
@@ -10244,7 +11279,7 @@ New topic name, 1-128 characters
 
 #### __closeGeneralForumTopic
 
-Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator rights. Returns _True_ on success.
+Use this method to close an open 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator right. Returns _True_ on success.
 
 Parameter
 Type
@@ -10258,7 +11293,7 @@ Unique identifier for the target chat or username of the target supergroup in th
 
 #### __reopenGeneralForumTopic
 
-Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator rights. The topic will be automatically unhidden if it was hidden. Returns _True_ on success.
+Use this method to reopen a closed 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator right. The topic will be automatically unhidden if it was hidden. Returns _True_ on success.
 
 Parameter
 Type
@@ -10272,7 +11307,7 @@ Unique identifier for the target chat or username of the target supergroup in th
 
 #### __hideGeneralForumTopic
 
-Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator rights. The topic will be automatically closed if it was open. Returns _True_ on success.
+Use this method to hide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator right. The topic will be automatically closed if it was open. Returns _True_ on success.
 
 Parameter
 Type
@@ -10286,7 +11321,7 @@ Unique identifier for the target chat or username of the target supergroup in th
 
 #### __unhideGeneralForumTopic
 
-Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator rights. Returns _True_ on success.
+Use this method to unhide the 'General' topic in a forum supergroup chat. The bot must be an administrator in the chat for this to work and must have the _can_manage_topics_ administrator right. Returns _True_ on success.
 
 Parameter
 Type
@@ -10314,7 +11349,7 @@ Unique identifier for the target chat or username of the target supergroup in th
 
 #### __answerCallbackQuery
 
-Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, _True_ is returned.
+Use this method to send answers to callback queries sent from inline keyboards or rich messages. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, _True_ is returned.
 
 >
 
@@ -10338,7 +11373,7 @@ Text of the notification. If not specified, nothing will be shown to the user, 0
 show_alert
 Boolean
 Optional
-If _True_, an alert will be shown by the client instead of a notification at the top of the chat screen. Defaults to _false_.
+If _True_, an alert will be shown by the client instead of a notification at the top of the chat screen. Defaults to _False_.
 
 url
 String
@@ -10350,7 +11385,26 @@ Otherwise, you may use links like `t.me/your_bot?start=XXXX` that open your bot 
 cache_time
 Integer
 Optional
-The maximum amount of time in seconds that the result of the callback query may be cached client-side. Telegram apps will support caching starting in version 3.14. Defaults to 0.
+The maximum amount of time in seconds that the result of the callback query may be cached client-side. Defaults to 0.
+
+#### __answerWidgetQuery
+
+Use this method to send an answer to a query from a widget. The query must be answered within 15 seconds. The answer is received only by the widget that sent the query and doesn't change data of the widget; use editMessageWidgetData or editSharedWidgetData to change it. On success, _True_ is returned.
+
+Parameter
+Type
+Required
+Description
+
+widget_query_id
+String
+Yes
+Unique identifier for the query to be answered
+
+data
+String
+Optional
+Data to be returned to the widget, 0-1024 bytes
 
 #### __answerGuestQuery
 
@@ -10463,12 +11517,96 @@ User identifier of the managed bot whose access settings will be changed
 is_access_restricted
 Boolean
 Yes
-Pass _True_, if only selected users can access the bot. The bot's owner can always access it.
+Pass _True_ if only selected users can access the bot. The bot's owner can always access it.
 
 added_user_ids
 Array of Integer
 Optional
-A JSON-serialized list of up to 10 identifiers of users who will have access to the bot in addition to its owner. Ignored if _is_access_restricted_ is false.
+A JSON-serialized list of up to 10 identifiers of users who will have access to the bot in addition to its owner. Ignored if _is_access_restricted_ is _False_.
+
+#### __setMySettings
+
+Use this method to change the settings of the bot. Settings that aren't specified remain unchanged. Returns _True_ on success.
+
+Parameter
+Type
+Required
+Description
+
+supports_inline_queries
+Boolean
+Optional
+Pass _True_ to enable inline mode for the bot or _False_ to disable it
+
+inline_query_placeholder
+String
+Optional
+New placeholder for inline queries, which is shown in the input field after the bot's username. Pass an empty string to use the default placeholder.
+
+needs_inline_query_location
+Boolean
+Optional
+Pass _True_ to request the location of the user with every inline query to the bot or _False_ to stop requesting it
+
+inline_feedback_share_denominator
+Integer
+Optional
+Denominator of the share of chosen inline results received by the bot; the bot receives 1 out of _inline_feedback_share_denominator_ chosen results. Must be one of 1, 10, 100, or 1000. Pass 0 to stop receiving chosen inline results.
+
+can_join_groups
+Boolean
+Optional
+Pass _True_ to allow adding the bot to groups or _False_ to disallow it
+
+can_read_all_group_messages
+Boolean
+Optional
+Pass _True_ to disable privacy mode for the bot or _False_ to enable it
+
+can_connect_to_business
+Boolean
+Optional
+Pass _True_ to allow connecting the bot to user accounts to manage them or _False_ to disallow it
+
+can_manage_bots
+Boolean
+Optional
+Pass _True_ to allow creating other bots that will be controlled by the bot or _False_ to disallow it
+
+supports_guest_queries
+Boolean
+Optional
+Pass _True_ to allow guest queries to the bot from chats it isn't a member of or _False_ to disallow them
+
+supports_join_request_queries
+Boolean
+Optional
+Pass _True_ to allow assigning the bot to process join request queries or _False_ to disallow it
+
+has_topics_enabled
+Boolean
+Optional
+Pass _True_ to enable forum topic mode in private chats with the bot or _False_ to disable it
+
+allows_users_to_create_topics
+Boolean
+Optional
+Pass _True_ to allow users to create and delete topics in private chats with the bot or _False_ to disallow it
+
+has_topic_sidebar
+Boolean
+Optional
+Pass _True_ to show topics in private chats with the bot in a sidebar or _False_ to stop showing them in a sidebar
+
+can_communicate_with_bots
+Boolean
+Optional
+Pass _True_ to allow the bot to communicate with other bots in groups, private chats, and through business accounts or _False_ to disallow it
+
+callback_query_mode
+String
+Optional
+Mode in which the bot receives callback queries from buttons in messages sent by the bot. Must be one of “default” (the field _message_ is always used and contains an InaccessibleMessage if the message is inaccessible to the bot), “auto” (the field _inline_message_id_ is used instead of the field _message_ if the message is inaccessible to the bot; the field _message_ can still contain an inaccessible message if the message has just been deleted), or “inline” (the field _inline_message_id_ is always used instead of the field _message_).
 
 #### __setMyCommands
 
@@ -10713,7 +11851,7 @@ Description
 for_channels
 Boolean
 Optional
-Pass _True_ to get default administrator rights of the bot in channels. Otherwise, default administrator rights of the bot for groups and supergroups will be returned.
+Pass _True_ to get the default administrator rights of the bot in channels. Otherwise, the default administrator rights of the bot for groups and supergroups will be returned.
 
 #### __getAvailableGifts
 
@@ -10736,7 +11874,7 @@ Required if _chat_id_ is not specified. Unique identifier of the target user who
 chat_id
 Integer or String
 Optional
-Required if _user_id_ is not specified. Unique identifier for the chat or username of the channel (in the format `@username`) that will receive the gift.
+Required if _user_id_ is not specified. Unique identifier for the chat that will receive the gift or username of the channel in the format `@username`.
 
 gift_id
 String
@@ -10821,6 +11959,16 @@ String
 Optional
 Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.
 
+custom_description_parse_mode
+String
+Optional
+Mode for parsing entities in the custom description. See formatting options for more details. Only “text_link” entities are supported.
+
+custom_description_entities
+Array of MessageEntity
+Optional
+A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of _custom_description_parse_mode_. Only “text_link” entities are supported.
+
 #### __verifyChat
 
 Verifies a chat on behalf of the organization which is represented by the bot. Returns _True_ on success.
@@ -10833,12 +11981,22 @@ Description
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`. Channel direct messages chats can't be verified.
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`. Channel direct messages chats can't be verified.
 
 custom_description
 String
 Optional
 Custom description for the verification; 0-70 characters. Must be empty if the organization isn't allowed to provide a custom verification description.
+
+custom_description_parse_mode
+String
+Optional
+Mode for parsing entities in the custom description. See formatting options for more details. Only “text_link” entities are supported.
+
+custom_description_entities
+Array of MessageEntity
+Optional
+A JSON-serialized list of special entities that appear in the custom description, which can be specified instead of _custom_description_parse_mode_. Only “text_link” entities are supported.
 
 #### __removeUserVerification
 
@@ -10866,11 +12024,11 @@ Description
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 #### __readBusinessMessage
 
-Marks incoming message as read on behalf of a business account. Requires the _can_read_messages_ business bot right. Returns _True_ on success.
+Marks an incoming message as read on behalf of a business account. Requires the _can_read_messages_ business bot right. Returns _True_ on success.
 
 Parameter
 Type
@@ -10894,7 +12052,7 @@ Unique identifier of the message to mark as read
 
 #### __deleteBusinessMessages
 
-Delete messages on behalf of a business account. Requires the _can_delete_sent_messages_ business bot right to delete messages sent by the bot itself, or the _can_delete_all_messages_ business bot right to delete any message. Returns _True_ on success.
+Deletes messages on behalf of a business account. Requires the _can_delete_sent_messages_ business bot right to delete messages sent by the bot itself, or the _can_delete_all_messages_ business bot right to delete any message. Returns _True_ on success.
 
 Parameter
 Type
@@ -10913,7 +12071,7 @@ A JSON-serialized list of 1-100 identifiers of messages to delete. All messages 
 
 #### __setBusinessAccountName
 
-Changes the first and last name of a managed business account. Requires the _can_change_name_ business bot right. Returns _True_ on success.
+Changes the first and last name of a managed business account. Requires the _can_edit_name_ business bot right. Returns _True_ on success.
 
 Parameter
 Type
@@ -10937,7 +12095,7 @@ The new value of the last name for the business account; 0-64 characters
 
 #### __setBusinessAccountUsername
 
-Changes the username of a managed business account. Requires the _can_change_username_ business bot right. Returns _True_ on success.
+Changes the username of a managed business account. Requires the _can_edit_username_ business bot right. Returns _True_ on success.
 
 Parameter
 Type
@@ -10956,7 +12114,7 @@ The new value of the username for the business account; 0-32 characters
 
 #### __setBusinessAccountBio
 
-Changes the bio of a managed business account. Requires the _can_change_bio_ business bot right. Returns _True_ on success.
+Changes the bio of a managed business account. Requires the _can_edit_bio_ business bot right. Returns _True_ on success.
 
 Parameter
 Type
@@ -11033,7 +12191,7 @@ Unique identifier of the business connection
 show_gift_button
 Boolean
 Yes
-Pass _True_, if a button for sending a gift to the user or by the business account must always be shown in the input field
+Pass _True_ if a button for sending a gift to the user or by the business account must always be shown in the input field
 
 accepted_gift_types
 AcceptedGiftTypes
@@ -11130,7 +12288,7 @@ Pass _True_ to sort results by gift price instead of send date. Sorting is appli
 offset
 String
 Optional
-Offset of the first entry to return as received from the previous request; use empty string to get the first chunk of results
+Offset of the first entry to return as received from the previous request; use an empty string to get the first chunk of results
 
 limit
 Integer
@@ -11255,6 +12413,20 @@ Integer
 Optional
 The maximum number of gifts to be returned; 1-100. Defaults to 100.
 
+#### __getUniqueGift
+
+Use this method to get information about a unique gift by its name. Returns a UniqueGift object on success.
+
+Parameter
+Type
+Required
+Description
+
+name
+String
+Yes
+Unique name of the gift
+
 #### __convertGiftToStars
 
 Converts a given regular gift to Telegram Stars. Requires the _can_convert_gifts_to_stars_ business bot right. Returns _True_ on success.
@@ -11301,11 +12473,11 @@ Pass _True_ to keep the original gift text, sender and receiver in the upgraded 
 star_count
 Integer
 Optional
-The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If `gift.prepaid_upgrade_star_count > 0`, then pass 0, otherwise, the _can_transfer_stars_ business bot right is required and `gift.upgrade_star_count` must be passed.
+The amount of Telegram Stars that will be paid for the upgrade from the business account balance. If `gift.prepaid_upgrade_star_count > 0`, then pass 0; otherwise, the _can_transfer_stars_ business bot right is required and `gift.upgrade_star_count` must be passed.
 
 #### __transferGift
 
-Transfers an owned unique gift to another user. Requires the _can_transfer_and_upgrade_gifts_ business bot right. Requires _can_transfer_stars_ business bot right if the transfer is paid. Returns _True_ on success.
+Transfers an owned unique gift to another user. Requires the _can_transfer_and_upgrade_gifts_ business bot right. Requires the _can_transfer_stars_ business bot right if the transfer is paid. Returns _True_ on success.
 
 Parameter
 Type
@@ -11320,17 +12492,36 @@ Unique identifier of the business connection
 owned_gift_id
 String
 Yes
-Unique identifier of the regular gift that should be transferred
+Unique identifier of the unique gift that should be transferred
 
 new_owner_chat_id
 Integer
 Yes
-Unique identifier of the chat which will own the gift. The chat must be active in the last 24 hours.
+Unique identifier of the chat which will own the gift. The chat must have been active in the last 24 hours.
 
 star_count
 Integer
 Optional
 The amount of Telegram Stars that will be paid for the transfer from the business account balance. If positive, then the _can_transfer_stars_ business bot right is required.
+
+#### __deleteBusinessAccountGift
+
+Deletes a regular gift owned by a managed business account without receiving Telegram Stars for it. Requires the _can_convert_gifts_to_stars_ business bot right. The gift can be deleted only if it isn't limited (the field _total_count_ of the Gift is omitted) and wasn't refunded. Returns _True_ on success.
+
+Parameter
+Type
+Required
+Description
+
+business_connection_id
+String
+Yes
+Unique identifier of the business connection
+
+owned_gift_id
+String
+Yes
+Unique identifier of the regular gift that should be deleted
 
 #### __postStory
 
@@ -11573,11 +12764,11 @@ Methods and objects used in the inline mode are described in the Inline mode sec
 
 The following methods allow you to change an existing message in the message history instead of sending a new one with a result of an action. This is most useful for messages with inline keyboards using callback queries, but can also help reduce clutter in conversations with regular chat bots.
 
-Please note, that it is currently only possible to edit messages without _reply_markup_ or with inline keyboards.
+Please note that it is currently only possible to edit messages without _reply_markup_ or with inline keyboards.
 
 #### __editMessageText
 
-Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+Use this method to edit text, rich and game messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
 
 Parameter
 Type
@@ -11592,7 +12783,7 @@ Unique identifier of the business connection on behalf of which the message to b
 chat_id
 Integer or String
 Optional
-Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.
+Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.
 
 message_id
 Integer
@@ -11627,7 +12818,7 @@ Link preview generation options for the message
 rich_message
 InputRichMessage
 Optional
-New rich content of the message; required if _text_ isn't specified
+New rich content of the message; required if _text_ isn't specified. Direct upload of new files and explicit upload of files by a URL aren't supported when an inline message is edited.
 
 reply_markup
 InlineKeyboardMarkup
@@ -11636,7 +12827,7 @@ A JSON-serialized object for an inline keyboard
 
 #### __editMessageCaption
 
-Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+Use this method to edit captions of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
 
 Parameter
 Type
@@ -11651,7 +12842,7 @@ Unique identifier of the business connection on behalf of which the message to b
 chat_id
 Integer or String
 Optional
-Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.
+Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.
 
 message_id
 Integer
@@ -11681,7 +12872,7 @@ A JSON-serialized list of special entities that appear in the caption, which can
 show_caption_above_media
 Boolean
 Optional
-Pass _True_, if the caption must be shown above the message media. Supported only for animation, photo and video messages.
+Pass _True_ if the caption must be shown above the message media. Supported only for animation, live photo, paid media, photo, video and widget messages.
 
 reply_markup
 InlineKeyboardMarkup
@@ -11690,7 +12881,7 @@ A JSON-serialized object for an inline keyboard
 
 #### __editMessageMedia
 
-Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with a media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned, otherwise _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+Use this method to edit animation, audio, document, live photo, photo, or video messages, or to replace a text or a rich message with media. If a message is part of a message album, then it can be edited only to an audio for audio albums, only to a document for document albums and to a photo, a live photo, or a video otherwise. When an inline message is edited, a new file can't be uploaded; use a previously uploaded file via its file_id or specify a URL. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
 
 Parameter
 Type
@@ -11705,7 +12896,7 @@ Unique identifier of the business connection on behalf of which the message to b
 chat_id
 Integer or String
 Optional
-Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.
+Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.
 
 message_id
 Integer
@@ -11720,7 +12911,7 @@ Required if _chat_id_ and _message_id_ are not specified. Identifier of the inli
 media
 InputMedia
 Yes
-A JSON-serialized object for a new media content of the message
+A JSON-serialized object for the new media content of the message
 
 reply_markup
 InlineKeyboardMarkup
@@ -11729,7 +12920,7 @@ A JSON-serialized object for a new inline keyboard
 
 #### __editMessageLiveLocation
 
-Use this method to edit live location messages. A location can be edited until its _live_period_ expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned, otherwise _True_ is returned.
+Use this method to edit live location messages. A location can be edited until its _live_period_ expires or editing is explicitly disabled by a call to stopMessageLiveLocation. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, _True_ is returned.
 
 Parameter
 Type
@@ -11744,7 +12935,7 @@ Unique identifier of the business connection on behalf of which the message to b
 chat_id
 Integer or String
 Optional
-Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.
+Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.
 
 message_id
 Integer
@@ -11793,7 +12984,7 @@ A JSON-serialized object for a new inline keyboard
 
 #### __stopMessageLiveLocation
 
-Use this method to stop updating a live location message before _live_period_ expires. On success, if the message is not an inline message, the edited Message is returned, otherwise _True_ is returned.
+Use this method to stop updating a live location message before _live_period_ expires. On success, if the message is not an inline message, the edited Message is returned; otherwise, _True_ is returned.
 
 Parameter
 Type
@@ -11808,7 +12999,7 @@ Unique identifier of the business connection on behalf of which the message to b
 chat_id
 Integer or String
 Optional
-Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.
+Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.
 
 message_id
 Integer
@@ -11837,7 +13028,7 @@ Description
 business_connection_id
 String
 Yes
-Unique identifier of the business connection on behalf of which the message will be sent
+Unique identifier of the business connection on behalf of which the message to be edited was sent
 
 chat_id
 Integer or String
@@ -11859,9 +13050,67 @@ InlineKeyboardMarkup
 Optional
 A JSON-serialized object for the new inline keyboard for the message
 
+#### __editMessageWidgetData
+
+Use this method to edit data of a widget in a message sent by the bot or via the bot (for inline bots). Public data of a shared widget can be changed at most once per second. On success, _True_ is returned.
+
+Parameter
+Type
+Required
+Description
+
+chat_id
+Integer or String
+Optional
+Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target supergroup in the format `@username`.
+
+message_id
+Integer
+Optional
+Required if _inline_message_id_ is not specified. Identifier of the message with the widget.
+
+inline_message_id
+String
+Optional
+Required if _chat_id_ and _message_id_ are not specified. Identifier of the inline message.
+
+public_data
+String
+Optional
+New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data. If omitted, then the public data isn't changed.
+
+chat_data
+String
+Optional
+New data of the widget, which is specific to the message, 0-1024 bytes; pass an empty string to remove the data. If omitted, then the data isn't changed.
+
+#### __editSharedWidgetData
+
+Use this method to edit public data of a shared widget created by the bot. A shared widget can be edited at most once per second. On success, _True_ is returned.
+
+Parameter
+Type
+Required
+Description
+
+widget_id
+String
+Yes
+Unique identifier of the shared widget
+
+public_data
+String
+Yes
+New public data of the widget, 0-1024 bytes; pass an empty string to remove the public data
+
+cache_time
+Integer
+Optional
+The maximum amount of time in seconds that the public data of the widget may be cached client-side; 5-3600. If omitted, then the current value is kept, which is 30 by default.
+
 #### __editMessageReplyMarkup
 
-Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned, otherwise _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
+Use this method to edit only the reply markup of messages. On success, if the edited message is not an inline message, the edited Message is returned; otherwise, _True_ is returned. Note that business messages that were not sent by the bot and do not contain an inline keyboard can only be edited within **48 hours** from the time they were sent.
 
 Parameter
 Type
@@ -11876,7 +13125,7 @@ Unique identifier of the business connection on behalf of which the message to b
 chat_id
 Integer or String
 Optional
-Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`.
+Required if _inline_message_id_ is not specified. Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`.
 
 message_id
 Integer
@@ -11910,7 +13159,7 @@ Unique identifier of the business connection on behalf of which the message to b
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 message_id
 Integer
@@ -11921,6 +13170,172 @@ reply_markup
 InlineKeyboardMarkup
 Optional
 A JSON-serialized object for a new message inline keyboard
+
+#### __editEphemeralMessageText
+
+Use this method to edit an ephemeral text or rich message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, _True_ is returned.
+
+Parameter
+Type
+Required
+Description
+
+chat_id
+Integer or String
+Yes
+Unique identifier for the target chat or username of the target supergroup in the format `@username`
+
+receiver_user_id
+Integer
+Yes
+Identifier of the user who received the message
+
+ephemeral_message_id
+Integer
+Yes
+Identifier of the ephemeral message to edit
+
+text
+String
+Optional
+New text of the message, 1-4096 characters after entity parsing; required if _rich_message_ isn't specified
+
+parse_mode
+String
+Optional
+Mode for parsing entities in the message text. See formatting options for more details.
+
+entities
+Array of MessageEntity
+Optional
+A JSON-serialized list of special entities that appear in message text, which can be specified instead of _parse_mode_
+
+rich_message
+InputRichMessage
+Optional
+New rich content of the message; required if _text_ isn't specified
+
+link_preview_options
+LinkPreviewOptions
+Optional
+Link preview generation options for the message
+
+reply_markup
+InlineKeyboardMarkup
+Optional
+A JSON-serialized object for an inline keyboard
+
+#### __editEphemeralMessageMedia
+
+Use this method to edit the media of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, _True_ is returned.
+
+Parameter
+Type
+Required
+Description
+
+chat_id
+Integer or String
+Yes
+Unique identifier for the target chat or username of the target supergroup in the format `@username`
+
+receiver_user_id
+Integer
+Yes
+Identifier of the user who received the message
+
+ephemeral_message_id
+Integer
+Yes
+Identifier of the ephemeral message to edit
+
+media
+InputMedia
+Yes
+A JSON-serialized object for the new media content of the message
+
+reply_markup
+InlineKeyboardMarkup
+Optional
+A JSON-serialized object for an inline keyboard
+
+#### __editEphemeralMessageCaption
+
+Use this method to edit the caption of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, _True_ is returned.
+
+Parameter
+Type
+Required
+Description
+
+chat_id
+Integer or String
+Yes
+Unique identifier for the target chat or username of the target supergroup in the format `@username`
+
+receiver_user_id
+Integer
+Yes
+Identifier of the user who received the message
+
+ephemeral_message_id
+Integer
+Yes
+Identifier of the ephemeral message to edit
+
+caption
+String
+Optional
+New caption of the message, 0-1024 characters after entities parsing
+
+parse_mode
+String
+Optional
+Mode for parsing entities in the message caption. See formatting options for more details.
+
+caption_entities
+Array of MessageEntity
+Optional
+A JSON-serialized list of special entities that appear in the caption, which can be specified instead of _parse_mode_
+
+show_caption_above_media
+Boolean
+Optional
+Pass _True_ if the caption must be shown above the message media. Supported only for animation, live photo, photo and video messages.
+
+reply_markup
+InlineKeyboardMarkup
+Optional
+A JSON-serialized object for an inline keyboard
+
+#### __editEphemeralMessageReplyMarkup
+
+Use this method to edit only the reply markup of an ephemeral message. Note that it is not guaranteed that the user will receive the message edit event, especially if they are offline. On success, _True_ is returned.
+
+Parameter
+Type
+Required
+Description
+
+chat_id
+Integer or String
+Yes
+Unique identifier for the target chat or username of the target supergroup in the format `@username`
+
+receiver_user_id
+Integer
+Yes
+Identifier of the user who received the message
+
+ephemeral_message_id
+Integer
+Yes
+Identifier of the ephemeral message to edit
+
+reply_markup
+InlineKeyboardMarkup
+Optional
+A JSON-serialized object for an inline keyboard
 
 #### __approveSuggestedPost
 
@@ -11944,7 +13359,7 @@ Identifier of a suggested post message to approve
 send_date
 Integer
 Optional
-Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must be not more than 2678400 seconds (30 days) in the future.
+Point in time (Unix timestamp) when the post is expected to be published; omit if the date has already been specified when the suggested post was created. If specified, then the date must not be more than 2678400 seconds (30 days) in the future.
 
 #### __declineSuggestedPost
 
@@ -11980,8 +13395,8 @@ Use this method to delete a message, including service messages, with the follow
 - Bots can delete incoming messages in private chats.
 - Bots granted _can_post_messages_ permissions can delete outgoing messages in channels.
 - If the bot is an administrator of a group, it can delete any message there.
-- If the bot has _can_delete_messages_ administrator right in a supergroup or a channel, it can delete any message there.
-- If the bot has _can_manage_direct_messages_ administrator right in a channel, it can delete any message in the corresponding direct messages chat.
+- If the bot has the _can_delete_messages_ administrator right in a supergroup or a channel, it can delete any message there.
+- If the bot has the _can_manage_direct_messages_ administrator right in a channel, it can delete any message in the corresponding direct messages chat.
 Returns _True_ on success.
 
 Parameter
@@ -11992,7 +13407,7 @@ Description
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 message_id
 Integer
@@ -12011,12 +13426,36 @@ Description
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 message_ids
 Array of Integer
 Yes
 A JSON-serialized list of 1-100 identifiers of messages to delete. See deleteMessage for limitations on which messages can be deleted.
+
+#### __deleteEphemeralMessage
+
+Use this method to delete an ephemeral message. Note that it is not guaranteed that the user will receive the message deletion event, especially if they are offline. Returns _True_ on success.
+
+Parameter
+Type
+Required
+Description
+
+chat_id
+Integer or String
+Yes
+Unique identifier for the target chat or username of the target supergroup in the format `@username`
+
+receiver_user_id
+Integer
+Yes
+Identifier of the user who received the message
+
+ephemeral_message_id
+Integer
+Yes
+Identifier of the ephemeral message to delete
 
 #### __deleteMessageReaction
 
@@ -12185,7 +13624,7 @@ The part of the face relative to which the mask should be placed. One of “fore
 
 x_shift
 Float
-Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place mask just to the left of the default mask position.
+Shift by X-axis measured in widths of the mask scaled to the face size, from left to right. For example, choosing -1.0 will place the mask just to the left of the default mask position.
 
 y_shift
 Float
@@ -12221,7 +13660,7 @@ _Optional_. Position where the mask should be placed on faces. For “mask” st
 
 keywords
 Array of String
-_Optional_. List of 0-20 search keywords for the sticker with total length of up to 64 characters. For “regular” and “custom_emoji” stickers only.
+_Optional_. List of 0-20 search keywords for the sticker with a total length of up to 64 characters. For “regular” and “custom_emoji” stickers only.
 
 #### __sendSticker
 
@@ -12239,8 +13678,8 @@ Unique identifier of the business connection on behalf of which the message will
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -12251,6 +13690,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 sticker
 InputFile or String
@@ -12510,7 +13954,7 @@ File identifier of the sticker
 keywords
 Array of String
 Optional
-A JSON-serialized list of 0-20 search keywords for the sticker with total length of up to 64 characters
+A JSON-serialized list of 0-20 search keywords for the sticker with a total length of up to 64 characters
 
 #### __setStickerMaskPosition
 
@@ -12618,9 +14062,11 @@ The following methods and objects allow your bot to handle and send rich message
 
 #### __Rich Message Formatting Options
 
-Rich messages support advanced structured formatting options like headings, lists, tables, media, block quotations, collapsible blocks, footnotes, and formulas. Telegram clients will render them accordingly. You can specify rich message content using Markdown-style or HTML-style formatting.
+Rich messages support advanced structured formatting options like headings, lists, tables, media, block quotations, collapsible blocks, footnotes, and formulas. Telegram clients will render them accordingly. You can specify rich message content using Markdown-style or HTML-style formatting, or explicit blocks.
 
 Plain URLs, e-mail addresses, username mentions, hashtags, cashtags, bot commands, phone numbers, and bank card numbers are detected automatically. To disable automatic entity detection, pass _True_ in the _skip_entity_detection_ field. Note that Telegram clients will display an alert to the user before opening an inline link ('Open this link?' together with the full URL).
+
+When Markdown-style or HTML-style formatting is used, you can use links in the form `tg://photo?id=...`, `tg://video?id=...`, `tg://document?id=...`, and `tg://audio?id=...` instead of an HTTP URL to reuse previously uploaded files or upload a new file.
 
 ###### __Rich Message Limits
 
@@ -12632,7 +14078,7 @@ Rich messages are subject to the following limits:
 
 * Up to **16 levels** of nested formatting and blocks.
 
-* Up to **50 media attachments** in total, including photos, videos, and audio files.
+* Up to **50 media attachments** in total.
 
 * Up to **20 columns** in a table.
 
@@ -12670,7 +14116,7 @@ all the text above was on the same line
 Paragraph text
 
 ```python
-print("pre-formatted fixed-width code block written in the Python programming language")
+  print('pre-formatted fixed-width code block written in the Python programming language')
 ```
 
 ---
@@ -12697,12 +14143,14 @@ print("pre-formatted fixed-width code block written in the Python programming la
 ![](https://telegram.org/example/audio.mp3)
 ![](https://telegram.org/example/audio.ogg)
 ![](https://telegram.org/example/animation.gif)
+![](https://telegram.org/example/document.zip)
 
 ![](https://telegram.org/example/photo.jpg "Photo caption")
 ![](https://telegram.org/example/video.mp4 "Video caption")
 ![](https://telegram.org/example/audio.mp3 "Audio caption")
 ![](https://telegram.org/example/audio.ogg "Voice note caption")
 ![](https://telegram.org/example/animation.gif "Animation caption")
+![](https://telegram.org/example/document.zip "Document caption")
 
 | Header 1 | Header 2 |
 |:---------|:--------:|
@@ -12776,7 +14224,45 @@ For formatting features that don't have Markdown syntax, use HTML tags:
 <details open><summary>Title</summary>Content</details>
 <tg-map lat="41.9" long="12.5" zoom="14"/>
 <tg-collage><img src="https://telegram.org/example/photo.jpg"/><figcaption>Caption<cite>The Author</cite></figcaption></tg-collage>
-<tg-slideshow><img src="https://telegram.org/example/photo.jpg"/><video src="https://telegram.org/example/video.mp4"/><figcaption>Slideshow caption<cite>The Author</cite></figcaption></tg-slideshow>`
+<tg-slideshow><img src="https://telegram.org/example/photo.jpg"/><video src="https://telegram.org/example/video.mp4"/><figcaption>Slideshow caption<cite>The Author</cite></figcaption></tg-slideshow>
+<p>Inline buttons:
+  <tg-button type="url" style="success" url="https://t.me">url</tg-button>
+  <tg-button type="url" url="tg://user?id=777000">user</tg-button>
+  <tg-button type="callback_data" style="link" data="callback">callback with the date <tg-time unix="1647531900" format="wDT">22:45 tomorrow</tg-time> and the custom emoji <tg-emoji emoji-id="5368324170671202286"></tg-emoji></tg-button>
+  <tg-button type="web_app" style="danger" url="https://telegram.org">Mini App (private chats only)</tg-button>
+  <tg-button type="login_url" url="https://t.me" forward-text="forward text" request-write-access>login (requires domain set up via @BotFather)</tg-button>
+  <tg-button type="switch_inline_query" style="primary" query="inline">inline</tg-button>
+  <tg-button type="switch_inline_query_current_chat" query="inline 2">inline 2</tg-button>
+  <tg-button type="switch_inline_query_chosen_chat" query="inline 3" allow-user-chats allow-bot-chats allow-group-chats allow-channel-chats>inline 3</tg-button>
+  <tg-button type="copy_text" text="...copy">Copy</tg-button>
+  <tg-button type="disabled">Disabled</tg-button>
+</p>
+<tg-button-row align="left">
+  <tg-button type="url" url="https://t.me">url</tg-button>
+  <tg-button type="url" style="success" url="tg://user?id=777000">user</tg-button>
+  <tg-button type="callback_data" style="link" data="callback">callback</tg-button>
+</tg-button-row>
+<tg-button-row align="center">
+  <tg-button type="web_app" url="https://telegram.org">Mini App (private chats only)</tg-button>
+</tg-button-row>
+<tg-button-row align="center">
+  <tg-button type="login_url" style="danger" url="https://t.me" forward-text="forward text" request-write-access>login (requires domain set up via @BotFather)</tg-button>
+</tg-button-row>
+<tg-button-row align="right">
+  <tg-button type="switch_inline_query" query="inline">inline</tg-button>
+  <tg-button type="switch_inline_query_current_chat" query="inline 2">inline 2</tg-button>
+  <tg-button type="switch_inline_query_chosen_chat" query="inline 3" allow-user-chats allow-group-chats allow-channel-chats>inline 3</tg-button>
+</tg-button-row>
+<tg-button-row>
+  <tg-button type="copy_text" text="...copy">Copy</tg-button>
+  <tg-button type="disabled" style="primary">Disabled</tg-button>
+</tg-button-row>`
+```
+
+Additionally, you can use the following tag in sendRichMessageDraft:
+
+```
+`<tg-thinking>Thinking...</tg-thinking>`
 ```
 
 Please note:
@@ -12794,6 +14280,8 @@ Please note:
 * Table cells can contain only inline formatting.
 
 * Formula source is treated as raw LaTeX.
+
+* Markdown isn't parsed inside block HTML tags other than <details>, <tg-collage> and <tg-slideshow>; therefore, only HTML tags can be used there.
 
 * See date-time entity formatting for more details about supported date-time formats.
 
@@ -12855,6 +14343,7 @@ all the text above was on the same line
 </ul>
 
 <blockquote>Block quotation started<br>Block quotation continued<br>The last line of the block quotation<cite>The Author</cite></blockquote>
+<blockquote expandable>Expandable block quotation started<br>Expandable block quotation continued<br>Expandable block quotation continued<br>Expandable block quotation continued<br>The last line of the expandable block quotation<cite>The Author</cite></blockquote>
 <aside>Pull quote<cite>The Author</cite></aside>
 
 <img src="https://telegram.org/example/photo.jpg"/>
@@ -12862,12 +14351,14 @@ all the text above was on the same line
 <audio src="https://telegram.org/example/audio.mp3"></audio>
 <audio src="https://telegram.org/example/audio.ogg"></audio>
 <video src="https://telegram.org/example/animation.gif"></video>
+<tg-document src="https://telegram.org/example/document.zip"></tg-document>
 
 <figure><img src="https://telegram.org/example/photo.jpg" tg-spoiler/><figcaption>Photo caption<cite>Photo credit</cite></figcaption></figure>
 <figure><video src="https://telegram.org/example/video.mp4" tg-spoiler></video><figcaption>Video caption</figcaption></figure>
 <figure><audio src="https://telegram.org/example/audio.mp3"></audio><figcaption>Audio caption</figcaption></figure>
 <figure><audio src="https://telegram.org/example/audio.ogg"></audio><figcaption>Voice note caption</figcaption></figure>
 <figure><video src="https://telegram.org/example/animation.gif" tg-spoiler></video><figcaption>Animation caption</figcaption></figure>
+<figure><tg-document src="https://telegram.org/example/document.zip"></tg-document><figcaption>Document caption</figcaption></figure>
 
 <tg-map lat="41.9" long="12.5" zoom="14"/>
 <figure><tg-map lat="41.9" long="12.5" zoom="14"/><figcaption>Map caption</figcaption></figure>
@@ -12878,14 +14369,52 @@ all the text above was on the same line
 <tg-slideshow><video src="https://telegram.org/example/video.mp4"/><img src="https://telegram.org/example/photo.jpg"/><figcaption>Slideshow caption</figcaption></tg-slideshow>
 
 <table><tr><th>Header 1</th><th>Header 2</th></tr><tr><td>Value 1</td><td>Value 2</td></tr></table>
-<table bordered striped><caption>Table caption</caption>
+<table bordered striped compact><caption>Table caption</caption>
 <tr><td colspan="2" rowspan="2" align="left">Value</td><td align="center">Value2</td><td align="right">Value3</td></tr>
 <tr><td valign="top">Value4</td><td valign="middle">Value5</td><td valign="bottom">Value6</td></tr>
 <tr><td>Value7</td></tr></table>
 
 <details><summary>Title</summary>Content</details>
 <details open><summary>Title</summary>Content</details>
-<tg-math-block>E = mc^2</tg-math-block>`
+<tg-math-block>E = mc^2</tg-math-block>
+<p>Inline buttons:
+  <tg-button type="url" style="success" url="https://t.me">url</tg-button>
+  <tg-button type="url" url="tg://user?id=777000">user</tg-button>
+  <tg-button type="callback_data" style="link" data="callback">callback with the date <tg-time unix="1647531900" format="wDT">22:45 tomorrow</tg-time> and the custom emoji <tg-emoji emoji-id="5368324170671202286"></tg-emoji></tg-button>
+  <tg-button type="web_app" style="danger" url="https://telegram.org">Mini App (private chats only)</tg-button>
+  <tg-button type="login_url" url="https://t.me" forward-text="forward text" request-write-access>login (requires domain set up via @BotFather)</tg-button>
+  <tg-button type="switch_inline_query" style="primary" query="inline">inline</tg-button>
+  <tg-button type="switch_inline_query_current_chat" query="inline 2">inline 2</tg-button>
+  <tg-button type="switch_inline_query_chosen_chat" query="inline 3" allow-user-chats allow-bot-chats allow-group-chats allow-channel-chats>inline 3</tg-button>
+  <tg-button type="copy_text" text="...copy">Copy</tg-button>
+  <tg-button type="disabled">Disabled</tg-button>
+</p>
+<tg-button-row align="left">
+  <tg-button type="url" url="https://t.me">url</tg-button>
+  <tg-button type="url" style="success" url="tg://user?id=777000">user</tg-button>
+  <tg-button type="callback_data" style="link" data="callback">callback</tg-button>
+</tg-button-row>
+<tg-button-row align="center">
+  <tg-button type="web_app" url="https://telegram.org">Mini App (private chats only)</tg-button>
+</tg-button-row>
+<tg-button-row align="center">
+  <tg-button type="login_url" style="danger" url="https://t.me" forward-text="forward text" request-write-access>login (requires domain set up via @BotFather)</tg-button>
+</tg-button-row>
+<tg-button-row align="right">
+  <tg-button type="switch_inline_query" query="inline">inline</tg-button>
+  <tg-button type="switch_inline_query_current_chat" query="inline 2">inline 2</tg-button>
+  <tg-button type="switch_inline_query_chosen_chat" query="inline 3" allow-user-chats allow-group-chats allow-channel-chats>inline 3</tg-button>
+</tg-button-row>
+<tg-button-row>
+  <tg-button type="copy_text" text="...copy">Copy</tg-button>
+  <tg-button type="disabled" style="primary">Disabled</tg-button>
+</tg-button-row>`
+```
+
+Additionally, you can use the following tag in sendRichMessageDraft:
+
+```
+`<tg-thinking>Thinking...</tg-thinking>`
 ```
 
 Please note:
@@ -12936,19 +14465,27 @@ _Optional_. _True_, if the rich message must be shown right-to-left
 
 #### __InputRichMessage
 
-Describes a rich message to be sent. Exactly **one** of the fields _html_ or _markdown_ must be used.
+Describes a rich message to be sent. Exactly **one** of the fields _html_, _markdown_, or _blocks_ must be used.
 
 Field
 Type
 Description
 
+blocks
+Array of InputRichBlock
+_Optional_. Content of the rich message to send described as a list of blocks
+
 html
 String
-_Optional_. Content of the rich message to send described using HTML formatting. See rich message formatting options for more details.
+_Optional_. Content of the rich message to send described using HTML formatting. See rich message formatting options for more details. Use the _media_ field to specify the media used in the message.
 
 markdown
 String
-_Optional_. Content of the rich message to send described using Markdown formatting. See rich message formatting options for more details.
+_Optional_. Content of the rich message to send described using Markdown formatting. See rich message formatting options for more details. Use the _media_ field to specify the media used in the message.
+
+media
+Array of InputRichMessageMedia
+_Optional_. List of media that are specified in the _markdown_ or _html_ fields using `tg://photo?id=`, `tg://video?id=`, `tg://document?id=`, and `tg://audio?id=` links
 
 is_rtl
 Boolean
@@ -12957,6 +14494,22 @@ _Optional_. Pass _True_ if the rich message must be shown right-to-left
 skip_entity_detection
 Boolean
 _Optional_. Pass _True_ to skip automatic detection of entities (e.g., URLs, email addresses, username mentions, hashtags, cashtags, bot commands, or phone numbers) in the text
+
+#### __InputRichMessageMedia
+
+Describes a media element embedded in an outgoing rich message.
+
+Field
+Type
+Description
+
+id
+String
+Unique identifier of the media used in a `tg://photo?id=`, `tg://video?id=`, `tg://document?id=`, or `tg://audio?id=` link. 1-64 characters, only `A-Z`, `a-z`, `0-9`, `_` and `-` are allowed.
+
+media
+InputMediaAnimation or InputMediaAudio or InputMediaDocument or InputMediaPhoto or InputMediaVideo or InputMediaVoiceNote
+The media to be sent. Everything except the media itself and its properties is ignored.
 
 #### __sendRichMessage
 
@@ -12970,12 +14523,12 @@ Description
 business_connection_id
 String
 Optional
-Unique identifier of the business connection on behalf of which the message will be sent
+Unique identifier of the business connection on behalf of which the message will be sent. The bot can send rich messages on behalf of a business account only if the corresponding user can send rich messages.
 
 chat_id
 Integer or String
-Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Optional
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`; required unless the message is sent as an ephemeral reply to a callback query
 
 message_thread_id
 Integer
@@ -12986,6 +14539,11 @@ direct_messages_topic_id
 Integer
 Optional
 Identifier of the direct messages topic to which the message will be sent; required if the message is sent to a direct messages chat
+
+ephemeral_message_parameters
+EphemeralMessageParameters
+Optional
+A JSON-serialized object containing the parameters of the ephemeral message to send
 
 rich_message
 InputRichMessage
@@ -13049,12 +14607,74 @@ Unique identifier for the target message thread
 draft_id
 Integer
 Yes
-Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated.
+Unique identifier of the message draft; must be non-zero. Changes to drafts with the same identifier are animated. Otherwise, the draft is replaced without animation.
 
 rich_message
 InputRichMessage
 Yes
-The partial message to be streamed
+The partial message to be streamed. Direct upload of new files and explicit upload of files by a URL aren't supported.
+
+can_stop
+Boolean
+Optional
+Pass _True_ to show the user a button to stop further drafts. The bot will receive an Update “stopped_message_generation” if the user presses the button.
+
+keep_on_stop
+Boolean
+Optional
+Pass _True_ to keep the draft in the chat when the button is pressed. The draft will still disappear after a short time or if the bot sends a message. To fully preserve the partial draft, the bot should send it as a new message.
+
+#### __RichMessageButton
+
+This object represents a button in a RichMessage. Exactly one of the fields other than _text_ and _style_ must be used to specify the type of the button.
+
+Field
+Type
+Description
+
+text
+RichText
+Text of the button. May contain only plain text, RichTextCustomEmoji and RichTextDateTime entities.
+
+style
+String
+_Optional_. Style of the button. Must be one of “danger”, “success”, “primary”, or “link” (the button is shown as a regular link without borders). Apps may use theme-specific colors for the button background and text based on the style. The style “link” is allowed only for callback buttons.
+
+url
+String
+_Optional_. HTTP or tg:// URL to be opened when the button is pressed. Links `tg://user?id=<user_id>` can be used to mention a user by their identifier without using a username, if this is allowed by their privacy settings.
+
+callback_data
+String
+_Optional_. Data to be sent in a callback query to the bot when the button is pressed, 1-64 bytes
+
+web_app
+WebAppInfo
+_Optional_. Description of the Web App that will be launched when the user presses the button. The Web App will be able to send an arbitrary message on behalf of the user using the method answerWebAppQuery. Available only in private chats between a user and the bot. Not supported for messages sent on behalf of a business account.
+
+login_url
+LoginUrl
+_Optional_. An HTTPS URL used to automatically authorize the user. Can be used as a replacement for the Telegram Login Widget. Not supported for ephemeral messages.
+
+switch_inline_query
+String
+_Optional_. If set, pressing the button will prompt the user to select one of their chats, open that chat and insert the bot's username and the specified inline query in the input field. May be empty, in which case just the bot's username will be inserted. Not supported for messages sent in channel direct messages chats and on behalf of a business account.
+
+switch_inline_query_current_chat
+String
+_Optional_. If set, pressing the button will insert the bot's username and the specified inline query in the current chat's input field. May be empty, in which case only the bot's username will be inserted. Not supported in channels and for messages sent in channel direct messages chats and on behalf of a business account.
+
+switch_inline_query_chosen_chat
+SwitchInlineQueryChosenChat
+_Optional_. If set, pressing the button will prompt the user to select one of their chats of the specified type, open that chat and insert the bot's username and the specified inline query in the input field. Not supported for messages sent in channel direct messages chats and on behalf of a business account.
+
+copy_text
+CopyTextButton
+_Optional_. A button that copies the specified text to the clipboard
+
+disabled
+DisabledButton
+_Optional_. If set, then the button is disabled and does nothing
 
 #### __RichText
 
@@ -13094,6 +14714,8 @@ This object represents a rich formatted text. Currently, it can be either a Stri
 
 * RichTextBankCardNumber
 
+* RichTextTonAddress
+
 * RichTextMention
 
 * RichTextHashtag
@@ -13101,6 +14723,8 @@ This object represents a rich formatted text. Currently, it can be either a Stri
 * RichTextCashtag
 
 * RichTextBotCommand
+
+* RichTextButton
 
 * RichTextAnchor
 
@@ -13414,6 +15038,26 @@ bank_card_number
 String
 The bank card number
 
+#### __RichTextTonAddress
+
+An address in the TON blockchain.
+
+Field
+Type
+Description
+
+type
+String
+Type of the rich text, always “ton_address”
+
+text
+RichText
+Text of the address
+
+address
+String
+The address
+
 #### __RichTextMention
 
 A mention by a username.
@@ -13494,6 +15138,22 @@ bot_command
 String
 The bot command
 
+#### __RichTextButton
+
+A button.
+
+Field
+Type
+Description
+
+type
+String
+Type of the rich text, always “button”
+
+button
+RichMessageButton
+The button
+
 #### __RichTextAnchor
 
 An anchor.
@@ -13528,7 +15188,7 @@ The link text
 
 anchor_name
 String
-The name of the anchor. If the name is empty, then the link brings back to the top of the message.
+The name of the anchor. If the name is empty, then the link brings the user back to the top of the message.
 
 #### __RichTextReference
 
@@ -13672,6 +15332,8 @@ This object represents a block in a rich formatted message. Currently, it can be
 
 * RichBlockBlockQuotation
 
+* RichBlockExpandableBlockQuotation
+
 * RichBlockPullQuotation
 
 * RichBlockCollage
@@ -13684,9 +15346,13 @@ This object represents a block in a rich formatted message. Currently, it can be
 
 * RichBlockMap
 
+* RichBlockButtons
+
 * RichBlockAnimation
 
 * RichBlockAudio
+
+* RichBlockDocument
 
 * RichBlockPhoto
 
@@ -13848,6 +15514,26 @@ credit
 RichText
 _Optional_. Credit of the block
 
+#### __RichBlockExpandableBlockQuotation
+
+A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `"expandable"`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “expandable_blockquote”
+
+blocks
+Array of RichBlock
+Content of the block
+
+credit
+RichText
+_Optional_. Credit of the block
+
 #### __RichBlockPullQuotation
 
 A quotation with centered text, loosely corresponding to the HTML tag `<aside>`.
@@ -13932,6 +15618,10 @@ is_striped
 True
 _Optional_. _True_, if the table is striped
 
+is_compact
+True
+_Optional_. _True_, if table cells have smaller indents
+
 caption
 RichText
 _Optional_. Caption of the table
@@ -13978,7 +15668,7 @@ Location of the center of the map
 
 zoom
 Integer
-Map zoom level; 13-20
+Map zoom level
 
 width
 Integer
@@ -13991,6 +15681,26 @@ Expected height of the map
 caption
 RichBlockCaption
 _Optional_. Caption of the block
+
+#### __RichBlockButtons
+
+A block containing a list of buttons that are shown in one row, corresponding to the custom HTML tag `<tg-button-row>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “buttons”
+
+buttons
+Array of RichMessageButton
+The buttons
+
+align
+String
+_Optional_. Horizontal alignment of the buttons. Currently, must be one of “left”, “center”, or “right”.
 
 #### __RichBlockAnimation
 
@@ -14036,9 +15746,29 @@ caption
 RichBlockCaption
 _Optional_. Caption of the block
 
+#### __RichBlockDocument
+
+A block with a general file, corresponding to the custom HTML tag `<tg-document>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “document”
+
+document
+Document
+The document
+
+caption
+RichBlockCaption
+_Optional_. Caption of the block
+
 #### __RichBlockPhoto
 
-A block with a photo, corresponding to the HTML tag `<photo>`.
+A block with a photo, corresponding to the HTML tag `<img>`.
 
 Field
 Type
@@ -14106,7 +15836,7 @@ _Optional_. Caption of the block
 
 #### __RichBlockThinking
 
-A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in sendRichMessageDraft, therefore it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji, which are recommended for usage in the block.
+A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
 
 Field
 Type
@@ -14118,14 +15848,570 @@ Type of the block, always “thinking”
 
 text
 RichText
-Text of the block. See https://t.me/addemoji/AIActions for examples of custom emoji, which are recommended for usage in the block.
+Text of the block. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
+
+#### __InputRichBlockListItem
+
+An item of a list to be sent.
+
+Field
+Type
+Description
+
+blocks
+Array of InputRichBlock
+The content of the item
+
+has_checkbox
+True
+_Optional_. Pass _True_ if the item has a checkbox
+
+is_checked
+True
+_Optional_. Pass _True_ if the item has a checked checkbox
+
+value
+Integer
+_Optional_. For ordered lists, the numeric value of the item label
+
+type
+String
+_Optional_. For ordered lists, the type of the item label; must be one of “a” for lowercase letters, “A” for uppercase letters, “i” for lowercase Roman numerals, “I” for uppercase Roman numerals, or “1” for decimal numbers
+
+#### __InputRichBlock
+
+This object represents a block in a rich formatted message to be sent. Currently, it can be any of the following types:
+
+* InputRichBlockParagraph
+
+* InputRichBlockSectionHeading
+
+* InputRichBlockPreformatted
+
+* InputRichBlockFooter
+
+* InputRichBlockDivider
+
+* InputRichBlockMathematicalExpression
+
+* InputRichBlockAnchor
+
+* InputRichBlockList
+
+* InputRichBlockBlockQuotation
+
+* InputRichBlockExpandableBlockQuotation
+
+* InputRichBlockPullQuotation
+
+* InputRichBlockCollage
+
+* InputRichBlockSlideshow
+
+* InputRichBlockTable
+
+* InputRichBlockDetails
+
+* InputRichBlockMap
+
+* InputRichBlockButtons
+
+* InputRichBlockAnimation
+
+* InputRichBlockAudio
+
+* InputRichBlockDocument
+
+* InputRichBlockPhoto
+
+* InputRichBlockVideo
+
+* InputRichBlockVoiceNote
+
+* InputRichBlockThinking
+
+#### __InputRichBlockParagraph
+
+A text paragraph, corresponding to the HTML tag `<p>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “paragraph”
+
+text
+RichText
+Text of the block
+
+#### __InputRichBlockSectionHeading
+
+A section heading, corresponding to the HTML tags `<h1>`, `<h2>`, `<h3>`, `<h4>`, `<h5>`, or `<h6>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “heading”
+
+text
+RichText
+Text of the block
+
+size
+Integer
+Relative size of the text font; 1-6, 1 is the largest, 6 is the smallest
+
+#### __InputRichBlockPreformatted
+
+A preformatted text block, corresponding to the nested HTML tags `<pre>` and `<code>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “pre”
+
+text
+RichText
+Text of the block
+
+language
+String
+_Optional_. The programming language of the text
+
+#### __InputRichBlockFooter
+
+A footer, corresponding to the HTML tag `<footer>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “footer”
+
+text
+RichText
+Text of the block
+
+#### __InputRichBlockDivider
+
+A divider, corresponding to the HTML tag `<hr/>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “divider”
+
+#### __InputRichBlockMathematicalExpression
+
+A block with a mathematical expression in LaTeX format, corresponding to the custom HTML tag `<tg-math-block>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “mathematical_expression”
+
+expression
+String
+The mathematical expression in LaTeX format
+
+#### __InputRichBlockAnchor
+
+A block with an anchor, corresponding to the HTML tag `<a>` with the attribute `name`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “anchor”
+
+name
+String
+The name of the anchor
+
+#### __InputRichBlockList
+
+A list of blocks, corresponding to the HTML tag `<ul>` or `<ol>` with multiple nested tags `<li>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “list”
+
+items
+Array of InputRichBlockListItem
+Items of the list
+
+#### __InputRichBlockBlockQuotation
+
+A block quotation, corresponding to the HTML tag `<blockquote>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “blockquote”
+
+blocks
+Array of InputRichBlock
+Content of the block
+
+credit
+RichText
+_Optional_. Credit of the block
+
+#### __InputRichBlockExpandableBlockQuotation
+
+A block quotation, corresponding to the HTML tag `<blockquote>` with the custom attribute `"expandable"`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “expandable_blockquote”
+
+blocks
+Array of InputRichBlock
+Content of the block
+
+credit
+RichText
+_Optional_. Credit of the block
+
+#### __InputRichBlockPullQuotation
+
+A quotation with centered text, loosely corresponding to the HTML tag `<aside>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “pullquote”
+
+text
+RichText
+Text of the block
+
+credit
+RichText
+_Optional_. Credit of the block
+
+#### __InputRichBlockCollage
+
+A collage, corresponding to the custom HTML tag `<tg-collage>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “collage”
+
+blocks
+Array of InputRichBlock
+Elements of the collage
+
+caption
+RichBlockCaption
+_Optional_. Caption of the block
+
+#### __InputRichBlockSlideshow
+
+A slideshow, corresponding to the custom HTML tag `<tg-slideshow>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “slideshow”
+
+blocks
+Array of InputRichBlock
+Elements of the slideshow
+
+caption
+RichBlockCaption
+_Optional_. Caption of the block
+
+#### __InputRichBlockTable
+
+A table, corresponding to the HTML tag `<table>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “table”
+
+cells
+Array of Array of RichBlockTableCell
+Cells of the table
+
+is_bordered
+True
+_Optional_. Pass _True_ if the table has borders
+
+is_striped
+True
+_Optional_. Pass _True_ if the table is striped
+
+is_compact
+True
+_Optional_. Pass _True_ if table cells must have smaller indents
+
+caption
+RichText
+_Optional_. Caption of the table
+
+#### __InputRichBlockDetails
+
+An expandable block for details disclosure, corresponding to the HTML tag `<details>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “details”
+
+summary
+RichText
+Always shown summary of the block
+
+blocks
+Array of InputRichBlock
+Content of the block
+
+is_open
+True
+_Optional_. Pass _True_ if the content of the block is visible by default
+
+#### __InputRichBlockMap
+
+A block with a map, corresponding to the custom HTML tag `<tg-map>`. The map's width and height must not exceed 10000 in total. The width and height ratio must be at most 20.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “map”
+
+location
+Location
+Location of the center of the map
+
+zoom
+Integer
+_Optional_. Map zoom level; 0-24
+
+width
+Integer
+_Optional_. Map width; 0-10000
+
+height
+Integer
+_Optional_. Map height; 0-10000
+
+caption
+RichBlockCaption
+_Optional_. Caption of the block
+
+#### __InputRichBlockButtons
+
+A block containing a list of buttons that are shown in one row, corresponding to the custom HTML tag `<tg-button-row>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “buttons”
+
+buttons
+Array of RichMessageButton
+List of 1-8 buttons to send
+
+align
+String
+_Optional_. Horizontal alignment of the buttons. Currently, must be one of “left”, “center”, or “right”.
+
+#### __InputRichBlockAnimation
+
+A block with an animation, corresponding to the HTML tag `<video>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “animation”
+
+animation
+InputMediaAnimation
+The animation. Caption is ignored.
+
+caption
+RichBlockCaption
+_Optional_. Caption of the block
+
+#### __InputRichBlockAudio
+
+A block with a music file, corresponding to the HTML tag `<audio>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “audio”
+
+audio
+InputMediaAudio
+The audio. Caption is ignored.
+
+caption
+RichBlockCaption
+_Optional_. Caption of the block
+
+#### __InputRichBlockDocument
+
+A block with a general file, corresponding to the custom HTML tag `<tg-document>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “document”
+
+document
+InputMediaDocument
+The document. Caption is ignored.
+
+caption
+RichBlockCaption
+_Optional_. Caption of the block
+
+#### __InputRichBlockPhoto
+
+A block with a photo, corresponding to the HTML tag `<img>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “photo”
+
+photo
+InputMediaPhoto
+The photo. Caption is ignored.
+
+caption
+RichBlockCaption
+_Optional_. Caption of the block
+
+#### __InputRichBlockVideo
+
+A block with a video, corresponding to the HTML tag `<video>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “video”
+
+video
+InputMediaVideo
+The video. Caption is ignored.
+
+caption
+RichBlockCaption
+_Optional_. Caption of the block
+
+#### __InputRichBlockVoiceNote
+
+A block with a voice note, corresponding to the HTML tag `<audio>`.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “voice_note”
+
+voice_note
+InputMediaVoiceNote
+The voice note. Caption is ignored.
+
+caption
+RichBlockCaption
+_Optional_. Caption of the block
+
+#### __InputRichBlockThinking
+
+A block with a “Thinking…” placeholder, corresponding to the custom HTML tag `<tg-thinking>`. The block may be used only in sendRichMessageDraft; therefore, it can't be received in messages. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
+
+Field
+Type
+Description
+
+type
+String
+Type of the block, always “thinking”
+
+text
+RichText
+Text of the block. See https://t.me/addemoji/AIActions for examples of custom emoji that are recommended for usage in the block.
 
 ### __Inline mode
 
 The following methods and objects allow your bot to work in inline mode.
 Please see our Introduction to Inline bots for more details.
 
-To enable this option, send the `/setinline` command to @BotFather and provide the placeholder text that the user will see in the input field after typing your bot's name.
+To enable this option, send the `/setinline` command to @BotFather and provide the placeholder text that the user will see in the input field after typing your bot's name, or use the parameters _supports_inline_queries_ and _inline_query_placeholder_ of the method setMySettings.
 
 #### __InlineQuery
 
@@ -14153,11 +16439,11 @@ Offset of the results to be returned, can be controlled by the bot
 
 chat_type
 String
-_Optional_. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should be always known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.
+_Optional_. Type of the chat from which the inline query was sent. Can be either “sender” for a private chat with the inline query sender, “private”, “group”, “supergroup”, or “channel”. The chat type should always be known for requests sent from official clients and most third-party clients, unless the request was sent from a secret chat.
 
 location
 Location
-_Optional_. Sender location, only for bots that request user location
+_Optional_. Sender location, only for bots that enabled user location requests via @BotFather or using the parameter _needs_inline_query_location_ of the method setMySettings
 
 #### __answerInlineQuery
 
@@ -14177,7 +16463,7 @@ Unique identifier for the answered query
 results
 Array of InlineQueryResult
 Yes
-A JSON-serialized array of results for the inline query
+A JSON-serialized Array of results for the inline query
 
 cache_time
 Integer
@@ -14317,7 +16603,7 @@ _Optional_. Thumbnail height
 
 #### __InlineQueryResultPhoto
 
-Represents a link to a photo. By default, this photo will be sent by the user with optional caption. Alternatively, you can use _input_message_content_ to send a message with the specified content instead of the photo.
+Represents a link to a photo. By default, this photo will be sent by the user with an optional caption. Alternatively, you can use _input_message_content_ to send a message with the specified content instead of the photo.
 
 Field
 Type
@@ -14369,7 +16655,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 reply_markup
 InlineKeyboardMarkup
@@ -14381,7 +16667,7 @@ _Optional_. Content of the message to be sent instead of the photo
 
 #### __InlineQueryResultGif
 
-Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with optional caption. Alternatively, you can use _input_message_content_ to send a message with the specified content instead of the animation.
+Represents a link to an animated GIF file. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use _input_message_content_ to send a message with the specified content instead of the animation.
 
 Field
 Type
@@ -14437,7 +16723,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 reply_markup
 InlineKeyboardMarkup
@@ -14449,7 +16735,7 @@ _Optional_. Content of the message to be sent instead of the GIF animation
 
 #### __InlineQueryResultMpeg4Gif
 
-Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with optional caption. Alternatively, you can use _input_message_content_ to send a message with the specified content instead of the animation.
+Represents a link to a video animation (H.264/MPEG-4 AVC video without sound). By default, this animated MPEG-4 file will be sent by the user with an optional caption. Alternatively, you can use _input_message_content_ to send a message with the specified content instead of the animation.
 
 Field
 Type
@@ -14505,7 +16791,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 reply_markup
 InlineKeyboardMarkup
@@ -14565,7 +16851,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 video_width
 Integer
@@ -14589,7 +16875,7 @@ _Optional_. Inline keyboard attached to the message
 
 input_message_content
 InputMessageContent
-_Optional_. Content of the message to be sent instead of the video. This field is **required** if InlineQueryResultVideo is used to send an HTML-page as a result (e.g., a YouTube video).
+_Optional_. Content of the message to be sent instead of the video. This field is **required** if InlineQueryResultVideo is used to send an HTML page as a result (e.g., a YouTube video).
 
 #### __InlineQueryResultAudio
 
@@ -14645,7 +16931,7 @@ _Optional_. Content of the message to be sent instead of the audio
 
 #### __InlineQueryResultVoice
 
-Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use _input_message_content_ to send a message with the specified content instead of the the voice message.
+Represents a link to a voice recording in an .OGG container encoded with OPUS. By default, this voice recording will be sent by the user. Alternatively, you can use _input_message_content_ to send a message with the specified content instead of the voice message.
 
 Field
 Type
@@ -15005,7 +17291,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 reply_markup
 InlineKeyboardMarkup
@@ -15017,7 +17303,7 @@ _Optional_. Content of the message to be sent instead of the photo
 
 #### __InlineQueryResultCachedGif
 
-Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use _input_message_content_ to send a message with specified content instead of the animation.
+Represents a link to an animated GIF file stored on the Telegram servers. By default, this animated GIF file will be sent by the user with an optional caption. Alternatively, you can use _input_message_content_ to send a message with the specified content instead of the animation.
 
 Field
 Type
@@ -15053,7 +17339,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 reply_markup
 InlineKeyboardMarkup
@@ -15101,7 +17387,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 reply_markup
 InlineKeyboardMarkup
@@ -15229,7 +17515,7 @@ _Optional_. List of special entities that appear in the caption, which can be sp
 
 show_caption_above_media
 Boolean
-_Optional_. Pass _True_, if the caption must be shown above the message media
+_Optional_. Pass _True_ if the caption must be shown above the message media
 
 reply_markup
 InlineKeyboardMarkup
@@ -15339,6 +17625,10 @@ This object represents the content of a message to be sent as a result of an inl
 
 * InputInvoiceMessageContent
 
+* InputWidgetMessageContent
+
+* InputSharedWidgetMessageContent
+
 #### __InputTextMessageContent
 
 Represents the content of a text message to be sent as the result of an inline query.
@@ -15373,7 +17663,7 @@ Description
 
 rich_message
 InputRichMessage
-The message to be sent
+The message to be sent. Only previously uploaded files may be used in the message.
 
 #### __InputLocationMessageContent
 
@@ -15489,7 +17779,7 @@ Product description, 1-255 characters
 
 payload
 String
-Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
 
 provider_token
 String
@@ -15505,11 +17795,11 @@ Price breakdown, a JSON-serialized list of components (e.g. product price, tax, 
 
 max_tip_amount
 Integer
-_Optional_. The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+_Optional_. The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
 
 suggested_tip_amounts
 Array of Integer
-_Optional_. A JSON-serialized array of suggested amounts of tip in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed _max_tip_amount_.
+_Optional_. A JSON-serialized Array of suggested amounts of tips in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed _max_tip_amount_.
 
 provider_data
 String
@@ -15559,6 +17849,90 @@ is_flexible
 Boolean
 _Optional_. Pass _True_ if the final price depends on the shipping method. Ignored for payments in Telegram Stars.
 
+#### __InputWidgetMessageContent
+
+Represents the content of a message with an HTML widget to be sent as the result of an inline query. Currently, widgets can't be sent in response to inline queries in the production environment.
+
+Field
+Type
+Description
+
+html
+String
+HTML code of the widget, 1-32768 bytes. The code must not exceed 4096 bytes when compressed by zlib with the maximum compression level.
+
+width
+Integer
+_Optional_. Width of the widget in logical pixels; omit if the widget must occupy the whole width of the message bubble. The width is clamped by the app to the range from 200 to the maximum width of the message bubble.
+
+height
+Integer
+_Optional_. Height of the widget in logical pixels; omit if the height of the widget isn't fixed. The height is clamped by the app to the range 50-600.
+
+public_data
+String
+_Optional_. Public data of the widget, 0-1024 bytes, which will be available wherever the widget is shown. If the widget is shared, then all messages with it will have the same public data.
+
+chat_data
+String
+_Optional_. Data of the widget, which is specific to the message, 0-1024 bytes
+
+caption
+String
+_Optional_. Widget caption, 0-1024 characters after entities parsing
+
+parse_mode
+String
+_Optional_. Mode for parsing entities in the widget caption. See formatting options for more details.
+
+caption_entities
+Array of MessageEntity
+_Optional_. List of special entities that appear in the caption, which can be specified instead of _parse_mode_
+
+show_caption_above_media
+Boolean
+_Optional_. Pass _True_ if the caption must be shown above the widget
+
+allow_queries
+Boolean
+_Optional_. Pass _True_ to allow the widget to send queries to the bot
+
+is_shared
+Boolean
+_Optional_. Pass _True_ to create a shared widget. Each message sent from the result creates a separate shared widget, whose identifier is received by the bot only in the field _widget_id_ of queries from the widget. To send an existing shared widget in response to an inline query, use InputSharedWidgetMessageContent instead.
+
+#### __InputSharedWidgetMessageContent
+
+Represents the content of a message with a shared widget to be sent as the result of an inline query. Currently, widgets can't be sent in response to inline queries in the production environment.
+
+Field
+Type
+Description
+
+widget_id
+String
+Unique identifier of the shared widget created by the bot
+
+chat_data
+String
+_Optional_. Data of the widget, which is specific to the message, 0-1024 bytes
+
+caption
+String
+_Optional_. Widget caption, 0-1024 characters after entities parsing
+
+parse_mode
+String
+_Optional_. Mode for parsing entities in the widget caption. See formatting options for more details.
+
+caption_entities
+Array of MessageEntity
+_Optional_. List of special entities that appear in the caption, which can be specified instead of _parse_mode_
+
+show_caption_above_media
+Boolean
+_Optional_. Pass _True_ if the caption must be shown above the widget
+
 #### __ChosenInlineResult
 
 Represents a result of an inline query that was chosen by the user and sent to their chat partner.
@@ -15577,17 +17951,17 @@ The user that chose the result
 
 location
 Location
-_Optional_. Sender location, only for bots that require user location
+_Optional_. Sender location, only for bots that enabled user location requests via @BotFather or using the parameter _needs_inline_query_location_ of the method setMySettings
 
 inline_message_id
 String
-_Optional_. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message. Will be also received in callback queries and can be used to edit the message.
+_Optional_. Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message. Will also be received in callback queries and can be used to edit the message.
 
 query
 String
 The query that was used to obtain the result
 
-**Note:** It is necessary to enable inline feedback via @BotFather in order to receive these objects in updates.
+**Note:** It is necessary to enable inline feedback via @BotFather or using the parameter _inline_feedback_share_denominator_ of the method setMySettings in order to receive these objects in updates.
 
 ### __Payments
 
@@ -15605,7 +17979,7 @@ Description
 chat_id
 Integer or String
 Yes
-Unique identifier for the target chat or username of the target bot, supergroup or channel in the format `@username`
+Unique identifier for the target chat or username of the target bot, supergroup, or channel in the format `@username`
 
 message_thread_id
 Integer
@@ -15630,7 +18004,7 @@ Product description, 1-255 characters
 payload
 String
 Yes
-Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
 
 provider_token
 String
@@ -15650,12 +18024,12 @@ Price breakdown, a JSON-serialized list of components (e.g. product price, tax, 
 max_tip_amount
 Integer
 Optional
-The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
 
 suggested_tip_amounts
 Array of Integer
 Optional
-A JSON-serialized array of suggested amounts of tips in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed _max_tip_amount_.
+A JSON-serialized Array of suggested amounts of tips in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed _max_tip_amount_.
 
 start_parameter
 String
@@ -15665,7 +18039,7 @@ Unique deep-linking parameter. If left empty, **forwarded copies** of the sent m
 provider_data
 String
 Optional
-JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.
+JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
 
 photo_url
 String
@@ -15784,7 +18158,7 @@ Product description, 1-255 characters
 payload
 String
 Yes
-Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user, use it for your internal processes.
+Bot-defined invoice payload, 1-128 bytes. This will not be displayed to the user; use it for your internal processes.
 
 provider_token
 String
@@ -15804,22 +18178,22 @@ Price breakdown, a JSON-serialized list of components (e.g. product price, tax, 
 subscription_period
 Integer
 Optional
-The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must no exceed 10000 Telegram Stars.
+The number of seconds the subscription will be active for before the next payment. The currency must be set to “XTR” (Telegram Stars) if the parameter is used. Currently, it must always be 2592000 (30 days) if specified. Any number of subscriptions can be active for a given bot at the same time, including multiple concurrent subscriptions from the same user. Subscription price must not exceed 10000 Telegram Stars.
 
 max_tip_amount
 Integer
 Optional
-The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
+The maximum accepted amount for tips in the _smallest units_ of the currency (integer, **not** float/double). For example, for a maximum tip of `US$ 1.45` pass `max_tip_amount = 145`. See the _exp_ parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies). Defaults to 0. Not supported for payments in Telegram Stars.
 
 suggested_tip_amounts
 Array of Integer
 Optional
-A JSON-serialized array of suggested amounts of tips in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increased order and must not exceed _max_tip_amount_.
+A JSON-serialized Array of suggested amounts of tips in the _smallest units_ of the currency (integer, **not** float/double). At most 4 suggested tip amounts can be specified. The suggested tip amounts must be positive, passed in a strictly increasing order and must not exceed _max_tip_amount_.
 
 provider_data
 String
 Optional
-JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of required fields should be provided by the payment provider.
+JSON-serialized data about the invoice, which will be shared with the payment provider. A detailed description of the required fields should be provided by the payment provider.
 
 photo_url
 String
@@ -15898,12 +18272,12 @@ Pass _True_ if delivery to the specified address is possible and _False_ if ther
 shipping_options
 Array of ShippingOption
 Optional
-Required if _ok_ is _True_. A JSON-serialized array of available shipping options.
+Required if _ok_ is _True_. A JSON-serialized Array of available shipping options.
 
 error_message
 String
 Optional
-Required if _ok_ is _False_. Error message in human readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
+Required if _ok_ is _False_. Error message in human-readable form that explains why it is impossible to complete the order (e.g. “Sorry, delivery to your desired address is unavailable”). Telegram will display this message to the user.
 
 #### __answerPreCheckoutQuery
 
@@ -15927,7 +18301,7 @@ Specify _True_ if everything is alright (goods are available, etc.) and the bot 
 error_message
 String
 Optional
-Required if _ok_ is _False_. Error message in human readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
+Required if _ok_ is _False_. Error message in human-readable form that explains the reason for failure to proceed with the checkout (e.g. "Sorry, somebody just bought the last of our amazing black T-shirts while you were busy filling out your payment details. Please choose a different color or garment!"). Telegram will display this message to the user.
 
 #### __getMyStarBalance
 
@@ -16009,7 +18383,7 @@ Portion label
 
 amount
 Integer
-Price of the product in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the _exp_ parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+Price of the product in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the _exp_ parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
 
 #### __Invoice
 
@@ -16037,7 +18411,7 @@ Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
 
 total_amount
 Integer
-Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the _exp_ parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the _exp_ parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
 
 #### __ShippingAddress
 
@@ -16129,7 +18503,7 @@ Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
 
 total_amount
 Integer
-Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the _exp_ parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the _exp_ parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
 
 invoice_payload
 String
@@ -16177,7 +18551,7 @@ Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
 
 total_amount
 Integer
-Total refunded price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the _exp_ parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+Total refunded price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the _exp_ parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
 
 invoice_payload
 String
@@ -16213,7 +18587,7 @@ Bot-specified invoice payload
 
 shipping_address
 ShippingAddress
-User specified shipping address
+User-specified shipping address
 
 #### __PreCheckoutQuery
 
@@ -16237,7 +18611,7 @@ Three-letter ISO 4217 currency code, or “XTR” for payments in Telegram Stars
 
 total_amount
 Integer
-Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45` pass `amount = 145`. See the _exp_ parameter in currencies.json, it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
+Total price in the _smallest units_ of the currency (integer, **not** float/double). For example, for a price of `US$ 1.45`, `total_amount = 145`. See the _exp_ parameter in currencies.json; it shows the number of digits past the decimal point for each currency (2 for the majority of currencies).
 
 invoice_payload
 String
@@ -16569,7 +18943,7 @@ Description
 
 data
 Array of EncryptedPassportElement
-Array with information about documents and other Telegram Passport elements that was shared with the bot
+Array with information shared with the bot about documents and other Telegram Passport elements
 
 credentials
 EncryptedCredentials
@@ -16669,7 +19043,7 @@ Base64-encoded secret, encrypted with the bot's public RSA key, required for dat
 
 #### __setPassportDataErrors
 
-Informs a user that some of the Telegram Passport elements they provided contains errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns _True_ on success.
+Informs a user that some of the Telegram Passport elements they provided contain errors. The user will not be able to re-submit their Passport to you until the errors are fixed (the contents of the field for which you returned the error must change). Returns _True_ on success.
 
 Use this if the data submitted by the user doesn't satisfy the standards your service requires for any reason. For example, if a birthday date seems invalid, a submitted document is blurry, a scan shows evidence of tampering, etc. Supply some details in the error message to make sure the user knows how to correct the issues.
 
@@ -16686,7 +19060,7 @@ User identifier
 errors
 Array of PassportElementError
 Yes
-A JSON-serialized array describing the errors
+A JSON-serialized Array describing the errors
 
 #### __PassportElementError
 
@@ -16764,7 +19138,7 @@ Error message
 
 #### __PassportElementErrorReverseSide
 
-Represents an issue with the reverse side of a document. The error is considered resolved when the file with reverse side of the document changes.
+Represents an issue with the reverse side of a document. The error is considered resolved when the file with the reverse side of the document changes.
 
 Field
 Type
@@ -16884,7 +19258,7 @@ Error message
 
 #### __PassportElementErrorTranslationFiles
 
-Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation change.
+Represents an issue with the translated version of a document. The error is considered resolved when a file with the document translation changes.
 
 Field
 Type
@@ -16944,7 +19318,7 @@ Your bot can offer users **HTML5 games** to play solo or to compete against each
 
 * To make your game more attractive, you can upload a GIF animation that demonstrates the game to the users via BotFather (see Lumberjack for example).
 
-* A game message will also display high scores for the current chat. Use setGameScore to post high scores to the chat with the game, add the _disable_edit_message_ parameter to disable automatic update of the message with the current scoreboard.
+* A game message will also display high scores for the current chat. Use setGameScore to post high scores to the chat with the game; add the _disable_edit_message_ parameter to disable automatic update of the message with the current scoreboard.
 
 * Use getGameHighScores to get data for in-game high score tables.
 
@@ -17013,7 +19387,7 @@ A JSON-serialized object for an inline keyboard. If empty, one 'Play game_title'
 
 #### __Game
 
-This object represents a game. Use BotFather to create and edit games, their short names will act as unique identifiers.
+This object represents a game. Use BotFather to create and edit games; their short names will act as unique identifiers.
 
 Field
 Type
@@ -17049,7 +19423,7 @@ A placeholder, currently holds no information. Use BotFather to set up your game
 
 #### __setGameScore
 
-Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned, otherwise _True_ is returned. Returns an error, if the new score is not greater than the user's current score in the chat and _force_ is _False_.
+Use this method to set the score of the specified user in a game message. On success, if the message is not an inline message, the Message is returned; otherwise, _True_ is returned. Returns an error if the new score is not greater than the user's current score in the chat and _force_ is _False_.
 
 Parameter
 Type

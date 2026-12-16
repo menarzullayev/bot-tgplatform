@@ -18,7 +18,7 @@ bash scripts/sync-telegram-bot-docs.sh
 | `markdown/bots-api-changelog.md` | Changelog (2015 – 2026) |
 | `markdown/changelog-by-version/` | Har **Bot API X.Y** alohida fayl |
 | `markdown/changelog-by-version/INDEX-9.1-plus.md` | **9.1+ yangi o'zgarishlar indeksi** |
-| **`knowledge/`** | **AI/dasturchi bilim bazasi (9.1→10.1, tgplatform roadmap)** |
+| **`knowledge/`** | **AI/dasturchi bilim bazasi (9.1→10.1, tgplatform roadmap; rasmiy nusxa 10.5 gacha, 2026-12-16)** |
 
 ### Knowledge base (tgplatform uchun)
 
