@@ -121,7 +121,8 @@ There are currently two ways of getting updates. You can either use long polling
 The getUpdates method returns the earliest 100 unconfirmed updates. To confirm an update, use the _offset_ parameter when calling getUpdates like this:
 
 ```
-`offset = update_id of last processed update + 1`
+`offset = update_id of last processed update + 1
+`
 ```
 
 All updates with _update_id_ less than or equal to _offset_ will be marked as confirmed on the server and will no longer be returned.
@@ -156,11 +157,11 @@ If you'd like to make sure that the Webhook request comes from Telegram, we reco
 
 #### __How can I make requests in response to updates?
 
-This is possible if you're using webhooks. The upside is that you need less requests, the downside — that in this case it's not possible to know that such a request was successful or get its result.
+This is possible if you're using webhooks. The upside is that you need less requests, the downside — that in this case it's not possible to know that such a request was successful or get its result.
 
 Whenever you receive a webhook update, you have two options:
 
-**1. Issue POST to https://api.telegram.org/bot<token>/method**
+**1. Issue POST to https://api.telegram.org/bot/method**
 
 **2. Reply directly and give method as JSON payload in the reply**
 
@@ -186,7 +187,7 @@ Yes, file_ids can be treated as persistent.
 
 #### __My bot is hitting limits, how do I avoid this?
 
-By default, bots are able to message their users **at no cost** – but have limitations on the number of messages they can broadcast in a single interval:
+By default, bots are able to message their users **at no cost** – but have limitations on the number of messages they can broadcast in a single interval:
 
 * In a single chat, avoid sending more than one message per second. We may allow short bursts that go over this limit, but eventually you'll begin receiving 429 errors.
 
@@ -196,7 +197,7 @@ By default, bots are able to message their users **at no cost** – but have lim
 
 #### __How can I message all of my bot's subscribers at once?
 
-Enabling paid broadcasts in @BotFather allows a bot to broadcast up to **1000 messages per second**. Each message broadcasted over the free amount of 30 per second incurs a cost of **0.1 Stars per message**, paid with Telegram Stars from the bot's balance. In order to enable this feature, a bot must have at least **10,000 Stars** on its balance and at least **10,000** monthly active users.
+Enabling paid broadcasts in @BotFather allows a bot to broadcast up to **1000 messages per second**. Each message broadcasted over the free amount of 30 per second incurs a cost of **0.1 Stars per message**, paid with Telegram Stars from the bot's balance. In order to enable this feature, a bot must have at least **100,000 Stars** on its balance and at least **100,000** monthly active users.
 
 >
 

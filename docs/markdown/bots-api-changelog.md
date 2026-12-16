@@ -20,6 +20,224 @@ Subscribe to @BotNews to be the first to know about the latest updates and join 
 
 ### __2026
 
+#### __November 22, 2026
+
+**Bot API 10.5**
+
+**Bot Settings**
+
+* Added the method setMySettings, allowing bots to change their settings, including inline mode settings, privacy mode, the ability to be added to groups, forum topic mode in private chats, and the mode of receiving callback queries.
+
+* Added the ability to receive callback queries from buttons in messages sent by the bot with the field _inline_message_id_ instead of the field _message_ in the class CallbackQuery, depending on the parameter _callback_query_mode_ of the method setMySettings.
+
+* Added the ability for bots to show the list of topics in a sidebar in private chats with the bot using the parameter _has_topic_sidebar_ of the method setMySettings.
+
+* Split out the class BotFullInfo from the class User and changed the return type of the method getMe to _BotFullInfo_. The fields that were returned only in getMe were removed from the class User.
+
+* Added the field _active_usernames_ to the class BotFullInfo, allowing the bot to get the list of all its active usernames.
+
+* Added the field _inline_query_placeholder_ to the class BotFullInfo, allowing the bot to get its placeholder for inline queries.
+
+* Added the field _needs_inline_query_location_ to the class BotFullInfo, allowing the bot to check whether it requests the location of the user with every inline query.
+
+* Added the field _has_topic_sidebar_ to the class BotFullInfo, allowing the bot to check whether topics in private chats with the bot are shown in a sidebar.
+
+**General**
+
+* Added the ability for bot owners to invite up to 10 users at once to private chats with the bot by pressing the link `https://t.me/botinvite/<bot_username>`. The bot can send messages to the invited users.
+
+* Added the field _inviter_ to the class WriteAccessAllowed for service messages about users invited to the private chat with the bot by the owner of the bot.
+
+* Replaced the field _text_ with the field _blocks_ in the classes RichBlockExpandableBlockQuotation and InputRichBlockExpandableBlockQuotation, allowing expandable block quotations to contain arbitrary blocks.
+
+#### __November 9, 2026
+
+**Bot API 10.4**
+
+**Widgets**
+
+* Added the class Widget and the field _widget_ to the classes Message and ExternalReplyInfo for messages with HTML widgets.
+
+* Added the method sendWidget, allowing bots to send messages with HTML widgets. Currently, in the production environment, widgets can be sent only to private chats, and sent widgets automatically have protected content and therefore can't be forwarded.
+
+* Added the method sendSharedWidget, allowing bots to send again shared widgets created by the bot.
+
+* Added the class WidgetQuery and the field _widget_query_ to the class Update for queries sent to the bot by widgets in messages sent by the bot or via the bot.
+
+* Added the class SharedWidgetQuery and the field _shared_widget_query_ to the class Update for queries sent to the bot from forwarded messages with shared widgets.
+
+* Added the classes WidgetQueryType, WidgetQueryTypeData, WidgetQueryTypeSignData, WidgetQueryTypeSentTransaction and WidgetQueryWallet, describing the type of a query from a widget. A query can contain data for the bot together with the TON wallet card of the user, data signed by a TON wallet of the user, or a notification about a transaction sent from a TON wallet of the user.
+
+* Added the method answerWidgetQuery, allowing bots to answer queries from widgets.
+
+* Added the method editMessageWidgetData, allowing bots to change data of a widget in a message.
+
+* Added the method editSharedWidgetData, allowing bots to change public data of a shared widget.
+
+* Added the classes InputWidgetMessageContent and InputSharedWidgetMessageContent, allowing bots to send widgets in response to inline queries. Currently, widgets can't be sent in response to inline queries in the production environment.
+
+* Widget messages can't be copied using the methods copyMessage and copyMessages.
+
+* The right _can_send_other_messages_ in the classes ChatPermissions and ChatMemberRestricted now also allows sending widgets.
+
+**Ephemeral messages**
+
+* Allowed bots to send ephemeral replies to callback queries in any chat except channel direct messages chats by specifying _callback_query_id_ without _receiver_user_id_ in the parameter _ephemeral_message_parameters_ of the methods sendMessage, sendRichMessage, sendAnimation, sendAudio, sendContact, sendDocument, sendLivePhoto, sendLocation, sendPhoto, sendSticker, sendVenue, sendVideo, sendVideoNote and sendVoice.
+
+* The field _receiver_user_id_ of the class EphemeralMessageParameters and the parameter _chat_id_ of the mentioned methods are optional now.
+
+**Quotes from rich messages**
+
+* Added the field _rich_texts_ to the class TextQuote for quotes chosen from a RichMessage.
+
+* Added the field _quote_rich_texts_ to the class ReplyParameters, allowing bots to quote rich messages.
+
+**TON wallet**
+
+* Added the classes TonWalletCard, TonWalletCardSticker, TonNft and TonNftAttribute, and the field _ton_wallet_card_ to the class ChatFullInfo.
+
+* Added the class TonWalletTransfer and the field _ton_wallet_transfer_ to the class Message for service messages about transfers with a TON wallet.
+
+* Renamed the class StoryAreaPosition to AreaPosition, because it is now also used to describe the position of stickers on TON wallet cards.
+
+**Chat share themes**
+
+* Added the classes ChatShareTheme, ChatShareThemeEmoji and ChatShareThemeUniqueGift, and the field _share_theme_ to the class ChatFullInfo, describing the theme of the screen for sharing a link to a user or a chat.
+
+* Added the classes EmojiType, EmojiTypeEmoji and EmojiTypeCustomEmoji.
+
+* Added the classes ChatShareThemeBackdrop and ChatShareThemeBackdrops and the method getChatShareThemeBackdrops.
+
+**Gifts**
+
+* Added the method getUniqueGift, allowing bots to get information about a unique gift by its name.
+
+* Added the method deleteBusinessAccountGift, allowing bots to delete regular gifts owned by a managed business account without receiving Telegram Stars for them.
+
+**General**
+
+* Allowed users with a Telegram Premium subscription to assign secondary usernames ending with “agent”, “ai”, “app”, “game”, or “gay” to up to 2 owned bots. Such usernames can be suggested in the field _suggested_username_ of the class KeyboardButtonRequestManagedBot.
+
+* Added the class RichTextTonAddress representing an address in the TON blockchain in a RichMessage.
+
+* Added the type “ton_address” to the class MessageEntity for addresses in the TON blockchain.
+
+* Added the type “bank_card_number” to the class MessageEntity for bank card numbers.
+
+* Added the parameters _custom_description_parse_mode_ and _custom_description_entities_ to the methods verifyUser and verifyChat.
+
+* Added the class PaidMessagesWaived and the field _paid_messages_waived_ to the class Message for service messages about the sender using a link which allows sending messages without paying Telegram Stars.
+
+* Added the ability to create links to topics in private chats with the bot in the format `https://t.me/<bot_username>/<message_thread_id>`. Such a link opens the topic only for the user in the private chat with whom the topic exists.
+
+#### __August 24, 2026
+
+**Bot API 10.3**
+
+**Rich Messages**
+
+* Added the class RichMessageButton representing a button in a RichMessage.
+
+* Added the class RichTextButton.
+
+* Added the classes RichBlockButtons and InputRichBlockButtons.
+
+* Added the field _is_compact_ to the classes RichBlockTable and InputRichBlockTable.
+
+* Added the classes RichBlockExpandableBlockQuotation and InputRichBlockExpandableBlockQuotation representing a block quotation, which can be expanded or collapsed back.
+
+* Added the classes RichBlockDocument and InputRichBlockDocument, containing a file.
+
+* Added support for links of the form `tg://document?id=` for general file uploads in rich messages.
+
+**Ephemeral messages**
+
+* Added the class EphemeralMessageParameters and replaced the parameters _receiver_user_id_ and _callback_query_id_ in the methods sendMessage, sendAnimation, sendAudio, sendDocument, sendLivePhoto, sendPhoto, sendSticker, sendVideo, sendVideoNote, sendVoice, sendContact, sendLocation and sendVenue with the parameter _ephemeral_message_parameters_.
+
+* Added the parameter _ephemeral_message_parameters_ to the method sendRichMessage.
+
+* Added the field _replace_callback_query_message_ to the class EphemeralMessageParameters, which allows bots to show an ephemeral message in place of the original message.
+
+* Supported upload of new files in editEphemeralMessageMedia.
+
+* Added the parameter _show_caption_above_media_ to the method editEphemeralMessageCaption.
+
+* Added the parameter _rich_message_ to the method editEphemeralMessageText.
+
+* Added the field _can_send_welcome_messages_ to the classes ChatAdministratorRights and ChatMemberAdministrator.
+
+* Added the parameter _can_send_welcome_messages_ to the method promoteChatMember.
+
+**Reply markup**
+
+* Added the class DisabledButton and the field _disabled_ to the class InlineKeyboardButton.
+
+* Added the field _force_reply_ to the classes InlineKeyboardMarkup and ReplyKeyboardMarkup.
+
+**General**
+
+* Added the parameters _can_stop_ and _keep_on_stop_ to the methods sendMessageDraft and sendRichMessageDraft.
+
+* Added updates about user stopping message generation, represented by the class MessageGenerationStopped and the field _stopped_message_generation_ in the class Update.
+
+* Added the class CommunityChatJoined and the field _community_chat_joined_ to the class Message for service messages about join of a chat from a community.
+
+* Added the fields _text_, _entities_ and _is_private_ to the class UniqueGiftInfo.
+
+#### __July 14, 2026
+
+**Bot API 10.2**
+
+**Rich Messages**
+
+* Added the class InputRichMessageMedia and the field _media_ to the class InputRichMessage, allowing bots to explicitly specify media used in _markdown_ or _html_ formatting when sending a rich message.
+
+* Added the class InputMediaVoiceNote, representing a voice message to be sent.
+
+* Added the class InputRichBlockListItem, which represents an item in a list to be sent.
+
+* Added the classes InputRichBlockParagraph, InputRichBlockSectionHeading, InputRichBlockPreformatted, InputRichBlockFooter, InputRichBlockDivider, InputRichBlockMathematicalExpression, InputRichBlockAnchor, InputRichBlockList, InputRichBlockBlockQuotation, InputRichBlockPullQuotation, InputRichBlockCollage, InputRichBlockSlideshow, InputRichBlockTable, InputRichBlockDetails, InputRichBlockMap, InputRichBlockAnimation, InputRichBlockAudio, InputRichBlockPhoto, InputRichBlockVideo, InputRichBlockVoiceNote and InputRichBlockThinking, which represent different types of blocks available to format an outgoing rich message.
+
+* Added the field _blocks_ to the class InputRichMessage, allowing bots to specify rich message formatting via block entities.
+
+**Ephemeral Messages**
+
+* Introduced support for Ephemeral Messages, allowing bots to send group messages and receive commands that are visible only to a specific user and the bot.
+
+* Added the field _is_ephemeral_ to the class BotCommand.
+
+* Added the field _receiver_user_ to the class Message.
+
+* Added the field _ephemeral_message_id_ to the class Message.
+
+* Added the parameters _receiver_user_id_ and _callback_query_id_ to the methods sendMessage, sendAnimation, sendAudio, sendDocument, sendLivePhoto, sendPhoto, sendSticker, sendVideo, sendVideoNote, sendVoice, sendContact, sendLocation, sendVenue.
+
+* Added the field _ephemeral_message_id_ to the class ReplyParameters, allowing bots to reply to ephemeral messages.
+
+* Marked the field _message_id_ in the class ReplyParameters as optional if the field _ephemeral_message_id_ is present.
+
+* Added the methods editEphemeralMessageText, editEphemeralMessageMedia, editEphemeralMessageCaption, and  editEphemeralMessageReplyMarkup allowing bots to edit ephemeral messages.
+
+* Added the method deleteEphemeralMessage allowing bots to delete ephemeral messages.
+
+**Communities**
+
+* Introduced initial support for **Communities** - several supergroups, channels, and bots linked together around a shared topic or audience.
+
+* Added the class Community which represents a community.
+
+* Added the class CommunityChatAdded and the field _community_chat_added_ to the class Message.
+
+* Added the class CommunityChatRemoved and the field _community_chat_removed_ to the class Message.
+
+* Added the field _community_ to the class ChatFullInfo.
+
+**General**
+
+* Added updates about changes to a user payment subscription, represented by the class BotSubscriptionUpdated and the field _subscription_ in the class Update.
+
+* Hardened the security of Mini Apps by disallowing the usage of Mini App methods from origins different from the original Mini App domain. The protection will be automatically enabled for all Mini Apps on July 20, 2026. You can opt-out from the protection through the @BotFather Mini App. If you do so, you acknowledge that it is the responsibility of the bot to ensure that the Mini App has no links to untrusted sites.
+
 #### __June 11, 2026
 
 **Bot API 10.1**

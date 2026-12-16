@@ -19,7 +19,7 @@ The **Telegram Bot Platform** hosts more than **10 million** bots and is **free*
 
 * Replace Entire Websites
 
-* Natively Integrate AI Chatbots
+* Natively Integrate AI Agents and Chatbots
 
 * Manage Your Business
 
@@ -47,19 +47,15 @@ Telegram bots can host Mini Apps built with _JavaScript_. This allows for **infi
 
 Try @DurgerKingBot – or check out the dedicated guide to Mini Apps to build your own.
 
-#### __Natively Integrate AI Chatbots
+#### __Natively Integrate AI Agents and Chatbots
 
-Bots natively support threaded conversations to manage several different topics in parallel. This is especially useful for building AI chatbots — and lets users easily access information from previous chats.
+On Telegram, AI bots can natively meet, chat and compete: users can summon assistants into the same chat, watch their responses stream in real time, coordinate multiple agents at once or have them manage their whole account.
 
-Instead of waiting for full replies, chatbots can also stream live responses as they’re generated.
-
->
-
-You can easily enable topics in private chats by toggling on _Threaded Mode_ via @BotFather.
+Bots also support threaded conversations to manage several different topics in parallel — letting users easily access information from previous chats.
 
 >
 
-This feature is subject to an additional fee for Telegram Star purchases as described in Section 6.2.6 of our Terms of Service for Bot Developers.
+See here to check out more tools and integrations available for AI-powered bots on Telegram.
 
 #### __Manage Your Business
 

@@ -47,7 +47,6 @@ If you decide to limit traffic to our specific range of addresses, keep an eye o
 ### __The longer version
 
 *
-
 #### __A domain name
 
 Setting a webhook needs a URL for us to post to. For that you'll need a server with a domain name. If you don't have one, you'll need to obtain one first. Telegram currently doesn't offer hosting or domain name services. There are quite a few VPS/Web hosting providers around the internet, feel free to pick one to your liking.
@@ -55,7 +54,6 @@ If you're using a self-signed certificate, you may use the IP as a CN, instead o
 How do I get a server with a domain name?
 
 *
-
 #### __An open port
 
 A webhook needs an open port on your server. We currently support the following ports: **443, 80, 88** and **8443**. Other ports are not supported and will not work. Make sure your bot is running on one of those supported ports, and that the bot is reachable via its public address.
@@ -69,42 +67,36 @@ the range might expand or change.`
 How do I check for open ports or limit access to my bot?
 
 *
-
 #### __Always SSL/TLS
 
 A webhook requires SSL/TLS encryption, no matter which port is used. It's not possible to use a plain-text HTTP webhook. You shouldn't want to either, for the sake of your bot and users.
 SSL/TLS, why do I have to handle this for a webhook?
 
 *
-
 #### __Not all SSL/TLS is equal
 
 We support any SSL/TLS version TLS1.2 and up for your webhook. This means that **SSLV2/3/TLS1.0/TSL1.1 are NOT supported**, due to security issues associated with those older versions.
 How do I check that I’m handling the right version?
 
 *
-
 #### __SSL needs a certificate
 
 The common name (CN) of your certificate (self-signed or verified) has to match the domain name where your bot is hosted. You may also use a subject alternative name (SAN), that matches the domain for your webhook. Server Name Indication (SNI)-routing is supported. If you're using a self-signed certificate, you may use the IP as a CN, instead of the domain name.
 A certificate, where do I get one, and how?
 
 *
-
 #### __Verified or self-signed
 
 A certificate can either be verified or self-signed. Setting a webhook with a self-signed certificate differs a little from setting a webhook with a verified certificate. Ensure you're using the correct setup for the type of certificate you've chosen for your webhook.
 How do I set a webhook for either type?
 
 *
-
 #### __Supported certificates
 
 Not all verified certificates are supported. Certificates are based on a network of trust and come in a chain. Trusting your verified certificate means we have to trust the provider of that certificate, the Certificate Authority (and hence its root certificate). Before you pick a certificate provider, Check this list to make sure that we actually trust their root certificate.
 What if my root certificate isn’t on that list?
 
 *
-
 #### __An Untrusted root
 
 Ok, so you already had a certificate installed and just discovered it’s not on our list.
@@ -112,26 +104,22 @@ Start by ignoring it, and just try to set it. We occasionally add extra root cer
 Setting a verified webhook with an untrusted root
 
 *
-
 #### __Intermediate certificates
 
 Some verified certificates require an intermediate certificate. In this construction the provider of your verified certificate has used their root certificate to sign an intermediate certificate. This intermediate certificate is then used to sign your verified certificate. You'll need to provide the intermediate certificate for us to be able to verify the chain of trust. CA's that use this type of chain supply an intermediate certificate.
 Supplying an intermediate certificate
 
 *
-
 #### __More information
 
 Since we know webhooks can be a tad overwhelming, we’re working on a little digital assistant that’ll try and help you with the most common problems, it's not nearly perfect, but you may try using @CanOfWormsBot to check if your chain of certificates is installed correctly before contacting support.
 
 *
-
 #### __Testing your bot
 
 We took the liberty of adding a set of example updates. They come in handy when testing your bot, no matter which method of getting updates you might be using.
 
 *
-
 #### __Don't panic.
 
 If by now you're looking for your fishing gear because we've mentioned ports and hooks or you're about to Google what kind of bait URL and TLS exactly are, this guide might not be completely for you. You’re quite likely still a brilliant bot programmer, don’t worry. Perhaps this whole webhook thing is just new to you, not all is lost. If you currently have a working getUpdates situation, it's a good idea to pick up this guide again on a rainy Sunday afternoon and take your time to read up on some subjects around the internet. This guide can only contain a finite amount of information after all.
@@ -168,17 +156,13 @@ So you have the hosting thing down and all is good so far, however, when you ent
 
 Explaining every firewall or web server solution in detail isn't possible for us, which we hope you understand. If you’re running a hosted solution, you’re more likely to have a nice UI where you configure these settings. Head to your configuration panel and check all of them. If you’re on a Linux based VPS with shell access, we have some tips for you:
 
-*
-
-Make sure your bot process is indeed configured to listen on the port you're using.
+* Make sure your bot process is indeed configured to listen on the port you're using.
 `netstat –ln | grep portnumber`
 Shows you if your bot is actually listening for incoming requests on the port you expect.
 `sudo lsof -i | grep process name`
 Is a simple way to check if that’s actually being listened on by the process your bot is using.
 
-*
-
-Make sure it’s listening  correctly.
+* Make sure it’s listening  correctly.
 Your bot has to listen on the address you’ve exposed to the outside `(your public IP)`, it can also listen on all addresses `(*: or 0.0.0.0)`.
 The `netstat` and `lsof`-commands mentioned above assist in checking this. If nothing shows up, it is time to check your configuration and fix it. Set the correct IP, make sure it’s listening on a supported port and fire away! Just use a Web Browser to check if you’re reachable. The problem can be in the configuration of your bot, your web server virtual host configuration, or the servers binding configuration.
 
@@ -228,7 +212,7 @@ That’s all for our examples. More information on best practices for setting up
 
 You’re already familiar with it in some form or another. Whenever you see that (nicely green) lock in your browser bar, you know it’s reasonably safe to assume that you’ve landed on the site you actually wanted to visit. If you see the green lock, that's SSL/TLS in action. If you want to learn more about how SSL/TLS works in general, it's best to search the internet.
 
-The main difference between getUpdates and a webhook is the way the connection takes place. getUpdates means you'll connect to our server, a webhook means we'll be connecting to your server instead. Connecting to your server has to be done secure, we have to know for sure it's you we're talking to after all. This means you'll have to handle all that server side encryption stuff, virtually presenting us with a green lock. If you use a web server for us to post to, you need to support SSL/TLS handling on the port/virtual host of your choice. An online search for "YOURWEBSERVER enable HTTPS" will help you.
+The main difference between getUpdates and a webhook is the way the connection takes place. getUpdates means you'll connect to our server, a webhook means we'll be connecting to your server instead. Connecting to your server has to be done secure, we have to know for sure it's you we're talking to after all. This means you'll have to handle all that server side encryption stuff, virtually presenting us with a green lock. If you use a web server for us to post to, you need to support SSL/TLS handling on the port/virtual host of your choice. An online search for “YOURWEBSERVER enable HTTPS” will help you.
 
 Not using a regular web server? Have a look at our example page, most examples there include code for handling SSL/TLS in a webhook setup.
 
@@ -294,16 +278,13 @@ Other tools that may help in debugging issues:
 
 You need a certificate, pick on of these types;
 
-*
-
-A verified, supported certificate
+* A verified, supported certificate
 
 *
 
 A self-signed certificate
 
 *
-
 ##### __A verified, supported certificate
 
 Using a verified certificate means you already have, or will obtain, a certificate backed by a trusted certificate authority (CA). There are many ways to acquire a verified certificate, paid or free. Two popular examples of free suppliers are **StartSSL** and **Let’s Encrypt**. You’re welcome to pick another. Just make sure first the supplier is likely to be supported.
@@ -352,17 +333,17 @@ Another example:
 
 ```
 `---
-Enter keystore password:  
+Enter keystore password:
 Re-enter new password:
-What is your first and last name?  [Unknown]: yourbotdomainname
-What is the name of your organizational unit?  [Unknown]:  
-What is the name of your organization?  [Unknown]:  
-What is the name of your City or Locality?  [Unknown]:  
-What is the name of your State or Province?  [Unknown]:  
-What is the two-letter country code for this unit?  [Unknown]:  
-Is CN=test.telegram.org, OU=Unknown, O=Unknown, L=Unknown, ST=Unknown, C=Unknown correct?  
-[no]:  yes
-Enter key password for yourbotdomainname   
+What is your first and last name?  [Unknown]: yourbotdomainname
+What is the name of your organizational unit?  [Unknown]:
+What is the name of your organization?  [Unknown]:
+What is the name of your City or Locality?  [Unknown]:
+What is the name of your State or Province?  [Unknown]:
+What is the two-letter country code for this unit?  [Unknown]:
+Is CN=test.telegram.org, OU=Unknown, O=Unknown, L=Unknown, ST=Unknown, C=Unknown correct?
+[no]:  yes
+Enter key password for yourbotdomainname
 (RETURN if same as keystore password):
 ---`
 ```
@@ -430,13 +411,12 @@ Using Java keytool:
 *
 
 Using Windows:
-StartSSL supplies certificates in PEM format with a .crt extension, on Windows you can view the contents of them with a quick double click. Extract the files or open the "Otherserver.zip" and double click each of the certificates for inspection. The details tab supplies you with extra information.
+StartSSL supplies certificates in PEM format with a .crt extension, on Windows you can view the contents of them with a quick double click. Extract the files or open the “Otherserver.zip” and double click each of the certificates for inspection. The details tab supplies you with extra information.
 Make sure you have a correct CN in the `Subject`-field of the `yourdomain`-certificate. If you're using a SAN, make sure that it is listed in the Subject `Alternative Name`-field.
 
 With your fresh certificates at hand, you can now continue setting your webhook.
 
 *
-
 ##### __A self-signed certificate
 
 Using a self-signed certificate means you’ll forfeit on the chain of trust backed by a CA. Instead you are the CA. For this to work, a slight difference in setup is required. Because Telegram will have no chain of trust to verify your certificate, you have to use the generated public certificate as an input file when setting the webhook. Keep in mind that the certificate file has to be uploaded as **multipart/form** data in **PEM encoded (ASCII BASE64)** format.
@@ -469,7 +449,8 @@ What is the name of your State or Province?
 [Unknown]:
 What is the two-letter country code for this unit?
 [Unknown]:
-Is CN=test.telegram.org, OU=Unknown, O=Unknown, L=Unknown, ST=Unknown, C=Unknown correct?`
+Is CN=test.telegram.org, OU=Unknown, O=Unknown, L=Unknown, ST=Unknown, C=Unknown correct?
+[no]: yes`
 ```
 
 Once done you’ll need 2 more commands to export the public certificate file from the generated store (you’ll be using the store for your JVM and the PEM for setting the webhook)
@@ -561,7 +542,7 @@ Keep in mind that the URL parameter starts with `https://` when setting a webhoo
 If you already have a verified certificate and our servers don’t trust your root CA, we have an alternative way for you to set a webhook. Instead of using the setWebhook method **without** the `certificate` parameter, you can use the self-signed method. Your CA's root certificate has to be used as an inputFile for the `certificate` parameter.
 
 * A curl example to supply an untrusted root certificate:
-`curl -F "url=https://<YOURDOMAIN.EXAMPLE>" -F "certificate=@<YOURCAROOTCERTIFICATE>.pem" https://api.telegram.org/bot<YOURTOKEN>/setWebhook `
+`curl -F "url=https://<YOURDOMAIN.EXAMPLE>" -F "certificate=@<YOURCAROOTCERTIFICATE>.pem" https://api.telegram.org/bot<YOURTOKEN>/setWebhook`
 Before you can do this, you need the root certificate of your certificate’s CA. Most CA’s supply their root certificates in several different formats (PEM/DER/etc.). Visit your CA’s website, and download the Root certificate indicated for your verified certificate.
 
 You can use these commands to quickly convert a DER formatted root certificate to PEM:
@@ -637,21 +618,21 @@ Message with text using curl:
 `curl --tlsv1.2 -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "message":{
-  "date":1441645532,
-  "chat":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "first_name":"Test",
-     "username":"Test"
-  },
-  "message_id":1365,
-  "from":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "first_name":"Test",
-     "username":"Test"
-  },
-  "text":"/start"
+    "date":1441645532,
+    "chat":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "first_name":"Test",
+       "username":"Test"
+    },
+    "message_id":1365,
+    "from":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "first_name":"Test",
+       "username":"Test"
+    },
+    "text":"/start"
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -672,22 +653,22 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "message":{
-  "date":1441645532,
-  "chat":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "type": "private",
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "message_id":1365,
-  "from":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "text":"/start"
+    "date":1441645532,
+    "chat":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "type": "private",
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "message_id":1365,
+    "from":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "text":"/start"
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -698,28 +679,28 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "message":{
-  "date":1441645532,
-  "chat":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "type": "private",
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "message_id":1365,
-  "from":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "forward_from": {
-     "last_name":"Forward Lastname",
-     "id": 222222,
-     "first_name":"Forward Firstname"
-  },
-  "forward_date":1441645550,
-  "text":"/start"
+    "date":1441645532,
+    "chat":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "type": "private",
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "message_id":1365,
+    "from":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "forward_from": {
+       "last_name":"Forward Lastname",
+       "id": 222222,
+       "first_name":"Forward Firstname"
+    },
+    "forward_date":1441645550,
+    "text":"/start"
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -730,28 +711,28 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "message":{
-  "date":1441645532,
-  "chat":{
-     "last_name":"Test Lastname",
-     "type": "private",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "message_id":1365,
-  "from":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "forward_from": {
-     "id": -10000000000,
-     "type": "channel",
-     "title": "Test channel"
-  },
-  "forward_date":1441645550,
-  "text":"/start"
+    "date":1441645532,
+    "chat":{
+       "last_name":"Test Lastname",
+       "type": "private",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "message_id":1365,
+    "from":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "forward_from": {
+       "id": -10000000000,
+       "type": "channel",
+       "title": "Test channel"
+    },
+    "forward_date":1441645550,
+    "text":"/start"
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -762,34 +743,34 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "message":{
-  "date":1441645532,
-  "chat":{
-     "last_name":"Test Lastname",
-     "type": "private",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "message_id":1365,
-  "from":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "text":"/start",
-  "reply_to_message":{
-      "date":1441645000,
-      "chat":{
-          "last_name":"Reply Lastname",
-          "type": "private",
-          "id":1111112,
-          "first_name":"Reply Firstname",
-          "username":"Testusername"
-      },
-      "message_id":1334,
-      "text":"Original"
-  }
+    "date":1441645532,
+    "chat":{
+       "last_name":"Test Lastname",
+       "type": "private",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "message_id":1365,
+    "from":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "text":"/start",
+    "reply_to_message":{
+        "date":1441645000,
+        "chat":{
+            "last_name":"Reply Lastname",
+            "type": "private",
+            "id":1111112,
+            "first_name":"Reply Firstname",
+            "username":"Testusername"
+        },
+        "message_id":1334,
+        "text":"Original"
+    }
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -800,23 +781,23 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "edited_message":{
-  "date":1441645532,
-  "chat":{
-     "last_name":"Test Lastname",
-     "type": "private",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "message_id":1365,
-  "from":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "text":"Edited text",
-  "edit_date": 1441646600
+    "date":1441645532,
+    "chat":{
+       "last_name":"Test Lastname",
+       "type": "private",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "message_id":1365,
+    "from":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "text":"Edited text",
+    "edit_date": 1441646600
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -827,34 +808,34 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "message":{
-  "date":1441645532,
-  "chat":{
-     "last_name":"Test Lastname",
-     "type": "private",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "message_id":1365,
-  "from":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "text":"Bold and italics",
-  "entities": [
-      {
-          "type": "italic",
-          "offset": 9,
-          "length": 7
-      },
-      {
-          "type": "bold",
-          "offset": 0,
-          "length": 4
-      }
-      ]
+    "date":1441645532,
+    "chat":{
+       "last_name":"Test Lastname",
+       "type": "private",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "message_id":1365,
+    "from":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "text":"Bold and italics",
+    "entities": [
+        {
+            "type": "italic",
+            "offset": 9,
+            "length": 7
+        },
+        {
+            "type": "bold",
+            "offset": 0,
+            "length": 4
+        }
+        ]
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -865,28 +846,28 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "message":{
-  "date":1441645532,
-  "chat":{
-     "last_name":"Test Lastname",
-     "type": "private",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "message_id":1365,
-  "from":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "audio": {
-      "file_id": "AwADBAADbXXXXXXXXXXXGBdhD2l6_XX",
-      "duration": 243,
-      "mime_type": "audio/mpeg",
-      "file_size": 3897500,
-      "title": "Test music file"
-  }
+    "date":1441645532,
+    "chat":{
+       "last_name":"Test Lastname",
+       "type": "private",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "message_id":1365,
+    "from":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "audio": {
+        "file_id": "AwADBAADbXXXXXXXXXXXGBdhD2l6_XX",
+        "duration": 243,
+        "mime_type": "audio/mpeg",
+        "file_size": 3897500,
+        "title": "Test music file"
+    }
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -897,27 +878,27 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "message":{
-  "date":1441645532,
-  "chat":{
-     "last_name":"Test Lastname",
-     "type": "private",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "message_id":1365,
-  "from":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "voice": {
-      "file_id": "AwADBAADbXXXXXXXXXXXGBdhD2l6_XX",
-      "duration": 5,
-      "mime_type": "audio/ogg",
-      "file_size": 23000
-  }
+    "date":1441645532,
+    "chat":{
+       "last_name":"Test Lastname",
+       "type": "private",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "message_id":1365,
+    "from":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "voice": {
+        "file_id": "AwADBAADbXXXXXXXXXXXGBdhD2l6_XX",
+        "duration": 5,
+        "mime_type": "audio/ogg",
+        "file_size": 23000
+    }
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -928,27 +909,27 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "message":{
-  "date":1441645532,
-  "chat":{
-     "last_name":"Test Lastname",
-     "type": "private",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "message_id":1365,
-  "from":{
-     "last_name":"Test Lastname",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "document": {
-      "file_id": "AwADBAADbXXXXXXXXXXXGBdhD2l6_XX",
-      "file_name": "Testfile.pdf",
-      "mime_type": "application/pdf",
-      "file_size": 536392
-  }
+    "date":1441645532,
+    "chat":{
+       "last_name":"Test Lastname",
+       "type": "private",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "message_id":1365,
+    "from":{
+       "last_name":"Test Lastname",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "document": {
+        "file_id": "AwADBAADbXXXXXXXXXXXGBdhD2l6_XX",
+        "file_name": "Testfile.pdf",
+        "mime_type": "application/pdf",
+        "file_size": 536392
+    }
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -959,16 +940,16 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "inline_query":{
-  "id": 134567890097,
-  "from":{
-     "last_name":"Test Lastname",
-     "type": "private",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "query": "inline query",
-  "offset": ""
+    "id": 134567890097,
+    "from":{
+       "last_name":"Test Lastname",
+       "type": "private",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "query": "inline query",
+    "offset": ""
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -979,16 +960,16 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "chosen_inline_result":{
-  "result_id": "12",
-  "from":{
-     "last_name":"Test Lastname",
-     "type": "private",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "query": "inline query",
-  "inline_message_id": "1234csdbsk4839"
+    "result_id": "12",
+    "from":{
+       "last_name":"Test Lastname",
+       "type": "private",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "query": "inline query",
+    "inline_message_id": "1234csdbsk4839"
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```
@@ -999,16 +980,16 @@ More examples in curl:
 `curl -v -k -X POST -H "Content-Type: application/json" -H "Cache-Control: no-cache"  -d '{
 "update_id":10000,
 "callback_query":{
-  "id": "4382bfdwdsb323b2d9",
-  "from":{
-     "last_name":"Test Lastname",
-     "type": "private",
-     "id":1111111,
-     "first_name":"Test Firstname",
-     "username":"Testusername"
-  },
-  "data": "Data from button callback",
-  "inline_message_id": "1234csdbsk4839"
+    "id": "4382bfdwdsb323b2d9",
+    "from":{
+       "last_name":"Test Lastname",
+       "type": "private",
+       "id":1111111,
+       "first_name":"Test Firstname",
+       "username":"Testusername"
+    },
+    "data": "Data from button callback",
+    "inline_message_id": "1234csdbsk4839"
 }
 }' "https://YOUR.BOT.URL:YOURPORT/"`
 ```

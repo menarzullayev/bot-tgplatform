@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="">
+<html class="" data-theme="light">
   <head>
     <meta charset="utf-8">
     <title>Telegram Mini Apps</title>
@@ -8,6 +8,7 @@
     <meta property="og:title" content="Telegram Mini Apps">
     <meta property="og:image" content="https://core.telegram.org/file/464001388/10b1a/IYpn0wWfggw.1156850/fd9a32baa81dcecbe4">
     <meta property="og:description" content="With Mini Apps developers can use JavaScript to create infinitely flexible interfaces that can be launched right inside…">
+    <link rel="alternate" type="text/markdown" href="/bots/webapps.md">
     <link rel="icon" type="image/svg+xml" href="/img/website_icon.svg?4">
 <link rel="apple-touch-icon" sizes="180x180" href="/img/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon-32x32.png">
@@ -15,16 +16,18 @@
 <link rel="alternate icon" href="/img/favicon.ico" type="image/x-icon" />
     <link href="/css/bootstrap.min.css?3" rel="stylesheet">
     
-    <link href="/css/telegram.css?249" rel="stylesheet" media="screen">
+    <link href="/css/telegram.css?256" rel="stylesheet" media="screen">
+    <link href="/css/telegram-theme.css?9" rel="stylesheet" media="screen">
     <style>
     </style>
   </head>
   <body class="preload">
+    <button class="theme-toggle theme-toggle--static" type="button" title="Toggle theme" aria-label="Toggle light/dark theme"></button>
     <div class="dev_page_wrap">
       <div class="dev_page_head navbar navbar-static-top navbar-tg">
         <div class="navbar-inner">
           <div class="container clearfix">
-            <ul class="nav navbar-nav navbar-right hidden-xs"><li class="navbar-twitter"><a href="https://twitter.com/telegram" target="_blank" data-track="Follow/Twitter" onclick="trackDlClick(this, event)"><i class="icon icon-twitter"></i><span> Twitter</span></a></li></ul>
+            <ul class="nav navbar-nav navbar-right hidden-xs"><li class="navbar-twitter hidden-xs"><a href="https://x.com/telegram" target="_blank" data-track="Follow/Twitter" onclick="trackDlClick(this, event)"><i class="icon icon-twitter"></i> Follow on X</a></li></ul>
             <ul class="nav navbar-nav">
               <li><a href="//telegram.org/">Home</a></li>
 <li class="hidden-xs"><a href="//telegram.org/faq">FAQ</a></li>
@@ -38,6 +41,7 @@
       </div>
       <div class="container clearfix">
         <div class="dev_page">
+          <p class="llm-hint">Machine-readable version of this page: /bots/webapps.md.</p>
           <div id="dev_page_content_wrap" class=" ">
   <div class="dev_page_bread_crumbs"><ul class="breadcrumb clearfix"><li><a  href="/bots" >Bots</a></li><i class="icon icon-breadcrumb-divider"></i><li><a  href="/bots/webapps" >Telegram Mini Apps</a></li></ul></div>
   <h1 id="dev_page_title">Telegram Mini Apps</h1>
@@ -57,7 +61,13 @@
 </blockquote>
 <hr>
 <h3><a class="anchor" name="recent-changes" href="#recent-changes"><i class="anchor-icon"></i></a>Recent changes</h3>
+<h4><a class="anchor" name="june-11-2026" href="#june-11-2026"><i class="anchor-icon"></i></a>June 11, 2026</h4>
+<p><strong>Bot API 10.1</strong></p>
+<ul>
+<li>Added the field <em>chat_join_request_query_id</em> to the class <a href="#webappinitdata">WebAppInitData</a>.</li>
+</ul>
 <h4><a class="anchor" name="april-3-2026" href="#april-3-2026"><i class="anchor-icon"></i></a>April 3, 2026</h4>
+<p><strong>Bot API 9.6</strong></p>
 <ul>
 <li>Added the method <em>requestChat</em> to the class <a href="#initializing-mini-apps">WebApp</a>.</li>
 </ul>
@@ -349,6 +359,13 @@
 <li>Cooperative, multiplayer or teamwork-oriented services within a chat context.</li>
 <li>The use cases are effectively <strong>unlimited</strong>.</li>
 </ul>
+<h4><a class="anchor" name="launching-mini-apps-on-chat-join-requests" href="#launching-mini-apps-on-chat-join-requests"><i class="anchor-icon"></i></a>Launching Mini Apps on chat join requests</h4>
+<blockquote>
+<p><strong>TL;DR:</strong> Mini Apps can be launched when the bot is set up as a guard bot of a chat and a user sends join request to the chat. This offers a way to handle join requests using a Mini App.</p>
+</blockquote>
+<p>When a user joins a chat in which the bot was set up as a guard bot, the bot receives an <a href="/bots/api#update">Update</a> “chat_join_request” with the field <em>query_id</em>. The bot may call the method <a href="/bots/api#sendchatjoinrequestwebapp">sendChatJoinRequestWebApp</a> to show the Mini App to the user before deciding the outcome of the request.</p>
+<p>In addition to the user&#39;s <a href="#color-schemes">theme settings</a>, the bot will receive basic user information (<code>ID</code>, <code>name</code>, <code>username</code>, <code>language_code</code>, <code>photo</code>), the chat info (<code>ID</code>, <code>type</code>, <code>title</code>, <code>username</code>, <code>photo</code>) and a unique identifier for the join request query <strong>chat_join_request_query_id</strong>, which allows to process the query.</p>
+<p>The bot can call the Bot API method <a href="/bots/api#answerchatjoinrequestquery">answerChatJoinRequestQuery</a> to complete processing of the join request.</p>
 <h4><a class="anchor" name="launching-mini-apps-from-the-attachment-menu" href="#launching-mini-apps-from-the-attachment-menu"><i class="anchor-icon"></i></a>Launching Mini Apps from the Attachment Menu</h4>
 <blockquote>
 <p><strong>TL;DR:</strong> Mini App Bots can request to be added directly to a user&#39;s attachment menu, allowing them to be quickly launched from any chat. To try this mode, open this <a href="https://t.me/durgerkingbot?startattach">attachment menu link</a> for <em>@DurgerKingBot</em>, then use the <img class="icon" src="/file/464001085/2/E4hNXSNQimQ.2503/bf6ffcab3cb3afd43d" alt="Attach"> menu in <strong>any type of chat</strong>.</p>
@@ -364,8 +381,8 @@
 </blockquote>
 <hr>
 <h3><a class="anchor" name="initializing-mini-apps" href="#initializing-mini-apps"><i class="anchor-icon"></i></a>Initializing Mini Apps</h3>
-<p>To connect your Mini App to the Telegram client, place the script <a href="https://telegram.org/js/telegram-web-app.js?62">telegram-web-app.js</a> in the <code>&lt;head&gt;</code> tag before any other scripts, using this code:</p>
-<pre><code>&lt;script src=&quot;https://telegram.org/js/telegram-web-app.js?62&quot;&gt;&lt;/script&gt;</code></pre>
+<p>To connect your Mini App to the Telegram client, place the script <a href="https://telegram.org/js/telegram-web-app.js?65">telegram-web-app.js</a> in the <code>&lt;head&gt;</code> tag before any other scripts, using this code:</p>
+<pre><code>&lt;script src=&quot;https://telegram.org/js/telegram-web-app.js?65&quot;&gt;&lt;/script&gt;</code></pre>
 <p>Once the script is connected, a <code>window.Telegram.WebApp</code> object will become available with the following fields:</p>
 <table class="table">
 <thead>
@@ -407,7 +424,7 @@
 <td>An object containing the current theme settings used in the Telegram app.</td>
 </tr>
 <tr>
-<td>isActive <sup><mark>NEW</mark></sup></td>
+<td>isActive</td>
 <td>Boolean</td>
 <td><mark>Bot API 8.0+</mark> <em>True</em>, if the Mini App is currently active. <em>False</em>, if the Mini App is minimized.</td>
 </tr>
@@ -452,22 +469,22 @@
 <td><em>True</em>, if vertical swipes to close or minimize the Mini App are enabled. <em>False</em>, if vertical swipes to close or minimize the Mini App are disabled. In any case, the user will still be able to minimize and close the Mini App by swiping the Mini App&#39;s header.</td>
 </tr>
 <tr>
-<td>isFullscreen <sup><mark>NEW</mark></sup></td>
+<td>isFullscreen</td>
 <td>Boolean</td>
 <td><em>True</em>, if the Mini App is currently being displayed in fullscreen mode.</td>
 </tr>
 <tr>
-<td>isOrientationLocked <sup><mark>NEW</mark></sup></td>
+<td>isOrientationLocked</td>
 <td>Boolean</td>
 <td><em>True</em>, if the Mini App’s orientation is currently locked. <em>False</em>, if orientation changes freely based on the device’s rotation.</td>
 </tr>
 <tr>
-<td>safeAreaInset <sup><mark>NEW</mark></sup></td>
+<td>safeAreaInset</td>
 <td><a href="#safeareainset">SafeAreaInset</a></td>
 <td>An object representing the device&#39;s safe area insets, accounting for system UI elements like notches or navigation bars.</td>
 </tr>
 <tr>
-<td>contentSafeAreaInset <sup><mark>NEW</mark></sup></td>
+<td>contentSafeAreaInset</td>
 <td><a href="#contentsafeareainset">ContentSafeAreaInset</a></td>
 <td>An object representing the safe area for displaying content within the app, free from overlapping Telegram UI elements.</td>
 </tr>
@@ -507,34 +524,39 @@
 <td>An object for controlling biometrics on the device.</td>
 </tr>
 <tr>
-<td>Accelerometer <sup><mark>NEW</mark></sup></td>
+<td>Accelerometer</td>
 <td><a href="#accelerometer">Accelerometer</a></td>
 <td>An object for accessing accelerometer data on the device.</td>
 </tr>
 <tr>
-<td>DeviceOrientation <sup><mark>NEW</mark></sup></td>
+<td>DeviceOrientation</td>
 <td><a href="#deviceorientation">DeviceOrientation</a></td>
 <td>An object for accessing device orientation data on the device.</td>
 </tr>
 <tr>
-<td>Gyroscope <sup><mark>NEW</mark></sup></td>
+<td>Gyroscope</td>
 <td><a href="#gyroscope">Gyroscope</a></td>
 <td>An object for accessing gyroscope data on the device.</td>
 </tr>
 <tr>
-<td>LocationManager <sup><mark>NEW</mark></sup></td>
+<td>LocationManager</td>
 <td><a href="#locationmanager">LocationManager</a></td>
 <td>An object for controlling location on the device.</td>
 </tr>
 <tr>
-<td>DeviceStorage <sup><mark>NEW</mark></sup></td>
+<td>DeviceStorage</td>
 <td><a href="#devicestorage">DeviceStorage</a></td>
 <td>An object for storing and retrieving data from the device&#39;s local storage.</td>
 </tr>
 <tr>
-<td>SecureStorage <sup><mark>NEW</mark></sup></td>
+<td>SecureStorage</td>
 <td><a href="#securestorage">SecureStorage</a></td>
 <td>An object for storing and retrieving data from the device&#39;s secure storage.</td>
+</tr>
+<tr>
+<td>Serverless <sup><mark class="mark-new">NEW</mark></sup></td>
+<td><a href="#serverless">Serverless</a></td>
+<td>An object for calling the endpoints of the bot&#39;s <a href="/bots/serverless">Serverless</a> project.</td>
 </tr>
 <tr>
 <td>isVersionAtLeast(version)</td>
@@ -577,32 +599,32 @@
 <td><mark>Bot API 7.7+</mark> A method that disables vertical swipes to close or minimize the Mini App. This method is useful if your Mini App uses swipe gestures that may conflict with the gestures for minimizing and closing the app.</td>
 </tr>
 <tr>
-<td>requestFullscreen() <sup><mark>NEW</mark></sup></td>
+<td>requestFullscreen()</td>
 <td>Function</td>
 <td><mark>Bot API 8.0+</mark> A method that requests opening the Mini App in fullscreen mode. Although the header is transparent in fullscreen mode, it is recommended that the Mini App sets the header color using the <em>setHeaderColor</em> method. This color helps determine a contrasting color for the status bar and other UI controls.</td>
 </tr>
 <tr>
-<td>exitFullscreen() <sup><mark>NEW</mark></sup></td>
+<td>exitFullscreen()</td>
 <td>Function</td>
 <td><mark>Bot API 8.0+</mark> A method that requests exiting fullscreen mode.</td>
 </tr>
 <tr>
-<td>lockOrientation() <sup><mark>NEW</mark></sup></td>
+<td>lockOrientation()</td>
 <td>Function</td>
 <td><mark>Bot API 8.0+</mark> A method that locks the Mini App’s orientation to its current mode (either portrait or landscape). Once locked, the orientation remains fixed, regardless of device rotation. This is useful if a stable orientation is needed during specific interactions.</td>
 </tr>
 <tr>
-<td>unlockOrientation() <sup><mark>NEW</mark></sup></td>
+<td>unlockOrientation()</td>
 <td>Function</td>
 <td><mark>Bot API 8.0+</mark> A method that unlocks the Mini App’s orientation, allowing it to follow the device&#39;s rotation freely. Use this to restore automatic orientation adjustments based on the device orientation.</td>
 </tr>
 <tr>
-<td>addToHomeScreen() <sup><mark>NEW</mark></sup></td>
+<td>addToHomeScreen()</td>
 <td>Function</td>
 <td><mark>Bot API 8.0+</mark> A method that prompts the user to add the Mini App to the home screen. After successfully adding the icon, the <code>homeScreenAdded</code> event will be triggered if supported by the device. Note that if the device cannot determine the installation status, the event may not be received even if the icon has been added.</td>
 </tr>
 <tr>
-<td>checkHomeScreenStatus([callback]) <sup><mark>NEW</mark></sup></td>
+<td>checkHomeScreenStatus([callback])</td>
 <td>Function</td>
 <td><mark>Bot API 8.0+</mark> A method that checks if adding to the home screen is supported and if the Mini App has already been added. If an optional <em>callback</em> parameter is provided, the <em>callback</em> function will be called with a single argument <em>status</em>, which is a string indicating the home screen status. Possible values for <em>status</em> are:<br>- <strong>unsupported</strong> – the feature is not supported, and it is not possible to add the icon to the home screen,<br>- <strong>unknown</strong> – the feature is supported, and the icon can be added, but it is not possible to determine if the icon has already been added,<br>- <strong>added</strong> – the icon has already been added to the home screen,<br>- <strong>missed</strong> – the icon has not been added to the home screen.</td>
 </tr>
@@ -647,7 +669,7 @@
 <td><mark>Bot API 7.8+</mark> A method that opens the native story editor with the media specified in the <em>media_url</em> parameter as an HTTPS URL. An optional <em>params</em> argument of the type <a href="#storyshareparams">StoryShareParams</a> describes additional sharing settings.</td>
 </tr>
 <tr>
-<td>shareMessage(msg_id[, callback]) <sup><mark>NEW</mark></sup></td>
+<td>shareMessage(msg_id[, callback])</td>
 <td>Function</td>
 <td><mark>Bot API 8.0+</mark> A method that opens a dialog allowing the user to share a message provided by the bot. If an optional <em>callback</em> parameter is provided, the <em>callback</em> function will be called with a boolean as the first argument, indicating whether the message was successfully sent. The message id passed to this method must belong to a <a href="/bots/api#preparedinlinemessage">PreparedInlineMessage</a> previously obtained via the Bot API method <a href="/bots/api#savepreparedinlinemessage">savePreparedInlineMessage</a>.</td>
 </tr>
@@ -657,17 +679,17 @@
 <td><mark>Bot API 8.0+</mark> A method that opens a dialog allowing the user to set the specified custom emoji as their status. An optional <em>params</em> argument of type <a href="#emojistatusparams">EmojiStatusParams</a> specifies additional settings, such as duration. If an optional <em>callback</em> parameter is provided, the <em>callback</em> function will be called with a boolean as the first argument, indicating whether the status was set.<br><br><em>Note: this method opens a native dialog and cannot be used to set the emoji status without manual user interaction. For fully programmatic changes, you should instead use the Bot API method <a href="/bots/api#setuseremojistatus">setUserEmojiStatus</a> after obtaining authorization to do so via the Mini App method requestEmojiStatusAccess.</em></td>
 </tr>
 <tr>
-<td>requestEmojiStatusAccess([callback]) <sup><mark>NEW</mark></sup></td>
+<td>requestEmojiStatusAccess([callback])</td>
 <td>Function</td>
 <td><mark>Bot API 8.0+</mark> A method that shows a native popup requesting permission for the bot to manage user&#39;s emoji status. If an optional <em>callback</em> parameter was passed, the <em>callback</em> function will be called when the popup is closed and the first argument will be a boolean indicating whether the user granted this access.</td>
 </tr>
 <tr>
-<td>downloadFile(params[, callback]) <sup><mark>NEW</mark></sup></td>
+<td>downloadFile(params[, callback])</td>
 <td>Function</td>
 <td><mark>Bot API 8.0+</mark> A method that displays a native popup prompting the user to download a file specified by the <em>params</em> argument of type <a href="#downloadfileparams">DownloadFileParams</a>. If an optional <em>callback</em> parameter is provided, the <em>callback</em> function will be called when the popup is closed, with the first argument as a boolean indicating whether the user accepted the download request.</td>
 </tr>
 <tr>
-<td>hideKeyboard() <sup><mark>NEW</mark></sup></td>
+<td>hideKeyboard()</td>
 <td>Function</td>
 <td><mark>Bot API 9.1+</mark> A method that hides the on-screen keyboard, if it is currently visible. Does nothing if the keyboard is not active.</td>
 </tr>
@@ -712,7 +734,7 @@
 <td><mark>Bot API 6.9+</mark> A method that shows a native popup prompting the user for their phone number. If an optional <em>callback</em> parameter was passed, the <em>callback</em> function will be called when the popup is closed and the first argument will be a boolean indicating whether the user shared its phone number.</td>
 </tr>
 <tr>
-<td>requestChat(req_id[, callback]) <sup><mark>NEW</mark></sup></td>
+<td>requestChat(req_id[, callback])</td>
 <td>Function</td>
 <td><mark>Bot API 9.6+</mark> A method that opens a dialog allowing the user to select an existing chat or create a new one. If an optional <em>callback</em> parameter is provided, the <em>callback</em> function will be called with a boolean as the first argument, indicating whether the message was successfully sent. The request id passed to this method must belong to a <a href="/bots/api#preparedkeyboardbutton">PreparedKeyboardButton</a> previously obtained via the Bot API method <a href="/bots/api#savepreparedkeyboardbutton">savePreparedKeyboardButton</a>.</td>
 </tr>
@@ -1828,6 +1850,63 @@
 </tbody>
 </table>
 <p>All these methods return the <a href="#securestorage">SecureStorage</a> object, so they can be chained.</p>
+<h4><a class="anchor" name="serverless" href="#serverless"><i class="anchor-icon"></i></a>Serverless</h4>
+<p>This object lets a Mini App hosted on <a href="/bots/serverless">Telegram Serverless</a> call the bot&#39;s <a href="/bots/serverless#endpoints">endpoints</a> – the server-side functions of the Mini App. Each call is sent together with the Mini App&#39;s <em>initData</em>, which the platform validates before running the endpoint, so the endpoint always knows which user is calling it.</p>
+<table class="table">
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>call(name[, input][, callback])</td>
+<td>Function</td>
+<td>A method that calls the endpoint with the specified name. The optional <em>input</em> parameter is a JSON-serializable object that is passed to the endpoint as its first argument. If an optional <em>callback</em> parameter was passed, the <em>callback</em> function will be called. In case of an error, the first argument will contain the error. In case of success, the first argument will be <em>null</em> and the value returned by the endpoint will be passed as the second argument.</td>
+</tr>
+</tbody>
+</table>
+<p>The error passed to the <em>callback</em> function is an <em>Error</em> object with the following additional fields:</p>
+<table class="table">
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>message</td>
+<td>String</td>
+<td>A human-readable description of the error.</td>
+</tr>
+<tr>
+<td>type</td>
+<td>String</td>
+<td><em>Optional</em>. The type of the error returned by the platform. “ENDPOINT_ERROR” if the endpoint refused the call by throwing an <em>EndpointError</em>. Other values indicate errors reported by the platform, such as “UNAUTHORIZED” if <em>initData</em> is missing or invalid.</td>
+</tr>
+<tr>
+<td>status</td>
+<td>Integer</td>
+<td>The HTTP status code of the response, or <em>0</em> if the request could not be completed.</td>
+</tr>
+<tr>
+<td>parameters</td>
+<td>Object</td>
+<td><em>Optional</em>. Additional data passed by the endpoint along with its <em>EndpointError</em>.</td>
+</tr>
+</tbody>
+</table>
+<pre><code>Telegram.WebApp.Serverless.call(&#39;getProfile&#39;, {lang: &#39;en&#39;}, function(error, profile) {
+  if (error) {
+    console.error(error.message);
+    return;
+  }
+  console.log(profile);
+});</code></pre>
 <h4><a class="anchor" name="webappinitdata" href="#webappinitdata"><i class="anchor-icon"></i></a>WebAppInitData</h4>
 <p>This object contains data that is transferred to the Mini App when it is opened. It is empty if the Mini App was launched from a <a href="#keyboard-button-mini-apps">keyboard button</a> or from <a href="#inline-mode-mini-apps">inline mode</a>.</p>
 <table class="table">
@@ -1845,6 +1924,11 @@
 <td><em>Optional.</em> A unique identifier for the Mini App session, required for sending messages via the <a href="/bots/api#answerwebappquery">answerWebAppQuery</a> method.</td>
 </tr>
 <tr>
+<td>chat_join_request_query_id</td>
+<td>String</td>
+<td><em>Optional.</em> A unique identifier for the chat join request query, required for processing the query via the method <a href="/bots/api#answerchatjoinrequestquery">answerChatJoinRequestQuery</a>.</td>
+</tr>
+<tr>
 <td>user</td>
 <td><a href="#webappuser">WebAppUser</a></td>
 <td><em>Optional.</em> An object containing data about the current user.</td>
@@ -1857,7 +1941,7 @@
 <tr>
 <td>chat</td>
 <td><a href="#webappchat">WebAppChat</a></td>
-<td><em>Optional.</em> An object containing data about the chat where the bot was launched via the attachment menu. Returned for supergroups, channels and group chats – only for Mini Apps launched via the attachment menu.</td>
+<td><em>Optional.</em> An object containing data about the chat where the bot was launched via the attachment menu or the chat to which the join request query was sent. Returned for supergroups, channels and group chats – only for Mini Apps launched via the attachment menu and chat join requests.</td>
 </tr>
 <tr>
 <td>chat_type</td>
@@ -1890,7 +1974,7 @@
 <td>A hash of all passed parameters, which the bot server can use to <a href="#validating-data-received-via-the-mini-app">check their validity</a>.</td>
 </tr>
 <tr>
-<td>signature <sup><mark>NEW</mark></sup></td>
+<td>signature</td>
 <td>String</td>
 <td>A signature of all passed parameters (except <em>hash</em>), which the third party can use to <a href="#validating-data-for-third-party-use">check their validity</a>.</td>
 </tr>
@@ -2000,7 +2084,9 @@
 <h4><a class="anchor" name="validating-data-received-via-the-mini-app" href="#validating-data-received-via-the-mini-app"><i class="anchor-icon"></i></a>Validating data received via the Mini App</h4>
 <p>To validate data received via the Mini App, one should send the data from the <em>Telegram.WebApp.initData</em> field to the bot&#39;s backend. The data is a query string, which is composed of a series of field-value pairs.</p>
 <p>You can verify the integrity of the data received by comparing the received <em>hash</em> parameter with the hexadecimal representation of the <a href="https://en.wikipedia.org/wiki/Hash-based_message_authentication_code">HMAC-SHA-256</a> signature of the <strong>data-check-string</strong> with the secret key, which is the <a href="https://en.wikipedia.org/wiki/Hash-based_message_authentication_code">HMAC-SHA-256</a> signature of the <a href="/bots/tutorial#obtain-your-bot-token">bot&#39;s token</a> with the constant string <code>WebAppData</code> used as a key.</p>
-<p><strong>Data-check-string</strong> is a chain of all received fields, sorted alphabetically, in the format <code>key=&lt;value&gt;</code> with a <a href="https://en.wikipedia.org/wiki/Newline">line feed</a> character (&#39;\n&#39;, 0x0A) used as separator – e.g., <code>&#39;auth_date=&lt;auth_date&gt;\nquery_id=&lt;query_id&gt;\nuser=&lt;user&gt;&#39;</code>.</p>
+<p><strong>Data-check-string</strong> is a chain of all received fields, sorted alphabetically, in the format <code>key=&lt;value&gt;</code> with a <a href="https://en.wikipedia.org/wiki/Newline">line feed</a> character (&#39;<br>&#39;, 0x0A) used as separator – e.g., <code>&#39;auth_date=&lt;auth_date&gt;
+query_id=&lt;query_id&gt;
+user=&lt;user&gt;&#39;</code>.</p>
 <p>The full check might look like:</p>
 <pre><code>data_check_string = ...
 secret_key = HMAC_SHA256(&lt;bot_token&gt;, &quot;WebAppData&quot;)
@@ -2010,10 +2096,15 @@ if (hex(HMAC_SHA256(data_check_string, secret_key)) == hash) {
 <p>To prevent the use of outdated data, you can additionally check the <em>auth_date</em> field, which contains a Unix timestamp of when it was received by the Mini App.</p>
 <p>Once validated, the data may be used on your server. Complex data types are represented as JSON-serialized objects.</p>
 <h4><a class="anchor" name="validating-data-for-third-party-use" href="#validating-data-for-third-party-use"><i class="anchor-icon"></i></a>Validating data for Third-Party Use</h4>
-<p><sup><mark>NEW</mark></sup> If you need to share the data with a third party, they can validate the data without requiring access to your <a href="/bots/tutorial#obtain-your-bot-token">bot&#39;s token</a>. Simply provide them with the data from the <em>Telegram.WebApp.initData</em> field and your <em>bot_id</em>.</p>
+<p>If you need to share the data with a third party, they can validate the data without requiring access to your <a href="/bots/tutorial#obtain-your-bot-token">bot&#39;s token</a>. Simply provide them with the data from the <em>Telegram.WebApp.initData</em> field and your <em>bot_id</em>.</p>
 <p>The integrity of the data can be verified by validating the received <em>signature</em> parameter, which is the base64url-encoded representation of the <a href="https://en.wikipedia.org/wiki/EdDSA">Ed25519</a> signature of the <strong>data-check-string</strong>. The verification is performed using the public key provided by Telegram.</p>
-<p><strong>Data-check-string</strong> is constructed as follows:<br>1. Prepend the <em>bot_id</em>, followed by <code>:</code> and the constant string <code>WebAppData</code>.<br>2. Add a <a href="https://en.wikipedia.org/wiki/Newline">line feed</a> character (<code>&#39;\n&#39;</code>, 0x0A).<br>3. Append all received fields (except <em>hash</em> and <em>signature</em>), sorted alphabetically, in the format <code>key=&lt;value&gt;</code>.<br>4. Separate each key-value pair with a line feed character (<code>&#39;\n&#39;</code>, 0x0A).</p>
-<p><strong>Example:</strong><br><code>&#39;12345678:WebAppData\nauth_date=&lt;auth_date&gt;\nquery_id=&lt;query_id&gt;\nuser=&lt;user&gt;&#39;</code></p>
+<p><strong>Data-check-string</strong> is constructed as follows:<br>1. Prepend the <em>bot_id</em>, followed by <code>:</code> and the constant string <code>WebAppData</code>.<br>2. Add a <a href="https://en.wikipedia.org/wiki/Newline">line feed</a> character (<code>&#39;
+&#39;</code>, 0x0A).<br>3. Append all received fields (except <em>hash</em> and <em>signature</em>), sorted alphabetically, in the format <code>key=&lt;value&gt;</code>.<br>4. Separate each key-value pair with a line feed character (<code>&#39;
+&#39;</code>, 0x0A).</p>
+<p><strong>Example:</strong><br><code>&#39;12345678:WebAppData
+auth_date=&lt;auth_date&gt;
+query_id=&lt;query_id&gt;
+user=&lt;user&gt;&#39;</code></p>
 <p>The verification process might look like this:</p>
 <pre><code>data_check_string = ...
 public_key = &quot;&lt;Telegram_public_key&gt;&quot;
@@ -2037,11 +2128,11 @@ if (Ed25519_verify(public_key, data_check_string, signature)) {
 </thead>
 <tbody>
 <tr>
-<td><code>activated</code> <sup><mark>NEW</mark></sup></td>
+<td><code>activated</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when the Mini App becomes active (e.g., opened from minimized state or selected among tabs).<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
-<td><code>deactivated</code> <sup><mark>NEW</mark></sup></td>
+<td><code>deactivated</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when the Mini App becomes inactive (e.g., minimized or moved to an inactive tab).<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
@@ -2053,11 +2144,11 @@ if (Ed25519_verify(public_key, data_check_string, signature)) {
 <td>Occurs when the visible section of the Mini App is changed.<br><em>eventHandler</em> receives an object with the single field <em>isStateStable</em>. If <em>isStateStable</em> is true, the resizing of the Mini App is finished. If it is false, the resizing is ongoing (the user is expanding or collapsing the Mini App or an animated object is playing). The current value of the visible section’s height is available in <em>this.viewportHeight</em>.</td>
 </tr>
 <tr>
-<td><code>safeAreaChanged</code> <sup><mark>NEW</mark></sup></td>
+<td><code>safeAreaChanged</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when the device&#39;s safe area insets change (e.g., due to orientation change or screen adjustments).<br><em>eventHandler</em> receives no parameters. The current inset values can be accessed via <em>this.safeAreaInset</em>.</td>
 </tr>
 <tr>
-<td><code>contentSafeAreaChanged</code> <sup><mark>NEW</mark></sup></td>
+<td><code>contentSafeAreaChanged</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when the safe area for content changes (e.g., due to orientation change or screen adjustments).<br><em>eventHandler</em> receives no parameters. The current inset values can be accessed via <em>this.contentSafeAreaInset</em>.</td>
 </tr>
 <tr>
@@ -2117,99 +2208,99 @@ if (Ed25519_verify(public_key, data_check_string, signature)) {
 <td><mark>Bot API 7.2+</mark> Occurs whenever the biometric token was updated.<br><em>eventHandler</em> receives an object with the single field <em>isUpdated</em>, containing a boolean indicating whether the token was updated.</td>
 </tr>
 <tr>
-<td><code>fullscreenChanged</code> <sup><mark>NEW</mark></sup></td>
+<td><code>fullscreenChanged</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs whenever the Mini App enters or exits fullscreen mode.<br><em>eventHandler</em> receives no parameters. The current fullscreen state can be checked via <em>this.isFullscreen</em>.</td>
 </tr>
 <tr>
-<td><code>fullscreenFailed</code> <sup><mark>NEW</mark></sup></td>
+<td><code>fullscreenFailed</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs if a request to enter fullscreen mode fails.<br><em>eventHandler</em> receives an object with the single field <em>error</em>, describing the reason for the failure. Possible values for <em>error</em> are:<br><strong>UNSUPPORTED</strong> – Fullscreen mode is not supported on this device or platform.<br><strong>ALREADY_FULLSCREEN</strong> – The Mini App is already in fullscreen mode.</td>
 </tr>
 <tr>
-<td><code>homeScreenAdded</code> <sup><mark>NEW</mark></sup></td>
+<td><code>homeScreenAdded</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when the Mini App is successfully added to the home screen.<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
-<td><code>homeScreenChecked</code> <sup><mark>NEW</mark></sup></td>
+<td><code>homeScreenChecked</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs after checking the home screen status.<br><em>eventHandler</em> receives an object with the field <em>status</em>, which is a string indicating the current home screen status. Possible values for <em>status</em> are:<br>- <strong>unsupported</strong> – the feature is not supported, and it is not possible to add the icon to the home screen,<br>- <strong>unknown</strong> – the feature is supported, and the icon can be added, but it is not possible to determine if the icon has already been added,<br>- <strong>added</strong> – the icon has already been added to the home screen,<br>- <strong>missed</strong> – the icon has not been added to the home screen.</td>
 </tr>
 <tr>
-<td><code>accelerometerStarted</code> <sup><mark>NEW</mark></sup></td>
+<td><code>accelerometerStarted</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when accelerometer tracking has started successfully.<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
-<td><code>accelerometerStopped</code> <sup><mark>NEW</mark></sup></td>
+<td><code>accelerometerStopped</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when accelerometer tracking has stopped.<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
-<td><code>accelerometerChanged</code> <sup><mark>NEW</mark></sup></td>
+<td><code>accelerometerChanged</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs with the specified frequency after calling the <code>start</code> method, sending the current accelerometer data.<br><em>eventHandler</em> receives no parameters, the current acceleration values can be received via <em>this.x</em>, <em>this.y</em> and <em>this.z</em> respectively.</td>
 </tr>
 <tr>
-<td><code>accelerometerFailed</code> <sup><mark>NEW</mark></sup></td>
+<td><code>accelerometerFailed</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs if a request to start accelerometer tracking fails.<br><em>eventHandler</em> receives an object with the single field <em>error</em>, describing the reason for the failure. Possible values for <em>error</em> are:<br><strong>UNSUPPORTED</strong> – Accelerometer tracking is not supported on this device or platform.</td>
 </tr>
 <tr>
-<td><code>deviceOrientationStarted</code> <sup><mark>NEW</mark></sup></td>
+<td><code>deviceOrientationStarted</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when device orientation tracking has started successfully.<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
-<td><code>deviceOrientationStopped</code> <sup><mark>NEW</mark></sup></td>
+<td><code>deviceOrientationStopped</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when device orientation tracking has stopped.<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
-<td><code>deviceOrientationChanged</code> <sup><mark>NEW</mark></sup></td>
+<td><code>deviceOrientationChanged</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs with the specified frequency after calling the <code>start</code> method, sending the current orientation data.<br><em>eventHandler</em> receives no parameters, the current device orientation values can be received via <em>this.alpha</em>, <em>this.beta</em> and <em>this.gamma</em> respectively.</td>
 </tr>
 <tr>
-<td><code>deviceOrientationFailed</code> <sup><mark>NEW</mark></sup></td>
+<td><code>deviceOrientationFailed</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs if a request to start device orientation tracking fails.<br><em>eventHandler</em> receives an object with the single field <em>error</em>, describing the reason for the failure. Possible values for <em>error</em> are:<br><strong>UNSUPPORTED</strong> – Device orientation tracking is not supported on this device or platform.</td>
 </tr>
 <tr>
-<td><code>gyroscopeStarted</code> <sup><mark>NEW</mark></sup></td>
+<td><code>gyroscopeStarted</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when gyroscope tracking has started successfully.<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
-<td><code>gyroscopeStopped</code> <sup><mark>NEW</mark></sup></td>
+<td><code>gyroscopeStopped</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when gyroscope tracking has stopped.<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
-<td><code>gyroscopeChanged</code> <sup><mark>NEW</mark></sup></td>
+<td><code>gyroscopeChanged</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs with the specified frequency after calling the <code>start</code> method, sending the current gyroscope data.<br><em>eventHandler</em> receives no parameters, the current rotation rates can be received via <em>this.x</em>, <em>this.y</em> and <em>this.z</em> respectively.</td>
 </tr>
 <tr>
-<td><code>gyroscopeFailed</code> <sup><mark>NEW</mark></sup></td>
+<td><code>gyroscopeFailed</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs if a request to start gyroscope tracking fails.<br><em>eventHandler</em> receives an object with the single field <em>error</em>, describing the reason for the failure. Possible values for <em>error</em> are:<br><strong>UNSUPPORTED</strong> – Gyroscope tracking is not supported on this device or platform.</td>
 </tr>
 <tr>
-<td><code>locationManagerUpdated</code> <sup><mark>NEW</mark></sup></td>
+<td><code>locationManagerUpdated</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs whenever LocationManager object is changed.<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
-<td><code>locationRequested</code> <sup><mark>NEW</mark></sup></td>
+<td><code>locationRequested</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when location data is requested.<br><em>eventHandler</em> receives an object with the single field <em>locationData</em> of type <a href="#locationdata">LocationData</a>, containing the current location information.</td>
 </tr>
 <tr>
-<td><code>shareMessageSent</code> <sup><mark>NEW</mark></sup></td>
+<td><code>shareMessageSent</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when the message is successfully shared by the user.<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
-<td><code>shareMessageFailed</code> <sup><mark>NEW</mark></sup></td>
+<td><code>shareMessageFailed</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs if sharing the message fails.<br><em>eventHandler</em> receives an object with the single field <em>error</em>, describing the reason for the failure. Possible values for <em>error</em> are:<br><strong>UNSUPPORTED</strong> – The feature is not supported by the client.<br><strong>MESSAGE_EXPIRED</strong> – The message could not be retrieved because it has expired.<br><strong>MESSAGE_SEND_FAILED</strong> – An error occurred while attempting to send the message.<br><strong>USER_DECLINED</strong> – The user closed the dialog without sharing the message.<br><strong>UNKNOWN_ERROR</strong> – An unknown error occurred.</td>
 </tr>
 <tr>
-<td><code>emojiStatusSet</code> <sup><mark>NEW</mark></sup></td>
+<td><code>emojiStatusSet</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when the emoji status is successfully set.<br><em>eventHandler</em> receives no parameters.</td>
 </tr>
 <tr>
-<td><code>emojiStatusFailed</code> <sup><mark>NEW</mark></sup></td>
+<td><code>emojiStatusFailed</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs if setting the emoji status fails.<br><em>eventHandler</em> receives an object with the single field <em>error</em>, describing the reason for the failure. Possible values for <em>error</em> are:<br><strong>UNSUPPORTED</strong> – The feature is not supported by the client.<br><strong>SUGGESTED_EMOJI_INVALID</strong> – One or more emoji identifiers are invalid.<br><strong>DURATION_INVALID</strong> – The specified duration is invalid.<br><strong>USER_DECLINED</strong> – The user closed the dialog without setting a status.<br><strong>SERVER_ERROR</strong> – A server error occurred when attempting to set the status.<br><strong>UNKNOWN_ERROR</strong> – An unknown error occurred.</td>
 </tr>
 <tr>
-<td><code>emojiStatusAccessRequested</code> <sup><mark>NEW</mark></sup></td>
+<td><code>emojiStatusAccessRequested</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when the write permission was requested.<br><em>eventHandler</em> receives an object with the single field <em>status</em> containing one of the statuses:<br>- <strong>allowed</strong> – user granted emoji status permission to the bot,<br>- <strong>cancelled</strong> – user declined this request.</td>
 </tr>
 <tr>
-<td><code>fileDownloadRequested</code> <sup><mark>NEW</mark></sup></td>
+<td><code>fileDownloadRequested</code></td>
 <td><mark>Bot API 8.0+</mark> Occurs when the user responds to the file download request.<br><em>eventHandler</em> receives an object with the single field <em>status</em> containing one of the statuses:<br>- <strong>downloading</strong> – the file download has started,<br>- <strong>cancelled</strong> – user declined this request.</td>
 </tr>
 </tbody>
@@ -2348,10 +2439,12 @@ if (Ed25519_verify(public_key, data_check_string, signature)) {
   </div>
 </div>
     </div>
-    <script src="/js/main.js?47"></script>
-    <script src="/js/jquery.min.js?1"></script>
+    <script src="/js/main.js?49"></script>
+    <script src="/js/tgsticker.js?32"></script>
+<script src="/js/jquery.min.js?1"></script>
 <script src="/js/bootstrap.min.js?1"></script>
 
+    <script src="/js/main-theme.js?6"></script>
     <script>window.initDevPageNav&&initDevPageNav();
 initScrollVideos(true);
 backToTopInit("Go up");
@@ -2359,4 +2452,4 @@ removePreloadInit();
 </script>
   </body>
 </html>
-<!-- page generated in 26.67ms -->
+<!-- page generated in 20.91ms -->
